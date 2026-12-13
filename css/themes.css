@@ -1,0 +1,157 @@
+/* Paletas del boceto decoracion-v5 (Obsidiana: variante brillante final). */
+/* hue/sat: usados por la decoración (Task 14/16). */
+:root,[data-theme="forja"] {
+  --bg:#110d0b;
+  --card:#1d1613;
+  --navbg:#140f0d;
+  --tx:#f1e3d6;
+  --mut:#b5a191;
+  --gold:#f0a061;
+  --line:rgba(240,130,60,.18);
+  --line2:rgba(240,130,60,.35);
+  --edge:#b8662f;
+  --edgeL:#f3b27a;
+  --edgeD:#5a2a0c;
+  --glow:#ff8a3d;
+  --glowS:rgba(255,138,61,.4);
+  --gem:#ff8a2a;
+  --gemL:#ffe0a0;
+  --gemD:#7a1e00;
+  --gemG:rgba(255,140,50,.8);
+  --mp1:#1d3d8a;
+  --mp2:#4f8ff0;
+  --hue:-15deg;
+  --sat:6;
+  --atmo:radial-gradient(110% 50% at 50% 108%,rgba(255,100,30,.2),transparent 60%);
+}
+[data-theme="infernal"] {
+  --bg:#0b0606;
+  --card:#170b0b;
+  --navbg:#0f0707;
+  --tx:#f2dede;
+  --mut:#b29595;
+  --gold:#e05a4a;
+  --line:rgba(200,30,30,.22);
+  --line2:rgba(200,30,30,.4);
+  --edge:#7a1a16;
+  --edgeL:#d8605a;
+  --edgeD:#2a0404;
+  --glow:#ff3b2f;
+  --glowS:rgba(255,40,30,.45);
+  --gem:#e01010;
+  --gemL:#ffb0a0;
+  --gemD:#3a0000;
+  --gemG:rgba(255,30,30,.8);
+  --mp1:#3a0a4a;
+  --mp2:#9b30c0;
+  --hue:-50deg;
+  --sat:8;
+  --atmo:radial-gradient(100% 45% at 50% 110%,rgba(180,0,0,.25),transparent 60%),radial-gradient(60% 30% at 50% 0%,rgba(80,0,0,.3),transparent 70%);
+}
+[data-theme="arcano"] {
+  --bg:#0d0915;
+  --card:#181126;
+  --navbg:#110c1b;
+  --tx:#ece4fa;
+  --mut:#a99bc2;
+  --gold:#cbb2ff;
+  --line:rgba(160,110,255,.2);
+  --line2:rgba(160,110,255,.38);
+  --edge:#7b52c9;
+  --edgeL:#e2d2ff;
+  --edgeD:#2a1250;
+  --glow:#b48cff;
+  --glowS:rgba(180,140,255,.42);
+  --gem:#b35cff;
+  --gemL:#f0dcff;
+  --gemD:#2e0660;
+  --gemG:rgba(192,107,255,.8);
+  --mp1:#4a1d8a;
+  --mp2:#a06bff;
+  --hue:230deg;
+  --sat:4;
+  --atmo:radial-gradient(90% 50% at 85% 10%,rgba(150,90,255,.18),transparent 60%);
+}
+[data-theme="celestial"] {
+  --bg:#0a0f1e;
+  --card:#121a30;
+  --navbg:#0c1224;
+  --tx:#eef2ff;
+  --mut:#a3aecb;
+  --gold:#f3e3b0;
+  --line:rgba(200,215,255,.18);
+  --line2:rgba(200,215,255,.35);
+  --edge:#a9b8de;
+  --edgeL:#ffffff;
+  --edgeD:#3a4566;
+  --glow:#e8eeff;
+  --glowS:rgba(220,230,255,.4);
+  --gem:#8fd0ff;
+  --gemL:#ffffff;
+  --gemD:#164a86;
+  --gemG:rgba(159,216,255,.8);
+  --mp1:#2a4aa0;
+  --mp2:#9fd8ff;
+  --hue:180deg;
+  --sat:1.5;
+  --atmo:radial-gradient(2px 2px at 20% 15%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 25%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff6,transparent),radial-gradient(2px 2px at 85% 75%,#fff7,transparent),radial-gradient(100% 50% at 50% 0%,rgba(160,190,255,.16),transparent 65%);
+}
+[data-theme="runa"] {
+  --bg:#08110f;
+  --card:#0f1c19;
+  --navbg:#0a1513;
+  --tx:#e3efe9;
+  --mut:#93ada4;
+  --gold:#d9be7a;
+  --line:rgba(79,209,176,.18);
+  --line2:rgba(79,209,176,.35);
+  --edge:#3a9e84;
+  --edgeL:#c9f2e4;
+  --edgeD:#0d3a2e;
+  --glow:#5fe6c2;
+  --glowS:rgba(95,230,194,.35);
+  --gem:#2fd08a;
+  --gemL:#c8ffe4;
+  --gemD:#044a2a;
+  --gemG:rgba(63,224,154,.7);
+  --mp1:#13506a;
+  --mp2:#4fc3e0;
+  --hue:120deg;
+  --sat:3;
+  --atmo:radial-gradient(100% 50% at 80% 0%,rgba(79,209,176,.13),transparent 60%);
+}
+[data-theme="obsidiana"] {
+  --bg:#0c0e13;
+  --card:#151922;
+  --navbg:#0f1218;
+  --tx:#ece6d8;
+  --mut:#a0a6b3;
+  --gold:#d8b46a;
+  --line:rgba(216,180,106,.18);
+  --line2:rgba(216,180,106,.35);
+  --edge:#a8874a;
+  --edgeL:#fff0c0;
+  --edgeD:#4a3510;
+  --glow:#f0cc7a;
+  --glowS:rgba(240,204,122,.35);
+  --gem:#3f74e0;
+  --gemL:#cfe0ff;
+  --gemD:#0a1f5a;
+  --gemG:rgba(74,127,224,.7);
+  --mp1:#1d3d8a;
+  --mp2:#4f8ff0;
+  --hue:0deg;
+  --sat:3;
+  --atmo:radial-gradient(120% 60% at 50% 0%,rgba(216,180,106,.10),transparent 60%);
+  /* oro más brillante */
+  --bg:#11141b;
+  --card:#1b2030;
+  --edge:#e0b450;
+  --edgeL:#fff6d0;
+  --edgeD:#7a5410;
+  --line2:rgba(255,215,120,.5);
+  --gold:#ffd77a;
+  --glow:#ffe08a;
+  --glowS:rgba(255,220,130,.5);
+  --atmo:radial-gradient(120% 55% at 50% 0%,rgba(255,215,120,.2),transparent 60%),radial-gradient(80% 40% at 50% 100%,rgba(255,200,90,.08),transparent 70%);
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="forja" data-fx="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110d0b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MyRPG">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <title>MyRPG</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/decor.css">
+</head>
+<body>
+<!-- Gradientes e iconos de la barra inferior (aprobados en el boceto temas-marcos-v3) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".45" stop-color="#9aa6b6"/><stop offset=".55" stop-color="#6b7687"/><stop offset="1" stop-color="#cfd6e0"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#d9a43a"/><stop offset="1" stop-color="#7a4a12"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b3c4"/><stop offset="1" stop-color="#5d5768"/></linearGradient>
+<linearGradient id="leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a14"/><stop offset=".5" stop-color="#8a5228"/><stop offset="1" stop-color="#4a2a14"/></linearGradient>
+<linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9cff"/><stop offset="1" stop-color="#14337a"/></linearGradient>
+<linearGradient id="redE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a5a"/><stop offset="1" stop-color="#7a1010"/></linearGradient>
+<radialGradient id="gemR" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff5a5a"/><stop offset="1" stop-color="#5a0000"/></radialGradient>
+<radialGradient id="gemV" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#c58bff"/><stop offset="1" stop-color="#2e0a5a"/></radialGradient>
+<radialGradient id="glowV" cx=".5" cy=".5"><stop offset="0" stop-color="#e6d0ff" stop-opacity=".95"/><stop offset=".5" stop-color="#9b5cff" stop-opacity=".5"/><stop offset="1" stop-color="#9b5cff" stop-opacity="0"/></radialGradient>
+<g id="i-home"><path d="M8 40V18l-3-3V8h5v3h4V8h5v3h4V8h5v3h4V8h5v7l-3 3v22z" fill="url(#stone)" stroke="#1d1a22" stroke-width="1.2"/>
+<path d="M8 22h30M8 28h30M8 34h30M14 18v4M22 22v6M30 18v4M18 28v6M27 28v6M12 34v6M34 34v6" stroke="#3d3847" stroke-width=".8"/>
+<path d="M17 40v-9a6 6 0 0 1 12 0v9z" fill="url(#leather)" stroke="#1d1a22" stroke-width="1.2"/><path d="M23 25v15" stroke="#2a1608" stroke-width=".8"/><circle cx="26" cy="35" r=".9" fill="url(#gold)"/>
+<path d="M23 8V1" stroke="#3a2a1a" stroke-width="1.2"/><path d="M23 1.5l9 2.5-9 3z" fill="url(#redE)" stroke="#3a0808" stroke-width=".7"/>
+<rect x="11" y="13" width="3" height="5" rx="1.5" fill="#ffcf5a"/><rect x="32" y="13" width="3" height="5" rx="1.5" fill="#ffcf5a"/></g>
+
+<g id="i-car"><path d="M23 3l16 6v12c0 10-7 18-16 22C14 39 7 31 7 21V9z" fill="url(#gold)" stroke="#3a2205" stroke-width="1.2"/>
+<path d="M23 7l12.5 4.6V21c0 8-5.5 14.5-12.5 18C16 35.5 10.5 29 10.5 21v-9.4z" fill="url(#enamel)" stroke="#0a1a40" stroke-width=".8"/>
+<path d="M23 7v32M10.5 20h25" stroke="url(#gold)" stroke-width="2"/>
+<circle cx="23" cy="20" r="5" fill="url(#gold)" stroke="#3a2205" stroke-width=".8"/><circle cx="23" cy="20" r="3" fill="url(#gemR)"/></g>
+
+<g id="i-hab"><circle cx="21" cy="25" r="16" fill="#e9dcc0" stroke="#3a2a1a" stroke-width="1.2"/><circle cx="21" cy="25" r="12.5" fill="url(#redE)"/><circle cx="21" cy="25" r="9" fill="#e9dcc0"/><circle cx="21" cy="25" r="5.5" fill="url(#redE)"/><circle cx="21" cy="25" r="2.2" fill="url(#gold)"/>
+<path d="M21 25L41 5" stroke="url(#leather)" stroke-width="2.2"/><path d="M38 3l5 0-1 5-3 .5z" fill="url(#steel)" stroke="#222" stroke-width=".6"/>
+<path d="M35 9l3 1-1 3M32 12l3 1-1 3" stroke="#e0483a" stroke-width="1.6" fill="none"/></g>
+
+<g id="i-eq"><path d="M10 22c0-10 6-17 13-17s13 7 13 17v11l-4 6H14l-4-6z" fill="url(#steel)" stroke="#1d2430" stroke-width="1.2"/>
+<path d="M23 5v34" stroke="#5a6676" stroke-width="1"/><path d="M12 21h22v5H12z" fill="#1d2430"/><path d="M14 23h7M25 23h7" stroke="#ff9a3d" stroke-width="1.2" opacity=".8"/>
+<path d="M16 29v6M19 29v7M27 29v7M30 29v6" stroke="#4a5361" stroke-width="1"/><path d="M12 33l-2-2M34 33l2-2" stroke="url(#gold)" stroke-width="2"/>
+<path d="M23 5c-2-3 2-6 6-4 5 2 6 8 4 12-2-4-6-6-10-8z" fill="url(#redE)" stroke="#3a0808" stroke-width=".8"/></g>
+
+<g id="i-con"><circle cx="23" cy="18" r="13" fill="url(#glowV)"/>
+<path d="M4 30l19 4 19-4v8l-19 5-19-5z" fill="#3a1d5a" stroke="#14061f" stroke-width="1"/>
+<path d="M5 29c6-3 12-3 18 1v6c-6-3-12-3-18-1z" fill="#efe3c6" stroke="#3a2a1a" stroke-width=".9"/><path d="M41 29c-6-3-12-3-18 1v6c6-3 12-3 18-1z" fill="#e2d3ae" stroke="#3a2a1a" stroke-width=".9"/>
+<path d="M9 31l9 1M9 33l7 .8M28 32l9-1M30 34l7-.8" stroke="#8a6a2f" stroke-width=".7"/>
+<path d="M23 6l2 7 6 1-5 3 2 7-5-4-5 4 2-7-5-3 6-1z" fill="#f6ecff" stroke="#7b3fd0" stroke-width=".8"/><circle cx="23" cy="15" r="2" fill="url(#gemV)"/>
+<circle cx="12" cy="12" r="1" fill="#e6d0ff"/><circle cx="35" cy="9" r="1.2" fill="#e6d0ff"/><circle cx="33" cy="22" r=".8" fill="#e6d0ff"/></g>
+
+<g id="i-mas"><path d="M23 4l8 8-8 8-8-8z" fill="url(#gemR)" stroke="#3a0808" stroke-width="1"/><path d="M12 15l7 7-7 7-7-7z" fill="url(#gemV)" stroke="#14061f" stroke-width="1"/><path d="M34 15l7 7-7 7-7-7z" fill="url(#enamel)" stroke="#0a1a40" stroke-width="1"/><path d="M23 24l8 8-8 8-8-8z" fill="url(#gold)" stroke="#3a2205" stroke-width="1"/></g>
+</defs></svg>
+
+<div id="banner" role="status" aria-live="polite" hidden></div>
+<div id="update" role="status" hidden>Hay una versión nueva — <button type="button" id="update-btn">Actualizar</button></div>
+<header class="top">
+  <button class="logo" id="logo" aria-label="Inicio"><span class="logo-mask" aria-hidden="true"></span></button>
+  <div class="brand"><b>MyRPG</b><small>By Belfelgor</small></div>
+  <div class="who">
+    <div class="who-txt"><b id="who-name"></b><small id="who-class"></small></div>
+    <div class="photo" id="who-photo" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<nav class="nav" id="nav" aria-label="Pestañas principales"></nav>
+
+<div class="sheet-wrap" id="more" hidden>
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Más secciones">
+    <div class="grip"></div>
+    <div class="more-grid" id="more-grid"></div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

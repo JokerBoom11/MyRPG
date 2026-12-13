@@ -1,0 +1,43 @@
+// Una entrada por fila de la hoja. armor: 1 = penalizador de armadura, 2 = doble (Nadar).
+const s = (key, name, ability, armor = 0, base = key) => ({ key, name, ability, base, armor });
+const n = (base, name, ability, count, armor = 0) =>
+  Array.from({ length: count }, (_, i) => s(`${base}_${i + 1}`, name, ability, armor, base));
+
+export const SKILLS = [
+  s('abrir_cerraduras', 'Abrir cerraduras', 'des'),
+  ...n('artesania', 'Artesanía', 'int', 3),
+  s('averiguar_intenciones', 'Averiguar intenciones', 'sab'),
+  s('avistar', 'Avistar', 'sab'),
+  s('buscar', 'Buscar', 'int'),
+  s('concentracion', 'Concentración', 'con'),
+  s('conocimiento_conjuros', 'Conocimiento de conjuros', 'int'),
+  s('descifrar_escritura', 'Descifrar escritura', 'int'),
+  s('diplomacia', 'Diplomacia', 'car'),
+  s('disfrazarse', 'Disfrazarse', 'car'),
+  s('enganar', 'Engañar', 'car'),
+  s('equilibrio', 'Equilibrio', 'des', 1),
+  s('escapismo', 'Escapismo', 'des', 1),
+  s('esconderse', 'Esconderse', 'des', 1),
+  s('escuchar', 'Escuchar', 'sab'),
+  s('falsificar', 'Falsificar', 'int'),
+  ...n('interpretar', 'Interpretar', 'car', 3),
+  s('intimidar', 'Intimidar', 'car'),
+  s('inutilizar_mecanismo', 'Inutilizar mecanismo', 'int'),
+  s('juego_de_manos', 'Juego de manos', 'des', 1),
+  s('montar', 'Montar', 'des'),
+  s('moverse_sigilosamente', 'Moverse sigilosamente', 'des', 1),
+  s('nadar', 'Nadar', 'fue', 2),
+  ...n('oficio', 'Oficio', 'sab', 2),
+  s('piruetas', 'Piruetas', 'des', 1),
+  s('reunir_informacion', 'Reunir información', 'car'),
+  ...n('saber', 'Saber', 'int', 5),
+  s('saltar', 'Saltar', 'fue', 1),
+  s('sanar', 'Sanar', 'sab'),
+  s('supervivencia', 'Supervivencia', 'sab'),
+  s('tasacion', 'Tasación', 'int'),
+  s('trato_animales', 'Trato con animales', 'car'),
+  s('trepar', 'Trepar', 'fue', 1),
+  s('usar_objeto_magico', 'Usar objeto mágico', 'car'),
+  s('uso_de_cuerdas', 'Uso de cuerdas', 'des'),
+  ...n('libre', 'Habilidad libre', 'int', 2).map(x => ({ ...x, custom: true })),
+];

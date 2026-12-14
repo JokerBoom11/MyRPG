@@ -4,7 +4,8 @@
 
 /* Solo se ve la capa del tema activo. */
 [data-theme="forja"] .dz:not(.dz-forja),[data-theme="infernal"] .dz:not(.dz-infernal),[data-theme="arcano"] .dz:not(.dz-arcano),
-[data-theme="celestial"] .dz:not(.dz-celestial),[data-theme="runa"] .dz:not(.dz-runa),[data-theme="obsidiana"] .dz:not(.dz-obsidiana){display:none}
+[data-theme="celestial"] .dz:not(.dz-celestial),[data-theme="runa"] .dz:not(.dz-runa),[data-theme="obsidiana"] .dz:not(.dz-obsidiana),
+[data-theme="dragon"] .dz:not(.dz-dragon),[data-theme="muerte"] .dz:not(.dz-muerte){display:none}
 
 /* Colores del dado por tema */
 .dice,.dice-row{--die-hi:#fff;--die-lo:#000;--die-edge:rgba(255,190,110,.75);--die-rim:#1a0802;--die-glow:rgba(255,110,20,.75);
@@ -19,6 +20,11 @@
   --die-num:#e6fff6;--die-numS:0 0 8px #2fd0a0,0 0 3px #0a2a1e,0 2px 2px #000;--halo:radial-gradient(closest-side,rgba(79,209,176,.28),rgba(79,209,176,.08) 60%,transparent)}
 [data-theme="obsidiana"] :is(.dice,.dice-row){--die-hi:#fffbe8;--die-lo:#2a1500;--die-edge:rgba(255,246,208,.8);--die-rim:#3a2205;--die-glow:rgba(255,215,120,.6);
   --die-num:#2a1804;--die-numS:0 1px 0 #fff2c0,0 -1px 0 rgba(90,50,5,.6);--halo:radial-gradient(closest-side,rgba(255,215,120,.35),rgba(255,200,90,.1) 60%,transparent)}
+[data-theme="dragon"] :is(.dice,.dice-row){--die-hi:#ffd0a0;--die-lo:#0e0100;--die-edge:rgba(255,170,80,.7);--die-rim:#120100;--die-glow:rgba(255,80,10,.75);
+  --die-num:#ffeaa8;--die-numS:0 0 4px #ffb020,0 0 12px #ff4a00,0 0 2px #5a0a00,0 2px 2px #000;--halo:radial-gradient(closest-side,rgba(255,70,10,.5),rgba(160,10,0,.16) 60%,transparent)}
+[data-theme="muerte"] :is(.dice,.dice-row){--die-hi:#fffdf0;--die-lo:#2a2416;--die-edge:rgba(60,52,36,.55);--die-rim:#1a1810;--die-glow:rgba(110,255,70,.5);
+  --die-num:#2b2417;--die-numS:0 1px 0 rgba(255,252,235,.8),0 -1px 1px rgba(0,0,0,.5),0 0 12px rgba(110,255,70,.55);--halo:radial-gradient(closest-side,rgba(110,255,70,.3),rgba(60,160,40,.1) 60%,transparent)}
+[data-theme="muerte"] .die-total{color:#b6f27a;text-shadow:0 0 12px rgba(110,255,70,.55)}
 
 /* SVG del dado */
 .die-svg{display:block;width:100%;height:100%;overflow:visible}
@@ -52,15 +58,51 @@
 .die-stage.fumble .die-rot{filter:grayscale(.75) brightness(.6) drop-shadow(0 6px 8px rgba(0,0,0,.6))}
 .die-stage.fumble .dz-halo{opacity:.25}
 
-/* Tirada: 600 ms, solo transform/opacity */
-.die-stage.rolling .die-rot{animation:dz-spin .6s cubic-bezier(.15,.6,.25,1)}
-.die-stage.rolling .die-num{animation:dz-pop .6s ease-out}
-.dice:has(.rolling) .die-res{animation:dz-fade .6s ease-out}
-.die-stage.rolling.crit .dz-halo{animation:dz-flare .9s ease-out}
-@keyframes dz-spin{0%{transform:rotate(0) scale(.82)}45%{transform:rotate(430deg) scale(1.07)}100%{transform:rotate(720deg) scale(1)}}
-@keyframes dz-pop{0%,70%{opacity:0;transform:translate(-50%,-50%) scale(.5)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes dz-fade{0%,70%{opacity:0}100%{opacity:1}}
-@keyframes dz-flare{0%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+/* Tirada (v1.3): voltereta con rebotes y estela, y al caer chispas, anillo de luz, oro del 20 o grietas y humo del 1.
+   Solo transform/opacity; las piezas se crean al tirar y se quitan al acabar (dado.js). */
+.die-stage.rolling .die-rot{animation:dz-tumble .9s cubic-bezier(.2,.7,.3,1)}
+.die-stage.rolling .die-num{animation:dz-pop .9s ease-out}
+.dice:has(.rolling) .die-res{animation:dz-fade .9s ease-out}
+.die-stage.rolling.crit .dz-halo{animation:dz-flare 1.2s ease-out}
+.die-ghost{filter:none;pointer-events:none}
+.die-ghost.g1{--go:.4;opacity:.4}.die-ghost.g2{--go:.2;opacity:.2}
+.die-stage.rolling .die-ghost{animation:dz-tumble .9s cubic-bezier(.2,.7,.3,1) both,dz-ghost .9s linear forwards}
+.die-stage.rolling .die-ghost.g1{animation-delay:.08s}.die-stage.rolling .die-ghost.g2{animation-delay:.16s}
+@keyframes dz-ghost{70%{opacity:var(--go)}100%{opacity:0}}
+@keyframes dz-tumble{0%{transform:translate(-46px,-70px) rotate(-220deg) scale(.5)}28%{transform:translate(20px,-24px) rotate(150deg) scale(.88)}
+  48%{transform:translate(-8px,8px) rotate(420deg) scale(1.1)}66%{transform:translate(5px,-12px) rotate(600deg) scale(.97)}
+  82%{transform:translate(0,3px) rotate(700deg) scale(1.04)}100%{transform:none}}
+@keyframes dz-pop{0%,78%{opacity:0;transform:translate(-50%,-50%) scale(.5)}90%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes dz-fade{0%,76%{opacity:0}100%{opacity:1}}
+@keyframes dz-flare{0%,60%{opacity:.4;transform:scale(.8)}80%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+.dz-burst{position:absolute;inset:0;z-index:2;pointer-events:none}
+.dz-burst i{position:absolute;left:50%;top:50%;opacity:0}
+.dz-wave{width:200px;height:200px;margin:-100px;border-radius:50%;border:2.5px solid rgba(255,255,255,.8);box-shadow:0 0 14px 4px var(--die-glow),inset 0 0 14px 4px var(--die-glow);animation:dz-wave .75s ease-out .68s forwards}
+@keyframes dz-wave{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.35)}}
+.dz-pt{width:5px;height:12px;margin:-6px -2.5px;border-radius:2px;background:var(--pt,#ffd27a);box-shadow:0 0 7px 2px var(--ptG,rgba(255,110,20,.8));animation:dz-pt .9s cubic-bezier(.12,.6,.3,1) forwards,dz-ptf .9s linear forwards}
+@keyframes dz-pt{0%{transform:rotate(var(--a)) translateY(-34px) scale(1)}100%{transform:rotate(var(--a)) translateY(calc(-34px - var(--d))) scale(.45)}}
+@keyframes dz-ptf{0%,55%{opacity:1}100%{opacity:0}}
+[data-theme="infernal"] .dz-pt{--pt:#d81812;--ptG:rgba(120,0,0,.7);width:6px;height:8px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%}
+[data-theme="arcano"] .dz-pt,[data-theme="runa"] .dz-pt{width:auto;height:auto;background:none;box-shadow:none;font:700 13px/1 Georgia,serif;color:#f0e0ff;text-shadow:0 0 6px #a35cff,0 0 2px #fff}
+[data-theme="runa"] .dz-pt{color:#c8ffe4;text-shadow:0 0 6px #2fd0a0}
+:is([data-theme="arcano"],[data-theme="runa"]) .dz-pt::before{content:attr(data-g)}
+[data-theme="celestial"] .dz-pt{--pt:#fff;--ptG:rgba(160,200,255,.9);width:9px;height:9px;margin:-4.5px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+[data-theme="obsidiana"] .dz-pt{--pt:#ffe08a;--ptG:rgba(255,200,80,.8);width:6px;height:6px;margin:-3px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+[data-theme="dragon"] .dz-pt{--pt:#ffb020;--ptG:rgba(255,60,0,.9);width:4px;height:14px}
+[data-theme="muerte"] .dz-pt{--pt:#e6dcc0;--ptG:rgba(110,255,70,.6);width:5px;height:9px;border-radius:1px;clip-path:polygon(20% 0,100% 15%,80% 100%,0 85%)}
+.dz-burst.crit .dz-pt{--pt:#fff0b0;--ptG:rgba(255,200,40,.95);color:#fff0b0;text-shadow:0 0 6px #ffc83a}
+.dz-burst.fumble .dz-pt{--pt:#6e675c;--ptG:transparent;color:#8a8478;text-shadow:none}
+.dz-rays{width:320px;height:320px;margin:-160px;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,120,.6) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 24%,#000 42%,transparent 100%);mask:radial-gradient(closest-side,transparent 24%,#000 42%,transparent 100%);animation:dz-rays 1.2s ease-out .64s forwards}
+@keyframes dz-rays{0%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(30deg)}}
+.dz-smoke{top:60%!important;width:80px;height:80px;margin:-40px;border-radius:50%;background:radial-gradient(closest-side,rgba(190,184,170,.7),rgba(120,114,104,.35) 60%,transparent);animation:dz-smoke 1.3s ease-out forwards}
+@keyframes dz-smoke{0%{opacity:0;transform:translate(0,0) scale(.35)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-100px) scale(1.7)}}
+[data-theme="muerte"] .die-stage.fumble .die-rot{filter:grayscale(.6) brightness(.85) drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.die-crack{position:absolute;inset:14%;z-index:2;opacity:0;pointer-events:none}
+.die-crack svg{display:block;width:100%;height:100%}
+.die-stage.fumble .die-crack{opacity:1}
+.die-stage.rolling.fumble .die-crack{animation:dz-crack .9s ease-out both}
+@keyframes dz-crack{0%,80%{opacity:0;transform:scale(.85)}88%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
 
 /* Efectos de fondo por tema (estado base = estático y visible solo lo que tiene sentido sin animar) */
 .dz-fire{position:absolute;left:50%;bottom:22px;width:230px;height:120px;margin-left:-115px;transform-origin:50% 100%;opacity:.85;animation:dz-flick 1.6s ease-in-out infinite alternate}
@@ -81,6 +123,9 @@
 @keyframes dz-tw{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
 .dz-fly{position:absolute;width:4px;height:4px;border-radius:50%;background:#eaff9a;box-shadow:0 0 6px 3px rgba(200,255,90,.6);opacity:.5;animation:dz-fly 6s ease-in-out infinite}
 @keyframes dz-fly{0%,100%{transform:translate(0,0);opacity:.2}25%{transform:translate(14px,-10px);opacity:1}50%{transform:translate(26px,2px);opacity:.4}75%{transform:translate(10px,8px);opacity:1}}
+.dz-mist{position:absolute;width:220px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,255,90,.16),rgba(80,180,60,.06) 60%,transparent);animation:dz-drift 9s ease-in-out infinite alternate}
+@keyframes dz-drift{0%{transform:translateX(-20px);opacity:.4}100%{transform:translateX(30px);opacity:1}}
+.dz-mote{position:absolute;bottom:24px;width:4px;height:4px;border-radius:50%;background:#c8ff9a;box-shadow:0 0 8px 3px rgba(110,255,70,.6);opacity:0;animation:dz-rise 4s ease-in infinite;--dx:6px}
 .dz-glint{position:absolute;z-index:2;width:16px;height:16px;color:#fff6d0;opacity:0;animation:dz-tw 3.2s ease-in-out infinite}
 
 /* Fila de dados */
@@ -151,7 +196,8 @@
 .orn{position:absolute;pointer-events:none;display:none;overflow:visible}
 .sword{display:block;z-index:1;width:24px;height:64px;right:110px;top:-46px;transform:rotate(-8deg)}
 [data-theme="forja"] .t-forja,[data-theme="infernal"] .t-infernal,[data-theme="arcano"] .t-arcano,
-[data-theme="celestial"] .t-celestial,[data-theme="runa"] .t-runa,[data-theme="obsidiana"] .t-obsidiana{display:block}
+[data-theme="celestial"] .t-celestial,[data-theme="runa"] .t-runa,[data-theme="obsidiana"] .t-obsidiana,
+[data-theme="dragon"] .t-dragon,[data-theme="muerte"] .t-muerte{display:block}
 
 /* Forja: fuego en dos capas con distorsión de calor estática; parpadean con transform */
 .o-fire{z-index:1;left:4px;top:-40px;width:190px;height:46px}
@@ -209,6 +255,78 @@
 [data-theme="obsidiana"] :is(.stat .v,.ab .v,.hp-num){background:linear-gradient(180deg,#fff2c0,#e8b64a 60%,#c08a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="obsidiana"] .lab{color:#d8b46a}
 [data-theme="obsidiana"] .cn{filter:brightness(1.2)}
+
+/* ===== v1.3 PREMIUM: Dracónico y Muerte (marcos, cabecera, barra, separadores, barras de vida y ambiente) ===== */
+[data-theme="dragon"] .sword,[data-theme="muerte"] .sword{display:none}
+.tab>.box:not(.dice){position:relative}
+:is([data-theme="dragon"],[data-theme="muerte"]) .tab>.box+.box{margin-top:18px} /* sitio para cuernos y calaveras */
+
+/* Dracónico: escamas en marcos y cabecera, cuernos y garras en los bordes, alas y cabeza de dragón, calor que sube */
+[data-theme="dragon"] :is(.fr,.tab)>.box{background:linear-gradient(0deg,rgba(255,80,20,.12),transparent 42%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 7a8 7 0 0 0 16 0M-8 14a8 7 0 0 0 16 0M8 14a8 7 0 0 0 16 0M-8 0a8 7 0 0 0 16 0M8 0a8 7 0 0 0 16 0' fill='none' stroke='%23ff7838' stroke-opacity='.13'/%3E%3C/svg%3E"),linear-gradient(180deg,rgba(255,255,255,.04),transparent 45%),var(--card);
+  box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(245,184,74,.42),0 8px 20px rgba(0,0,0,.55),0 8px 18px -8px rgba(255,70,10,.4)}
+[data-theme="dragon"] :is(.fr,.tab)>.box:focus-within{box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(245,184,74,.42),0 8px 20px rgba(0,0,0,.55),0 0 16px var(--glowS)}
+[data-theme="dragon"] .tab>.box:not(.dice)::before,[data-theme="dragon"] .tab>.box:not(.dice)::after{content:"";position:absolute;z-index:3;top:-6px;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='1' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%233a1a0a'/%3E%3Cstop offset='.6' stop-color='%23b8946a'/%3E%3Cstop offset='1' stop-color='%23f4e4c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 25V12q0-7 7-7h13' fill='none' stroke='%23b0341c' stroke-width='2.6'/%3E%3Cpath d='M5 25V12q0-7 7-7h13' fill='none' stroke='%23ffc878' stroke-width='.8'/%3E%3Cpath d='M11 13C7 9 3 5 .5 .5 5 2.5 10 5 14 10z' fill='url(%23h)' stroke='%231a0802' stroke-width='.5'/%3E%3Ccircle cx='11.5' cy='11.5' r='2.6' fill='%23ff3a14' stroke='%23ffd890' stroke-width='.7'/%3E%3Ccircle cx='10.8' cy='10.8' r='.7' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,90,20,.5))}
+[data-theme="dragon"] .tab>.box:not(.dice)::before{left:-6px}
+[data-theme="dragon"] .tab>.box:not(.dice)::after{right:-6px;transform:scaleX(-1)}
+.o-claw{z-index:4;width:28px;height:22px;bottom:-12px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}.o-claw.l{left:-9px}.o-claw.r{right:-9px;transform:scaleX(-1)}
+.o-spikes{z-index:1;top:-11px;left:50%;width:120px;height:12px;margin-left:-60px}
+.o-heat{z-index:1;left:8%;right:8%;bottom:-18px;height:36px;background:radial-gradient(50% 60% at 50% 35%,rgba(255,96,20,.5),rgba(255,40,0,.16) 55%,transparent 75%);animation:o-heat 7s ease-in-out infinite alternate}
+@keyframes o-heat{from{opacity:.55;transform:translateY(3px) scaleY(.85)}to{opacity:1;transform:translateY(-4px) scaleY(1.12)}}
+.o-wing{z-index:1;width:80px;height:52px;top:-34px;filter:drop-shadow(0 0 6px rgba(255,70,10,.35))}.o-wing.l{left:-12px}.o-wing.r{right:-12px;transform:scaleX(-1)}
+.o-drake{z-index:1;width:76px;height:68px;right:80px;top:-56px;filter:drop-shadow(0 0 8px rgba(255,80,10,.45))}
+[data-theme="dragon"] .top{background:linear-gradient(180deg,rgba(176,52,28,.2),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 7a8 7 0 0 0 16 0M-8 14a8 7 0 0 0 16 0M8 14a8 7 0 0 0 16 0M-8 0a8 7 0 0 0 16 0M8 0a8 7 0 0 0 16 0' fill='none' stroke='%23ff7838' stroke-opacity='.13'/%3E%3C/svg%3E"),var(--navbg);border-bottom:1px solid #b0341c;box-shadow:0 1px 0 rgba(255,200,120,.22),0 6px 18px rgba(255,70,10,.18)}
+[data-theme="dragon"] .brand b{background:linear-gradient(180deg,#fff0b0,#f5b84a 48%,#e86a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="dragon"] .logo{border-color:#b0341c;box-shadow:inset 0 0 10px rgba(255,80,20,.35)}
+[data-theme="dragon"] .logo-mask{background:linear-gradient(180deg,#ffe08a,#ff6a1a)}
+[data-theme="dragon"] .photo{border-color:#e0602a;box-shadow:0 0 0 1px #3a0703,0 0 10px rgba(255,90,20,.5)}
+[data-theme="dragon"] .nav{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 7a8 7 0 0 0 16 0M-8 14a8 7 0 0 0 16 0M8 14a8 7 0 0 0 16 0M-8 0a8 7 0 0 0 16 0M8 0a8 7 0 0 0 16 0' fill='none' stroke='%23ff7838' stroke-opacity='.13'/%3E%3C/svg%3E"),var(--navbg);border-top-color:#b0341c;box-shadow:0 -1px 0 rgba(255,200,120,.2),0 -6px 18px rgba(255,70,10,.16)}
+[data-theme="dragon"] :is(.stat .v,.ab .v,.hp-num){text-shadow:0 0 10px rgba(255,90,20,.45)}
+[data-theme="dragon"] .bar{border-color:#6a1a0c;background:#120403}
+[data-theme="dragon"] .bar:not(.mp) i{background:radial-gradient(circle at 30% 40%,rgba(50,6,0,.6) 0 1.4px,transparent 2px) 0 0/13px 10px,radial-gradient(circle at 70% 70%,rgba(255,240,170,.75) 0 .8px,transparent 1.4px) 0 0/17px 10px,
+  linear-gradient(180deg,rgba(255,230,150,.45),transparent 45%,rgba(60,0,0,.35)),linear-gradient(90deg,#4a0500,#b01800 28%,#ff5200 62%,#ffa020 86%,#ffe28a);box-shadow:0 0 10px rgba(255,80,10,.6)}
+.pk-ring[data-theme="dragon"]{border-color:#e0602a;box-shadow:0 0 0 2px #3a0703,0 0 0 4px rgba(245,184,74,.55),0 0 18px rgba(255,90,20,.55),0 4px 10px rgba(0,0,0,.6)}
+
+/* Muerte: marcos de hueso con nudillos, calaveras, vértebras en separadores, cabecera y barra; líquido tóxico */
+[data-theme="muerte"] :is(.fr,.tab)>.box{border-style:solid;border-radius:6px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Cg fill='%23dcd4b6' stroke='%2316180f' stroke-width='.7'%3E%3Ccircle cx='15.4' cy='4.6' r='2.6'/%3E%3Ccircle cx='15.4' cy='9.4' r='2.6'/%3E%3Ccircle cx='26.6' cy='4.6' r='2.6'/%3E%3Ccircle cx='26.6' cy='9.4' r='2.6'/%3E%3Ccircle cx='15.4' cy='32.6' r='2.6'/%3E%3Ccircle cx='15.4' cy='37.4' r='2.6'/%3E%3Ccircle cx='26.6' cy='32.6' r='2.6'/%3E%3Ccircle cx='26.6' cy='37.4' r='2.6'/%3E%3Ccircle cx='4.6' cy='15.4' r='2.6'/%3E%3Ccircle cx='9.4' cy='15.4' r='2.6'/%3E%3Ccircle cx='4.6' cy='26.6' r='2.6'/%3E%3Ccircle cx='9.4' cy='26.6' r='2.6'/%3E%3Ccircle cx='32.6' cy='15.4' r='2.6'/%3E%3Ccircle cx='37.4' cy='15.4' r='2.6'/%3E%3Ccircle cx='32.6' cy='26.6' r='2.6'/%3E%3Ccircle cx='37.4' cy='26.6' r='2.6'/%3E%3Cpath d='M15 4.4h12v5.2H15zM15 32.4h12v5.2H15zM4.4 15v12h5.2V15zM32.4 15v12h5.2V15z'/%3E%3Ccircle cx='12.6' cy='4.2' r='2.8'/%3E%3Ccircle cx='4.2' cy='12.6' r='2.8'/%3E%3Ccircle cx='29.4' cy='4.2' r='2.8'/%3E%3Ccircle cx='37.8' cy='12.6' r='2.8'/%3E%3Ccircle cx='12.6' cy='37.8' r='2.8'/%3E%3Ccircle cx='4.2' cy='29.4' r='2.8'/%3E%3Ccircle cx='29.4' cy='37.8' r='2.8'/%3E%3Ccircle cx='37.8' cy='29.4' r='2.8'/%3E%3Ccircle cx='7' cy='7' r='5.6'/%3E%3Ccircle cx='35' cy='7' r='5.6'/%3E%3Ccircle cx='7' cy='35' r='5.6'/%3E%3Ccircle cx='35' cy='35' r='5.6'/%3E%3C/g%3E%3Cpath d='M16 5.6h10M16 33.6h10M5.6 16v10M33.6 16v10' stroke='%23fff' stroke-opacity='.55' stroke-width='.9'/%3E%3Cpath d='M16 8.6h10M16 36.6h10M8.6 16v10M36.6 16v10' stroke='%237a7258' stroke-opacity='.6' stroke-width='.8'/%3E%3Cg fill='%23fff' opacity='.5'%3E%3Ccircle cx='5.4' cy='5.2' r='1.6'/%3E%3Ccircle cx='33.4' cy='5.2' r='1.6'/%3E%3Ccircle cx='5.4' cy='33.2' r='1.6'/%3E%3Ccircle cx='33.4' cy='33.2' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 14 / 12px / 3px round;
+  background:radial-gradient(120% 60% at 50% 112%,rgba(110,255,70,.09),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.035),transparent 45%),var(--card);
+  box-shadow:inset 0 0 22px rgba(0,0,0,.6),0 8px 22px rgba(0,0,0,.6),0 0 16px rgba(110,255,70,.07)}
+[data-theme="muerte"] :is(.fr,.tab)>.box:focus-within{box-shadow:inset 0 0 22px rgba(0,0,0,.6),0 8px 22px rgba(0,0,0,.6),0 0 18px var(--glowS)}
+[data-theme="muerte"] :is(.cn,.gm){display:none}
+[data-theme="muerte"] .tab>.box:not(.dice)::before{content:"";position:absolute;z-index:3;top:-13px;left:50%;width:20px;height:21px;margin-left:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 21'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f0da'/%3E%3Cstop offset='.55' stop-color='%23d6cdb0'/%3E%3Cstop offset='1' stop-color='%238f866c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 1C4.6 1 1.2 4.8 1.2 9.6c0 2.8 1.2 4.6 2.8 5.8V18c0 .8.6 1.4 1.4 1.4h9.2c.8 0 1.4-.6 1.4-1.4v-2.6c1.6-1.2 2.8-3 2.8-5.8C18.8 4.8 15.4 1 10 1z' fill='url(%23b)' stroke='%231a1c14' stroke-width='.7'/%3E%3Cpath d='M4.2 9.2c0-1.6 1.2-2.6 2.6-2.4 1.4.2 2 1.4 1.8 2.8-.2 1.2-1.2 1.8-2.4 1.6-1.2-.2-2-.8-2-2zM15.8 9.2c0-1.6-1.2-2.6-2.6-2.4-1.4.2-2 1.4-1.8 2.8.2 1.2 1.2 1.8 2.4 1.6 1.2-.2 2-.8 2-2z' fill='%230a0d08'/%3E%3Ccircle cx='6.5' cy='9.4' r='.9' fill='%239dff6a'/%3E%3Ccircle cx='13.5' cy='9.4' r='.9' fill='%239dff6a'/%3E%3Cpath d='M10 11.6l-1.2 2.4h2.4z' fill='%230a0d08'/%3E%3Cpath d='M6 16v3M8 16.2v3.2M10 16.2v3.2M12 16.2v3.2M14 16v3' stroke='%231a1c14' stroke-width='.6'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 0 4px rgba(110,255,70,.45)) drop-shadow(0 2px 2px #000)}
+.o-skull{z-index:4;width:20px;height:21px;top:-12px;filter:drop-shadow(0 0 4px rgba(110,255,70,.45)) drop-shadow(0 2px 2px #000)}.o-skull.l{left:-9px}.o-skull.r{right:-9px}
+.o-scythe{z-index:1;width:40px;height:74px;right:100px;top:-60px;transform:rotate(10deg);filter:drop-shadow(0 0 6px rgba(110,255,70,.3))}
+[data-theme="muerte"] .top::after,[data-theme="muerte"] .nav::before{content:"";position:absolute;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6h16' stroke='%236f6852' stroke-width='1.6'/%3E%3Cpath d='M8 2.4 6.6 0h2.8zM8 9.6 6.6 12h2.8z' fill='%23b4ab8e'/%3E%3Crect x='3.6' y='2.4' width='8.8' height='7.2' rx='3.2' fill='%23ddd5b8' stroke='%2316180f' stroke-width='.6'/%3E%3Cpath d='M5.4 4.4h5.2' stroke='%23fff' stroke-opacity='.55' stroke-width='.7'/%3E%3Cpath d='M5 7.6h6' stroke='%236f6852' stroke-width='.5'/%3E%3C/svg%3E") repeat-x center/auto 12px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(110,255,70,.25))}
+[data-theme="muerte"] .top::after{bottom:-7px}
+[data-theme="muerte"] .nav::before{top:-7px}
+[data-theme="muerte"] .brand b{color:#e6dfc4;text-shadow:0 0 10px rgba(110,255,70,.45)}
+[data-theme="muerte"] .logo{border-color:#8d917c;box-shadow:inset 0 0 10px rgba(110,255,70,.2)}
+[data-theme="muerte"] .photo{border-color:#d9d1b5;box-shadow:0 0 0 1px #16180f,0 0 10px rgba(110,255,70,.45)}
+[data-theme="muerte"] :is(.stat .v,.ab .v,.hp-num){text-shadow:0 0 10px rgba(110,255,70,.35)}
+[data-theme="muerte"] .bar{border-color:#3a4a32;background:#060806}
+[data-theme="muerte"] .bar:not(.mp) i{background:radial-gradient(circle,rgba(230,255,200,.75) 0 .9px,transparent 1.4px) 3px 2px/11px 9px,radial-gradient(circle,rgba(230,255,200,.45) 0 1.3px,transparent 1.8px) 8px 5px/17px 10px,
+  linear-gradient(180deg,rgba(220,255,170,.5),transparent 35%,rgba(0,30,0,.4)),linear-gradient(90deg,#0b3206,#2a8010 40%,#5ed824 75%,#b6ff6a);box-shadow:0 0 10px rgba(110,255,60,.55)}
+[data-theme="muerte"] .bar.mp i{background:linear-gradient(180deg,rgba(220,255,250,.35),transparent 40%),linear-gradient(90deg,#0d3a34,#2aa08a 60%,#6ff0d0)}
+.pk-ring[data-theme="muerte"]{border-color:#d9d1b5;box-shadow:0 0 0 2px #16180f,0 0 0 4px rgba(141,145,124,.6),0 0 18px rgba(110,255,70,.5),0 4px 10px rgba(0,0,0,.6)}
+
+/* Separadores (títulos de grupo): espinazo de dragón / vértebras */
+:is([data-theme="dragon"],[data-theme="muerte"]) .grp{display:flex;align-items:center;gap:8px}
+:is([data-theme="dragon"],[data-theme="muerte"]) .grp::after{content:"";flex:1;min-width:24px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%235a1a0a'/%3E%3Cstop offset='.6' stop-color='%23c9a06a'/%3E%3Cstop offset='1' stop-color='%23f4e4c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 11.4h14' stroke='%23b0341c' stroke-width='1.2'/%3E%3Cpath d='M2 11.4C4 7.6 7 4 12 1.4 10 5 10 8.6 11 11.4z' fill='url(%23h)' stroke='%231a0802' stroke-width='.5'/%3E%3C/svg%3E") repeat-x left center/auto 12px;opacity:.9}
+[data-theme="muerte"] .grp::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6h16' stroke='%236f6852' stroke-width='1.6'/%3E%3Cpath d='M8 2.4 6.6 0h2.8zM8 9.6 6.6 12h2.8z' fill='%23b4ab8e'/%3E%3Crect x='3.6' y='2.4' width='8.8' height='7.2' rx='3.2' fill='%23ddd5b8' stroke='%2316180f' stroke-width='.6'/%3E%3Cpath d='M5.4 4.4h5.2' stroke='%23fff' stroke-opacity='.55' stroke-width='.7'/%3E%3Cpath d='M5 7.6h6' stroke='%236f6852' stroke-width='.5'/%3E%3C/svg%3E")}
+
+/* Ambiente: chispas de fuego (Dracónico) y niebla verde (Muerte), ≤10 */
+.fx-fire i{bottom:-6px;opacity:0;background:#ffcf6a;box-shadow:0 0 6px 2px #ff4a00,0 0 12px 4px rgba(255,60,0,.35);will-change:transform,opacity;animation:fx-up var(--d) linear var(--dl) infinite}
+.fx-mist i{background:radial-gradient(closest-side,rgba(120,255,90,.11),rgba(90,200,70,.05) 55%,transparent);will-change:transform,opacity;animation:fx-drift var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes fx-drift{from{transform:translateX(0);opacity:.3}to{transform:translateX(var(--dx));opacity:1}}
+
+/* Ajustes: temas premium con cinta de pan de oro (gratis: «premium» es el aspecto) */
+.swatch-h{margin:14px 0 8px;font-size:14px;color:#e8c46e}
+.swatch-p{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.swatch-p .swatch{width:100%}
+.ribbon{position:relative;z-index:1;margin-top:-7px;padding:2px 14px 3px;font:700 10px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.14em;color:#3a2205;
+  background:linear-gradient(180deg,#fff4c0,#f0c45a 40%,#b8862a 58%,#f6d77a);clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%)}
+.swatch[data-theme="dragon"] .swatch-dot{background:radial-gradient(circle at 35% 30%,#ffd890,#ff3a14 50%,#4a0500),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 7a8 7 0 0 0 16 0M-8 14a8 7 0 0 0 16 0M8 14a8 7 0 0 0 16 0M-8 0a8 7 0 0 0 16 0M8 0a8 7 0 0 0 16 0' fill='none' stroke='%23ff7838' stroke-opacity='.13'/%3E%3C/svg%3E");border-color:#ffc878}
+.swatch[data-theme="muerte"] .swatch-dot{background:radial-gradient(circle at 50% 75%,rgba(110,255,70,.6),transparent 60%),radial-gradient(circle at 35% 30%,#f6f0da,#d6cdb0 50%,#5a5440);border-color:#efe8cc}
+
 
 /* Sin animación: «Efectos animados» apagado o movimiento reducido (las partículas de fondo ni se crean) */
 [data-fx="off"] :is(.fr,.fr *,.swell){animation:none!important}

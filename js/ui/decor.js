@@ -20,6 +20,32 @@ export const DEFS = `
 <linearGradient id="amberE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#7a3005"/></linearGradient>
 <linearGradient id="potG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dffc4"/><stop offset=".5" stop-color="#2fd08a"/><stop offset="1" stop-color="#0a5a34"/></linearGradient>
 <radialGradient id="glowG" cx=".5" cy=".5"><stop offset="0" stop-color="#c8ffe0" stop-opacity=".8"/><stop offset=".5" stop-color="#2fd08a" stop-opacity=".35"/><stop offset="1" stop-color="#2fd08a" stop-opacity="0"/></radialGradient>
+<!-- v1.3 Dracónico y Muerte -->
+<linearGradient id="dWing" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a0c06"/><stop offset=".55" stop-color="#2a0503"/><stop offset="1" stop-color="#120201"/></linearGradient>
+<linearGradient id="dHide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8341a"/><stop offset=".45" stop-color="#6a1008"/><stop offset="1" stop-color="#1a0302"/></linearGradient>
+<linearGradient id="horn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a1a0a"/><stop offset=".6" stop-color="#b8946a"/><stop offset="1" stop-color="#f4e4c0"/></linearGradient>
+<radialGradient id="dEye" cx=".5" cy=".5"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4a00"/></radialGradient>
+<linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f0da"/><stop offset=".55" stop-color="#d6cdb0"/><stop offset="1" stop-color="#8f866c"/></linearGradient>
+<g id="skull"><path d="M10 1C4.6 1 1.2 4.8 1.2 9.6c0 2.8 1.2 4.6 2.8 5.8V18c0 .8.6 1.4 1.4 1.4h9.2c.8 0 1.4-.6 1.4-1.4v-2.6c1.6-1.2 2.8-3 2.8-5.8C18.8 4.8 15.4 1 10 1z" fill="url(#bone)" stroke="#1a1c14" stroke-width=".7"/>
+<path d="M4.2 9.2c0-1.6 1.2-2.6 2.6-2.4 1.4.2 2 1.4 1.8 2.8-.2 1.2-1.2 1.8-2.4 1.6-1.2-.2-2-.8-2-2zM15.8 9.2c0-1.6-1.2-2.6-2.6-2.4-1.4.2-2 1.4-1.8 2.8.2 1.2 1.2 1.8 2.4 1.6 1.2-.2 2-.8 2-2z" fill="#0a0d08"/>
+<circle cx="6.5" cy="9.4" r=".9" fill="#9dff6a"/><circle cx="13.5" cy="9.4" r=".9" fill="#9dff6a"/><path d="M10 11.6l-1.2 2.4h2.4z" fill="#0a0d08"/>
+<path d="M6 16v3M8 16.2v3.2M10 16.2v3.2M12 16.2v3.2M14 16v3" stroke="#1a1c14" stroke-width=".6"/><path d="M4.6 4.6c1.4-1.6 3.4-2.2 5-2.2" stroke="#fff" stroke-width=".8" fill="none" opacity=".6"/></g>
+<g id="d-head"><path d="M6 64C8 46 14 34 26 24c4-4 8-7 13-8l4-3c5-1 10 0 14 2l12 4c2 1 2 3 0 4l-8 2 6 2c1 1 1 2-1 3l-11 3c-4 1-8 0-11-2-5 4-9 9-12 16-3 7-4 13-4 17z" fill="url(#dHide)" stroke="#120201" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M40 14C34 8 26 5 16 6c7 1 13 4 18 10zM46 12C44 6 39 1 32-1c4 3 7 7 8 12z" fill="url(#horn)" stroke="#1a0802" stroke-width=".6"/>
+<path d="M50 25l11-2M52 28h8" stroke="#120201" stroke-width=".7"/><path d="M57 25l1.6 2.4 1-2.6M53 25.6l1 2 1-2" fill="#f4e4c0" stroke="#1a0802" stroke-width=".3"/>
+<ellipse cx="48" cy="17.4" rx="2.6" ry="1.5" fill="url(#dEye)" transform="rotate(-12 48 17.4)"/><path d="M48 16.2v2.4" stroke="#1a0200" stroke-width=".7"/>
+<path d="M23 28l-6-3 2 6M17 38l-7-2 3 6M12 50l-7 0 4 5" fill="#3a0804" stroke="#120201" stroke-width=".5"/>
+<path d="M28 30c3 2 5 6 5 10M22 40c3 2 4 5 4 9M34 24c3 1 5 3 6 6" stroke="#ff8a3a" stroke-width=".6" fill="none" opacity=".45"/>
+<path d="M66 22c3 0 4-2 4-2" stroke="#ff9a3a" stroke-width=".7" fill="none" opacity=".7"/></g>
+<g id="d-wing"><path d="M78 50C72 34 60 18 42 6l-3 4C36 22 24 28 4 26c8 5 13 9 15 15 4-4 11-5 17-1 2-6 8-8 14-5 2-5 8-7 13-4z" fill="url(#dWing)" stroke="#120201" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M42 6L4 26M42 8L19 41M44 10L36 40M48 14L50 35M54 20L63 31" stroke="#a8301c" stroke-width=".9" fill="none" opacity=".75"/><path d="M42 6l-2-6 5 5z" fill="url(#horn)"/>
+<path d="M78 50C72 34 60 18 42 6" stroke="#ff8a3a" stroke-width=".7" fill="none" opacity=".5"/></g>
+<g id="d-claw"><path d="M2 8c2-6 10-8 16-5 4 2 6 6 5 9z" fill="url(#dHide)" stroke="#120201" stroke-width=".6"/>
+<path d="M6 10c-2 4-2 8 0 11 0-4 2-7 4-9zM13 11c-1 4 0 8 2 10 0-4 1-7 2-9zM20 10c1 3 3 6 6 7-1-3-1-6-1-8z" fill="url(#horn)" stroke="#1a0802" stroke-width=".5"/>
+<path d="M5 6c3-2 7-3 10-2M8 8c2-1 5-1 7 0" stroke="#ff8a3a" stroke-width=".5" fill="none" opacity=".5"/></g>
+<g id="scythe"><path d="M30 6L6 68" stroke="url(#leather)" stroke-width="2.6" stroke-linecap="round"/><path d="M26 16l-5-2M18 36l-5-2" stroke="url(#bone)" stroke-width="2"/>
+<path d="M30 6C22-2 6-2-4 6c10-3 20-1 28 7z" fill="#c9ccc4" stroke="#1a1c14" stroke-width=".7"/><path d="M28 8C20 2 8 1-2 5" stroke="#fff" stroke-width=".5" fill="none" opacity=".7"/>
+<path d="M-2 6c4 0 6 1 7 3" stroke="#7dff5a" stroke-width=".6" fill="none" opacity=".8"/><circle cx="30" cy="6" r="2.2" fill="url(#bone)" stroke="#1a1c14" stroke-width=".5"/></g>
 <clipPath id="cameo"><ellipse cx="23" cy="24" rx="11.5" ry="15.5"/></clipPath>
 <!-- Calor del fuego: filtro estático (animar el filtro cuesta demasiado; el parpadeo va por transform) -->
 <filter id="heat" x="-20%" y="-40%" width="140%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -206,6 +232,21 @@ const ORN = {
   ],
 };
 
+// Comunes a todos los marcos (v1.3): Dracónico (garras, cuernos y calor que sube) y Muerte (calaveras en las esquinas).
+const ALL = [
+  svg('t-dragon o-claw l', '0 0 28 22', '<use href="#d-claw"/>'), svg('t-dragon o-claw r', '0 0 28 22', '<use href="#d-claw"/>'),
+  svg('t-dragon o-spikes', '0 0 120 12', [6, 22, 38, 54, 70, 86, 102].map((x, i) => `<path d="M${x} 12c1-5 3-9 ${i % 2 ? 7 : 8}-12-1 5-1 9 1 12z" fill="url(#horn)" stroke="#1a0802" stroke-width=".5"/>`).join('')),
+  '<i class="orn t-dragon o-heat" aria-hidden="true"></i>',
+  svg('t-muerte o-skull l', '0 0 20 21', '<use href="#skull"/>'), svg('t-muerte o-skull r', '0 0 20 21', '<use href="#skull"/>'),
+];
+ORN.hp.push(
+  // Dracónico: alas tras el marco y la cabeza del dragón asomando (en lugar de la espada)
+  svg('t-dragon o-wing l', '0 0 80 52', '<use href="#d-wing"/>'), svg('t-dragon o-wing r', '0 0 80 52', '<use href="#d-wing"/>'),
+  svg('t-dragon o-drake', '0 0 72 64', '<use href="#d-head"/>'),
+  // Muerte: guadaña en lugar de la espada
+  svg('t-muerte o-scythe', '-6 -4 40 74', '<use href="#scythe"/>'),
+);
+
 const CORNERS = ['tl', 'tr', 'bl', 'br'].map(p => `<svg class="cn ${p}" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><use href="#corner"/></svg>`).join('');
 const GEM_VB = { round: '10 10', pear: '9 12', emerald: '10 10', trill: '11 10', marq: '14 11' };
 
@@ -216,7 +257,7 @@ export function frame(el, { gems = [], sword = false, kind } = {}) {
   wrap.className = `fr fr-${kind}`;
   const deco = [
     sword ? svg('sword', '0 0 24 64', '<use href="#o-sword"/>') + svg('t-infernal o-swb', '0 0 24 64', '<path d="M10.2 34c.6 4 .2 8 1 12 .6 3 1.6 5 1.2 9l1.2-1V30c-1 1-2.6 2-3.4 4z" fill="url(#bl3)" opacity=".9"/><circle cx="12.6" cy="57" r="1.2" fill="#c3120f"/>') : '',
-    ...(ORN[kind] ?? []),
+    ...(ORN[kind] ?? []), ...ALL,
   ].join('');
   wrap.insertAdjacentHTML('afterbegin', deco);
   el.insertAdjacentHTML('afterbegin', CORNERS + gems.map(g => {
@@ -234,14 +275,14 @@ export function injectDefs() {
   defs.insertAdjacentHTML('beforeend', DEFS);
 }
 
-// Capa de ambiente: brasas (Forja), partículas mágicas (Arcano) o estrellas por toda la pantalla (Celestial).
+// Capa de ambiente: brasas (Forja), chispas de fuego (Dracónico), partículas mágicas (Arcano), niebla verde (Muerte) o estrellas (Celestial).
 // Se crea/destruye solo al cambiar de tema o de efectos; sin efectos o con «reducir movimiento» no existe.
 const reduce = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 let fxKey = null, last = ['', true];
 reduce?.addEventListener?.('change', () => ambient(...last));
 export function ambient(theme, on) {
   last = [theme, on];
-  const kind = !on || reduce?.matches ? '' : { forja: 'ember', arcano: 'spark', celestial: 'star' }[theme] ?? '';
+  const kind = !on || reduce?.matches ? '' : { forja: 'ember', arcano: 'spark', celestial: 'star', dragon: 'fire', muerte: 'mist' }[theme] ?? '';
   if (kind === fxKey) return;
   fxKey = kind;
   document.getElementById('fx')?.remove();
@@ -251,13 +292,16 @@ export function ambient(theme, on) {
   layer.className = 'fx fx-' + kind;
   layer.setAttribute('aria-hidden', 'true');
   const R = Math.random;
-  const n = { ember: 7, spark: 6, star: 70 }[kind];
+  const n = { ember: 7, spark: 6, star: 70, fire: 9, mist: 6 }[kind];
   for (let k = 0; k < n; k++) {
     const i = document.createElement('i');
     if (kind === 'star') {
       const r = R() * 2 + .6;
       if (R() < .12) i.className = 'b';
       i.style.cssText = `left:${R() * 100}%;top:${R() * 100}%;width:${r}px;height:${r}px;--d:${2 + R() * 4}s;--dl:${-R() * 5}s`;
+    } else if (kind === 'mist') {
+      const r = 120 + R() * 140; // jirones grandes y lentos (degradado radial, sin filtros)
+      i.style.cssText = `left:${R() * 100 - 30}%;top:${30 + R() * 60}%;width:${r}px;height:${r * .45}px;--d:${16 + R() * 14}s;--dl:${-R() * 20}s;--dx:${40 + R() * 70}px`;
     } else {
       const r = R() * 2.4 + 1;
       i.style.cssText = `left:${R() * 100}%;width:${r}px;height:${r}px;--d:${3 + R() * 4}s;--dl:${-R() * 7}s;--dx:${(R() - .5) * 60}px;--h:${180 + R() * 320}px`;

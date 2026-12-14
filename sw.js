@@ -1,5 +1,5 @@
 // Cada despliegue: sube VERSION (si no, los móviles siguen con la caché vieja).
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'myrpg-' + VERSION;
 // Lista explícita de la app; tests/sw.test.mjs comprueba que no falte ningún fichero.
 const FILES = [
@@ -7,6 +7,7 @@ const FILES = [
   'assets/icon-192.png',
   'assets/icon-512.png',
   'assets/logo-mask.png',
+  'assets/map.svg',
   'css/base.css',
   'css/decor.css',
   'css/themes.css',

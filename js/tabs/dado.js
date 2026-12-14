@@ -5,7 +5,7 @@ import { rollWith, pushHistory, cryptoRng } from '../dice.js';
 import { keypad } from '../ui/stat.js';
 import { statView, rollText, natural, signed } from '../ui/format.js';
 
-const THEMES = ['forja', 'infernal', 'arcano', 'celestial', 'runa', 'obsidiana'];
+const THEMES = ['forja', 'infernal', 'arcano', 'celestial', 'runa', 'obsidiana', 'dragon', 'muerte'];
 const SIDES = [4, 6, 8, 10, 12, 20, 100];
 const QUICK = [['init', 'Iniciativa'], ['fort', 'Fort.'], ['ref', 'Ref.'], ['vol', 'Vol.']];
 
@@ -57,6 +57,10 @@ const DECOR = {
   celestial: `<path d="M16 30L30 22 44 14M60 86l14-10 10-14" stroke="#cfe0ff" stroke-width=".4" opacity=".45" fill="none"/><g fill="#fff"><circle cx="16" cy="30" r="1.1"/><circle cx="30" cy="22" r=".8"/><circle cx="44" cy="14" r="1.2"/><circle cx="60" cy="86" r="1"/><circle cx="74" cy="76" r=".8"/><circle cx="84" cy="62" r="1.2"/><circle cx="80" cy="30" r=".6"/><circle cx="22" cy="72" r=".7"/><circle cx="36" cy="88" r=".5"/><circle cx="68" cy="12" r=".5"/><circle cx="12" cy="52" r=".5"/><circle cx="90" cy="46" r=".6"/></g><path d="M78 20l1.1 4.4 4.4 1.1-4.4 1.1-1.1 4.4-1.1-4.4-4.4-1.1 4.4-1.1z" fill="#fff" opacity=".9"/>`,
   runa: `<rect width="100" height="100" fill="#000" filter="url(#dz-grain)"/><g fill="none" stroke-linecap="round"><path d="M20 40v13M20 40l5 3-5 3 5 7M80 38v13M76 41l8 8M84 41l-8 8" stroke="#2fd0a0" stroke-width="2.4" opacity=".35"/><path d="M20 40v13M20 40l5 3-5 3 5 7M80 38v13M76 41l8 8M84 41l-8 8" stroke="#bfffe8" stroke-width=".8"/></g><path d="M0 100V80c6-6 10-2 14-5 4-5 9-3 12 1 4-4 9-5 12 0 3-3 8-2 10 2 5-4 9-3 12 1 4-5 10-4 13 0 4-3 9-2 11 1 3-2 5-1 6 0V100z" fill="url(#dz-moss)" filter="url(#dz-fuzz)"/><g fill="#3f8a4a" filter="url(#dz-fuzz)"><circle cx="12" cy="28" r="4"/><circle cx="88" cy="26" r="3.4"/><circle cx="50" cy="6" r="3"/></g><g fill="#eaff9a"><circle cx="30" cy="84" r=".8"/><circle cx="66" cy="88" r=".7"/></g>`,
   obsidiana: `<path d="M-10 42L42 -10H56L-10 56z" fill="#fff" opacity=".28"/><path d="M-10 64L64 -10H68L-10 68z" fill="#fff" opacity=".18"/><path d="M36 110L110 36V46L46 110z" fill="#fff" opacity=".12"/>`,
+  // Dracónico: escamas de dragón con brillo de oro y vetas de brasa
+  dragon: `<rect width="100" height="100" fill="url(#dz-scales)"/><circle cx="50" cy="100" r="48" fill="url(#dz-ember)"/><path d="M14 62l9 4 4 10M86 40l-8 6-2 9M40 86l8-5 8 3" stroke="#ff7a1a" stroke-width="1.2" fill="none" opacity=".55"/><path d="M-10 40L40 -10H50L-10 50z" fill="#ffd890" opacity=".16"/>`,
+  // Muerte: hueso con poros, grietas finas y un resplandor verde desde abajo
+  muerte: `<circle cx="50" cy="104" r="46" fill="url(#dz-toxic)"/><g fill="#6a604a" opacity=".45"><circle cx="22" cy="34" r=".9"/><circle cx="27" cy="38" r=".6"/><circle cx="74" cy="28" r=".8"/><circle cx="70" cy="70" r=".7"/><circle cx="30" cy="74" r=".9"/><circle cx="80" cy="56" r=".6"/><circle cx="58" cy="16" r=".7"/></g><path d="M18 22l6 6-2 5 5 4M80 74l-5-3-1-6-5-2M60 88l-3-5 3-4" stroke="#4a4232" stroke-width=".6" fill="none" opacity=".6"/><path d="M-10 36L36 -10H44L-10 44z" fill="#fff" opacity=".22"/>`,
 };
 
 let clipN = 0;
@@ -81,6 +85,11 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <radialGradient id="dz-m-celestial" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#3a5aa8"/><stop offset=".6" stop-color="#16224a"/><stop offset="1" stop-color="#070b1c"/></radialGradient>
 <linearGradient id="dz-m-runa" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#a3a89c"/><stop offset=".6" stop-color="#626a60"/><stop offset="1" stop-color="#343a31"/></linearGradient>
 <linearGradient id="dz-m-obsidiana" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".3" stop-color="#f0c45a"/><stop offset=".55" stop-color="#b07a1e"/><stop offset=".75" stop-color="#e8b44a"/><stop offset="1" stop-color="#6a420e"/></linearGradient>
+<radialGradient id="dz-m-dragon" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#b8281a"/><stop offset=".45" stop-color="#5a0a06"/><stop offset="1" stop-color="#160201"/></radialGradient>
+<linearGradient id="dz-m-muerte" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fbf6e4"/><stop offset=".45" stop-color="#ddd3b4"/><stop offset=".8" stop-color="#a89d7e"/><stop offset="1" stop-color="#6e6650"/></linearGradient>
+<pattern id="dz-scales" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 4a5 4 0 0 0 10 0M-5 8a5 4 0 0 0 10 0M5 8a5 4 0 0 0 10 0M-5 0a5 4 0 0 0 10 0M5 0a5 4 0 0 0 10 0" fill="none" stroke="#ff9a4a" stroke-width=".6" opacity=".38"/><path d="M1.5 5.2a3.6 2.6 0 0 0 7 0" fill="none" stroke="#ffd890" stroke-width=".35" opacity=".25"/></pattern>
+<radialGradient id="dz-ember"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset="1" stop-color="#ff3a00" stop-opacity="0"/></radialGradient>
+<radialGradient id="dz-toxic"><stop offset="0" stop-color="#7dff5a" stop-opacity=".38"/><stop offset="1" stop-color="#7dff5a" stop-opacity="0"/></radialGradient>
 <linearGradient id="dz-blood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0000"/><stop offset=".6" stop-color="#9a0a08"/><stop offset="1" stop-color="#d81812"/></linearGradient>
 <radialGradient id="dz-arcglow"><stop offset="0" stop-color="#f6ecff" stop-opacity=".75"/><stop offset=".45" stop-color="#b47cff" stop-opacity=".35"/><stop offset="1" stop-color="#b47cff" stop-opacity="0"/></radialGradient>
 <linearGradient id="dz-moss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbf6a"/><stop offset=".5" stop-color="#3f8a4a"/><stop offset="1" stop-color="#1d4a26"/></linearGradient>
@@ -96,6 +105,9 @@ const FLAMES = `<svg viewBox="0 0 190 46" preserveAspectRatio="none" aria-hidden
 <path d="M0 46C6 34 10 30 14 18c4 10 2 14 8 6 2 10 10 14 6 22 6-14 12-16 14-30 6 12 4 20 12 14 0 10 6 12 4 16 6-10 10-12 10-26 8 14 8 22 14 16 2 8-2 12 0 14 6-10 12-12 12-26 6 10 10 18 10 26 4-8 8-10 10-18 5 8 4 14 8 18 4-10 8-12 8-22 7 10 8 18 10 22 2-6 6-8 6-14 4 6 5 10 4 14z" fill="url(#dz-fo)"/>
 <path d="M10 46c4-8 6-12 8-20 4 8 4 12 8 8 0 6 4 8 2 12 4-8 8-10 8-20 6 10 6 16 10 20 2-6 6-10 6-18 6 10 6 14 6 18 4-8 8-10 8-20 6 10 6 16 8 20 4-6 6-8 6-14 6 8 6 10 6 14 4-8 6-10 6-18 6 8 6 14 6 18 2-4 4-6 4-10 4 4 4 8 4 10z" fill="url(#dz-fm)"/></svg>`;
 const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l1.6 8.4L20 10l-8.4 1.6L10 20l-1.6-8.4L0 10l8.4-1.6z" fill="currentColor"/></svg>';
+// Grietas de la pifia (encima del dado, sin girar).
+const CRACK = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30l10 6 2 8 9 3M24 44l-6 6M88 34l-9 5-2 7-8 2M79 39l4 7M30 88l6-8 8-1 3-6M36 80l-6-2M74 84l-4-8-7-2" stroke="#120a06" stroke-width="2.4"/><path d="M12 30l10 6 2 8 9 3M88 34l-9 5-2 7-8 2M30 88l6-8 8-1 3-6M74 84l-4-8-7-2" stroke="#fff" stroke-width=".6" opacity=".35" transform="translate(.8 .8)"/></g></svg>';
+const GLYPHS = 'ᚠᚱᛟᚦᛉᛗᚨᛞ';
 const RING = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="47" stroke-width=".6"/><circle cx="50" cy="50" r="42" stroke-width=".4" stroke-dasharray="2 3"/><path d="M50 3L91 73H9z" stroke-width=".5"/><path d="M50 97L9 27H91z" stroke-width=".5"/></g></svg>';
 
 // Capa de efectos de fondo: ≤10 partículas por tema.
@@ -104,13 +116,15 @@ function backFx() {
   const parts = (n, cls, place) => Array.from({ length: n }, (_, i) => h('i', { class: cls, style: place(i) }));
   return h('div', { class: 'dz-back', 'aria-hidden': 'true' },
     h('div', { class: 'dz-halo' }),
-    h('div', { class: 'dz dz-forja dz-fire' }, svg(FLAMES)),
-    ...parts(6, 'dz dz-forja dz-ember', i => `left:${22 + i * 11}%;--dx:${[-8, 6, -4, 10, -6, 4][i]}px;animation-delay:${(i * 0.43).toFixed(2)}s`),
+    h('div', { class: 'dz dz-forja dz-dragon dz-fire' }, svg(FLAMES)),
+    ...parts(6, 'dz dz-forja dz-dragon dz-ember', i => `left:${22 + i * 11}%;--dx:${[-8, 6, -4, 10, -6, 4][i]}px;animation-delay:${(i * 0.43).toFixed(2)}s`),
     ...parts(2, 'dz dz-infernal dz-drop', i => `left:${[50, 47][i]}%;animation-delay:${i * 1.7}s`),
     h('div', { class: 'dz dz-arcano dz-ring' }, svg(RING)),
     ...parts(6, 'dz dz-arcano dz-spark', i => `left:${18 + i * 13}%;--dx:${[6, -6, 4, -8, 8, -4][i]}px;animation-delay:${(i * 0.5).toFixed(2)}s`),
     ...parts(8, 'dz dz-celestial dz-star', i => `left:${[6, 88, 14, 80, 4, 92, 24, 70][i]}%;top:${[10, 14, 70, 76, 40, 46, 2, 90][i]}%;animation-delay:${(i * 0.37).toFixed(2)}s`).map(e => (e.innerHTML = STAR, e)),
     ...parts(3, 'dz dz-runa dz-fly', i => `left:${[12, 82, 70][i]}%;top:${[64, 30, 82][i]}%;animation-delay:${i * 1.9}s`),
+    ...parts(4, 'dz dz-muerte dz-mist', i => `left:${[-10, 40, 10, 55][i]}%;top:${[58, 66, 20, 30][i]}%;animation-delay:${-i * 2.2}s`),
+    ...parts(3, 'dz dz-muerte dz-mote', i => `left:${[20, 74, 60][i]}%;animation-delay:${i * 1.3}s`),
     ...parts(2, 'dz dz-obsidiana dz-glint', i => `left:${[18, 80][i]}%;top:${[16, 66][i]}%;animation-delay:${i * 1.5}s`).map(e => (e.innerHTML = STAR, e)));
 }
 
@@ -130,7 +144,8 @@ export function render(root, ctx) {
   const defs = h('div', { class: 'dz-defs' }); defs.innerHTML = DEFS;
   const num = h('span', { class: 'die-num', 'aria-hidden': 'true' });
   const rot = h('span', { class: 'die-rot' });
-  const dieBtn = h('button', { type: 'button', class: 'die-btn', onclick: () => roll(sel.sides) }, rot);
+  const crack = h('span', { class: 'die-crack', 'aria-hidden': 'true' }); crack.innerHTML = CRACK;
+  const dieBtn = h('button', { type: 'button', class: 'die-btn', onclick: () => roll(sel.sides) }, rot, crack);
   const stage = h('div', { class: 'die-stage' }, backFx(), dieBtn);
   const total = h('b', { class: 'die-total' });
   const brk = h('span', { class: 'die-brk' });
@@ -164,12 +179,35 @@ export function render(root, ctx) {
     tag.hidden = !nat;
   };
 
+  // Efectos de la tirada (estela, chispas, anillo, oro del 20 y humo del 1): solo transform/opacity y se quitan al acabar.
+  // Sin efectos o con «reducir movimiento» no se crean: el resultado aparece sin más.
+  let fxTimer = 0;
+  const clearFx = () => { clearTimeout(fxTimer); stage.querySelectorAll('.dz-burst,.die-ghost').forEach(e => e.remove()); };
+  const fx = nat => {
+    clearFx();
+    if (document.documentElement.dataset.fx === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ghosts = [1, 2].map(k => { const g = rot.cloneNode(true); g.className = `die-rot die-ghost g${k}`; g.querySelector('.die-num')?.remove();
+      g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); // sin ids duplicados; el clip sigue apuntando al del dado real
+      g.addEventListener('animationend', e => { if (e.target === g && e.animationName === 'dz-ghost') g.remove(); });
+      return g; });
+    rot.before(...ghosts);
+    const n = nat === 'crit' ? 30 : 22, R = Math.random;
+    stage.append(h('div', { class: 'dz-burst' + (nat ? ' ' + nat : ''), 'aria-hidden': 'true' },
+      nat === 'crit' ? h('i', { class: 'dz-rays' }) : null,
+      h('i', { class: 'dz-wave' }),
+      ...(nat === 'fumble' ? [-30, -12, 8, 26, 0].map((x, i) => h('i', { class: 'dz-smoke', style: `--x:${x}px;animation-delay:${.7 + i * .08}s` })) : []),
+      ...Array.from({ length: n }, (_, i) => h('i', { class: 'dz-pt', dataset: { g: GLYPHS[i % GLYPHS.length] },
+        style: `--a:${(i / n * 360 + R() * 12).toFixed(1)}deg;--d:${(70 + R() * 60).toFixed(0)}px;animation-delay:${(.68 + R() * .08).toFixed(2)}s` }))));
+    fxTimer = setTimeout(clearFx, 2200);
+  };
+
   const roll = sides => {
     if (sides !== sel.sides) { sel.sides = sides; shape(sides); }
     const e = { ...rollWith(sides, mod(), cryptoRng), ...(modLabel() ? { label: modLabel() } : {}) };
     ctx.set('dice.history', pushHistory(history(), e, 20));
     show(e);
     stage.classList.remove('rolling'); void stage.offsetWidth; stage.classList.add('rolling');
+    fx(natural(e));
     live.textContent = `${e.label ? e.label + ', ' : ''}d${sides}: ${e.total}${tag.textContent ? '. ' + tag.textContent : ''}`;
     paintHistory();
   };

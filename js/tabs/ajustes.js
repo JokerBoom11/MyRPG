@@ -5,6 +5,8 @@ import { BEFORE_RESTORE } from '../state.js';
 import { profileList, backupName, backupStatus } from '../ui/format.js';
 
 const THEMES = [['forja', 'Forja y brasas'], ['infernal', 'Infernal'], ['arcano', 'Arcano'], ['celestial', 'Celestial'], ['runa', 'Runa esmeralda'], ['obsidiana', 'Obsidiana y oro']];
+// «Premium» es solo el aspecto: son gratis como los demás.
+const PREMIUM = [['dragon', 'Dracónico'], ['muerte', 'Muerte']];
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
@@ -37,13 +39,18 @@ export function render(root, ctx) {
   addEventListener('myrpg:installable', onInstallable);
 
   // ---- tema y efectos ----
-  const themes = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': 'Tema del personaje' });
-  const drawThemes = () => themes.replaceChildren(...THEMES.map(([id, name]) => {
+  const themes = h('div', { role: 'radiogroup', 'aria-label': 'Tema del personaje' });
+  const swatch = ([id, name], premium) => {
     const on = (ctx.char.theme ?? 'forja') === id;
-    return h('button', { type: 'button', class: 'swatch' + (on ? ' on' : ''), role: 'radio', 'aria-checked': String(on), dataset: { theme: id },
-      onclick: () => { ctx.set('theme', id); drawThemes(); } },
+    const b = h('button', { type: 'button', class: 'swatch' + (on ? ' on' : ''), role: 'radio', 'aria-checked': String(on), dataset: { theme: id },
+      'aria-label': premium ? `${name} (premium)` : null, onclick: () => { ctx.set('theme', id); drawThemes(); } },
       h('span', { class: 'swatch-dot' }), h('span', { class: 'swatch-name' }, name));
-  }));
+    return premium ? h('div', { class: 'swatch-p' }, b, h('span', { class: 'ribbon', 'aria-hidden': 'true' }, 'PREMIUM')) : b;
+  };
+  const drawThemes = () => themes.replaceChildren(
+    h('div', { class: 'swatches' }, ...THEMES.map(t => swatch(t, false))),
+    h('h3', { class: 'swatch-h' }, 'Premium'),
+    h('div', { class: 'swatches' }, ...PREMIUM.map(t => swatch(t, true))));
   drawThemes();
   const fx = h('button', { type: 'button', role: 'switch', class: 'sw', 'aria-labelledby': 'fx-l', 'aria-checked': String(settings().effects !== false),
     onclick: e => { const v = e.currentTarget.getAttribute('aria-checked') !== 'true'; e.currentTarget.setAttribute('aria-checked', String(v)); settings().effects = v; ctx.refresh(); ctx.save(); } });
@@ -136,6 +143,6 @@ export function render(root, ctx) {
         h('button', { type: 'button', class: 'btn-sm', onclick: () => file.click() }, 'Cargar copia')),
       prev,
       file, msg),
-    h('p', { class: 'ver' }, 'MyRPG v1.2'));
+    h('p', { class: 'ver' }, 'MyRPG v1.3'));
   drawHint();
 }

@@ -12,7 +12,7 @@ export { TABS };
 export { statField, keypad } from './ui/stat.js';
 
 const $ = id => document.getElementById(id);
-const THEMES = ['forja', 'infernal', 'arcano', 'celestial', 'runa', 'obsidiana'];
+const THEMES = ['forja', 'infernal', 'arcano', 'celestial', 'runa', 'obsidiana', 'dragon', 'muerte'];
 
 let storage = null;
 try { storage = window.localStorage; } catch { /* almacenamiento bloqueado */ }

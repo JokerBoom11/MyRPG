@@ -31,7 +31,8 @@ export function render(root, ctx) {
 
   // Ecuación en fichas: término + término … = resultado (cada ficha se edita en su sitio).
   const op = t => h('span', { class: 'op', 'aria-hidden': 'true' }, t);
-  const eqn = (terms, result) => h('div', { class: 'eqn cmp' }, ...terms.filter(Boolean).flatMap((t, i) => [i ? op('+') : null, t]), op('='), result);
+  // «= total» va junto (una sola pieza al partir la línea) para que el total nunca quede lejos del «=».
+  const eqn = (terms, result) => h('div', { class: 'eqn cmp' }, ...terms.filter(Boolean).flatMap((t, i) => [i ? op('+') : null, t]), h('span', { class: 'eq-tot' }, op('='), result));
   // Lo que suman objetos/rasgos/efectos (solo lectura; se edita en su tarjeta), para que la suma cuadre.
   const mods = collectMods(c);
   const obj = (...keys) => { const n = keys.reduce((t, k) => t + (Number(mods[k]) || 0), 0); return n ? h('span', { class: 'eqc obj' }, h('span', { class: 'lab' }, 'Objetos'), h('b', {}, signed(n))) : null; };

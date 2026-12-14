@@ -43,10 +43,14 @@ export function applyHp(hp, delta, max) {
 // Maná actual limitado a 0..max solo si max > 0.
 export const clampMana = (current, max) => (max > 0 ? Math.min(max, Math.max(0, current)) : current);
 
-// Tamaño de la foto reducida: lado mayor ≤ max, sin ampliar nunca; mínimo 1 px.
-export function fitSize(w, h, max = 256) {
-  const k = Math.min(1, max / Math.max(w, h, 1));
-  return { w: Math.max(1, Math.round(w * k)), h: Math.max(1, Math.round(h * k)) };
+// Recorte de la foto: la imagen cubre un escenario cuadrado de lado `stage` (×zoom) con su centro desplazado (offsetX, offsetY) px.
+// Devuelve el cuadrado visible en píxeles de la imagen, ceñido a ella (zoom ≥ 1) para que el círculo nunca quede vacío.
+export function cropRect({ imgW, imgH, stage, zoom, offsetX, offsetY }) {
+  const W = Math.max(1, Number(imgW) || 0), H = Math.max(1, Number(imgH) || 0);
+  const scale = (Math.max(1, Number(stage) || 0) / Math.min(W, H)) * Math.max(1, Number(zoom) || 1);
+  const side = Math.min(W, H, Math.max(1, Number(stage) || 0) / scale);
+  const clamp = (v, max) => Math.min(max, Math.max(0, v));
+  return { sx: clamp(W / 2 - (Number(offsetX) || 0) / scale - side / 2, W - side), sy: clamp(H / 2 - (Number(offsetY) || 0) / scale - side / 2, H - side), sw: side, sh: side };
 }
 
 // Una entrada de rasgo racial por cada texto de la raza (forma de items/rasgos del modelo).

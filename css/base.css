@@ -243,7 +243,7 @@ h1,h2,h3,.brand b{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 /* v1.2: «¿Quién juega hoy?» sobre el mapa (igual en todos los temas) */
 .picker{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;background:#1e1208;display:flex;align-items:center;justify-content:center;
   padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));animation:pk-in .45s ease-out}
-.pk-map{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.pk-map{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none;user-select:none}
 .pk-body{position:relative;width:100%;max-width:460px;padding:22px 10px 26px;border-radius:28px;
   background:radial-gradient(ellipse at 50% 50%,rgba(26,13,4,.82),rgba(26,13,4,.66) 60%,rgba(26,13,4,0) 100%)}
 .pk-body h1{margin:0 0 18px;text-align:center;font-size:26px;color:#fbeed0;text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.6)}
@@ -273,3 +273,20 @@ h1,h2,h3,.brand b{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .imp-to{color:var(--gold)}
 .imp-unk{opacity:.6}.imp-unk li{font-size:13px;color:var(--mut);text-decoration:line-through;overflow-wrap:anywhere}
 .imp-ok{margin:0;font-weight:700;color:var(--good)}
+
+/* v1.3: «= total» nunca se separa */
+.eq-tot{display:flex;align-items:center;gap:3px;flex:none;white-space:nowrap}
+
+/* v1.3: recorte de la foto (escenario cuadrado con el círculo de la cabecera y el selector) */
+.crop{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100dvh;overflow-y:auto}
+.crop-stage{position:relative;width:min(100%,300px);aspect-ratio:1;overflow:hidden;border-radius:12px;background:#000;touch-action:none;cursor:grab;user-select:none}
+.crop-stage canvas{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:none}
+.crop-mask{position:absolute;inset:0;border-radius:50%;border:2px solid var(--edge);box-shadow:0 0 0 999px rgba(0,0,0,.62),0 0 14px var(--glowS);pointer-events:none}
+.crop-zoom{display:flex;align-items:center;gap:10px;width:min(100%,300px);color:var(--mut);font-size:20px}
+.crop-zoom input{flex:1;min-height:44px;accent-color:var(--glow)}
+.crop-prev{display:flex;align-items:center;gap:14px;width:min(100%,300px)}
+.crop-prev small{flex:1;font-size:12px;color:var(--mut)}
+.crop-prev canvas{display:block;width:100%;height:100%}
+.crop-prev .pk-ring{flex:none;transition:none}
+.crop .kp-act{width:100%}
+.crop .hp-btn.ok{background:var(--edge);color:#fff;border-color:var(--glow);font-weight:700}

@@ -44,11 +44,21 @@ test('applyHp: max 0 sin tope, delta 0, temp vacío', () => {
   assert.deepEqual(applyHp({ current: 5, temp: '' }, -2, 10), { current: 3, temp: 0 });
 });
 
-import { fitSize, traitEntries, numOr } from '../js/ui/format.js';
-test('fitSize reduce al lado mayor y no amplía', () => {
-  assert.deepEqual(fitSize(4000, 3000), { w: 256, h: 192 });
-  assert.deepEqual(fitSize(100, 50), { w: 100, h: 50 });
-  assert.deepEqual(fitSize(0, 0), { w: 1, h: 1 });
+import { cropRect, traitEntries, numOr } from '../js/ui/format.js';
+test('cropRect: sin zoom ni desplazamiento recorta el cuadrado central', () => {
+  assert.deepEqual(cropRect({ imgW: 400, imgH: 200, stage: 100, zoom: 1, offsetX: 0, offsetY: 0 }), { sx: 100, sy: 0, sw: 200, sh: 200 });
+  assert.deepEqual(cropRect({ imgW: 200, imgH: 400, stage: 100, zoom: 1, offsetX: 0, offsetY: 0 }), { sx: 0, sy: 100, sw: 200, sh: 200 });
+});
+test('cropRect: zoom y desplazamiento (px del escenario)', () => {
+  // 400×400 en escenario de 100: escala 0.25; zoom 2 → 0.5; ver 200×200; mover la imagen 20 px a la derecha = 40 px de imagen a la izquierda
+  assert.deepEqual(cropRect({ imgW: 400, imgH: 400, stage: 100, zoom: 2, offsetX: 20, offsetY: -10 }), { sx: 60, sy: 120, sw: 200, sh: 200 });
+});
+test('cropRect: nunca deja el círculo vacío (se ciñe a la imagen y zoom ≥ 1)', () => {
+  assert.deepEqual(cropRect({ imgW: 400, imgH: 200, stage: 100, zoom: 1, offsetX: 999, offsetY: -999 }), { sx: 0, sy: 0, sw: 200, sh: 200 });
+  assert.deepEqual(cropRect({ imgW: 400, imgH: 200, stage: 100, zoom: 1, offsetX: -999, offsetY: 999 }), { sx: 200, sy: 0, sw: 200, sh: 200 });
+  assert.deepEqual(cropRect({ imgW: 400, imgH: 400, stage: 100, zoom: .2, offsetX: 0, offsetY: 0 }), { sx: 0, sy: 0, sw: 400, sh: 400 });
+  const r = cropRect({ imgW: 0, imgH: 0, stage: 0, zoom: NaN, offsetX: NaN, offsetY: 0 });
+  assert.ok(Object.values(r).every(Number.isFinite) && r.sw > 0);
 });
 test('traitEntries: una por rasgo; sin raza, vacío', () => {
   let n = 0;

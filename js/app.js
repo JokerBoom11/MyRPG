@@ -48,8 +48,7 @@ addEventListener('storage', e => {
 const ctx = {
   // solo lectura: si no hay personaje usable, uno desechable solo para pintar (persist no guarda)
   db, char: (c => c && typeof c === 'object' ? c : readOnly ? newCharacter('') : c)(activeChar(db)), derived: {},
-  // this = el ctx de la pestaña (ver show): guarda en SU personaje aunque ya se haya cambiado a otro.
-  set(path, value) { setPath(this?.char ?? ctx.char, path, value); ctx.refresh(); ctx.save(); valueFx(); },
+  set(path, value) { setPath(ctx.char, path, value); ctx.refresh(); ctx.save(); valueFx(); },
   refresh() {
     ctx.derived = derive(ctx.char);
     const root = document.documentElement;
@@ -75,6 +74,9 @@ const ctx = {
   switchProfile(id) {
     const c = db.profiles[id];
     if (!c || typeof c !== 'object') return;
+    // Antes de cambiar: lo que se estaba escribiendo se guarda en el personaje de antes y su pantalla se retira,
+    // así ningún botón o campo viejo puede escribir en el nuevo.
+    if (c !== ctx.char) { document.activeElement?.blur?.(); view.replaceChildren(); }
     db.activeId = id; ctx.char = c;
     ctx.save(); show();
   },
@@ -152,12 +154,8 @@ async function show() {
   if (token !== navToken) return;
   const body = h('div', { class: 'tab', dataset: { tab: tab.id } });
   view.replaceChildren(body);
-  // La pestaña ve el ctx de siempre, salvo char, fijado a ESTE personaje: si algo suyo guarda tarde
-  // (tras cambiar de personaje) va a su dueño. Lo demás (installEvent, derived…) lee y escribe en ctx.
-  const mine = ctx.char;
-  const own = new Proxy(ctx, { get: (t, k) => (k === 'char' ? mine : t[k]), set: (t, k, v) => (k === 'char' || (t[k] = v), true) });
   try {
-    if (mod?.render) mod.render(body, own, tab.id); else body.append(soon(tab));
+    if (mod?.render) mod.render(body, ctx, tab.id); else body.append(soon(tab));
   } catch (err) {
     console.error(err);
     body.replaceChildren(h('section', { class: 'soon' }, h('p', {}, 'No se pudo mostrar esta pestaña.')));

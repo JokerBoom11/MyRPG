@@ -272,10 +272,7 @@
 .o-claw{z-index:4;width:28px;height:22px;bottom:-12px}.o-claw.l{left:-9px}.o-claw.r{right:-9px;transform:scaleX(-1)}
 .o-spikes{z-index:1;top:-11px;left:50%;width:120px;height:12px;margin-left:-60px}
 /* v1.4: el dragón grande posado sobre la tarjeta de vida, el pequeño en la esquina de cada marco y una brasa que recorre el borde */
-[data-theme="dragon"] .fr-hp{margin-top:70px}
-.o-dragon{z-index:1;width:150px;height:90px;right:14px;top:-74px}
-.fr-hp :is(.o-spikes,.o-demb){display:none!important}
-.o-demb{z-index:4;width:40px;height:24px;left:-12px;top:-18px}
+.fr-hp .o-spikes{display:none!important}
 .o-shim{z-index:4;left:14px;right:14px;top:-2px;height:4px;overflow:hidden;border-radius:2px}
 .o-shim::before{content:"";position:absolute;inset:0;width:40px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff6a1a 30%,#fff0b0 50%,#ff6a1a 70%,transparent);
   opacity:0;animation:o-shim 6s linear infinite}
@@ -328,10 +325,11 @@
 
 /* Ambiente: chispas de fuego (Dracónico) y niebla verde (Muerte), ≤10 */
 .fx-fire i{bottom:-6px;opacity:0;background:#ffcf6a;box-shadow:0 0 6px 2px #ff4a00,0 0 12px 4px rgba(255,60,0,.35);will-change:transform,opacity;animation:fx-up var(--d) linear var(--dl) infinite}
-.fx-mist i{background:radial-gradient(closest-side,rgba(120,255,90,.11),rgba(90,200,70,.05) 55%,transparent);will-change:transform,opacity;animation:fx-drift var(--d) ease-in-out var(--dl) infinite alternate}
 .lurk{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
 .lurk .eyes{position:absolute;width:84px;height:28px;opacity:0;will-change:opacity,transform;animation:fx-eyes var(--d) ease-in-out var(--dl) infinite}
 @keyframes fx-eyes{0%,30%{opacity:0;transform:scaleY(.2)}42%{opacity:.95;transform:scaleY(1)}60%{opacity:.95;transform:scaleY(1)}63%{opacity:.95;transform:scaleY(.1)}66%,80%{opacity:.95;transform:scaleY(1)}92%,100%{opacity:0;transform:scaleY(.2)}}
+.fx-mist i.mote{bottom:-6px;border-radius:50%;opacity:0;background:#b8ff8a;box-shadow:0 0 6px 2px rgba(120,255,80,.55);animation:fx-up var(--d) linear var(--dl) infinite}
+.fx-mist i:not(.mote){background:radial-gradient(closest-side,rgba(120,255,90,.11),rgba(90,200,70,.05) 55%,transparent);will-change:transform,opacity;animation:fx-drift var(--d) ease-in-out var(--dl) infinite alternate}
 @keyframes fx-drift{from{transform:translateX(0);opacity:.3}to{transform:translateX(var(--dx));opacity:1}}
 
 /* Ajustes: temas premium con cinta de pan de oro (gratis: «premium» es el aspecto) */

@@ -1,5 +1,5 @@
 // Cada despliegue: sube VERSION (si no, los móviles siguen con la caché vieja).
-const VERSION = 'v2';
+const VERSION = 'v4';
 const CACHE = 'myrpg-' + VERSION;
 // Lista explícita de la app; tests/sw.test.mjs comprueba que no falte ningún fichero.
 const FILES = [
@@ -16,6 +16,7 @@ const FILES = [
   'js/data/races.js',
   'js/data/skills.js',
   'js/dice.js',
+  'js/importer.js',
   'js/spells.js',
   'js/state.js',
   'js/tabs/ajustes.js',
@@ -25,6 +26,7 @@ const FILES = [
   'js/tabs/efectos.js',
   'js/tabs/equipo.js',
   'js/tabs/habilidades.js',
+  'js/tabs/importar.js',
   'js/tabs/inicio.js',
   'js/tabs/mascotas.js',
   'js/tabs/personaje.js',
@@ -35,6 +37,7 @@ const FILES = [
   'js/ui/fields.js',
   'js/ui/format.js',
   'js/ui/lists.js',
+  'js/ui/picker.js',
   'js/ui/stat.js',
   'js/ui/tabs.js',
   'js/util.js',

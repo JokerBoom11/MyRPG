@@ -1,11 +1,13 @@
 // Pestaña Usos por día: casillas por habilidad y «Descansar».
 import { h, uid } from '../util.js';
-import { numLabeled } from '../ui/fields.js';
+import { numLabeled, searchBox, filterCards } from '../ui/fields.js';
 import { clampUses, toggleUse, restUses } from '../ui/format.js';
 
 export function render(root, ctx) {
   const c = ctx.char;
-  const redraw = () => { root.replaceChildren(...build()); ctx.refresh(); };
+  let cards = [];
+  const search = searchBox(q => filterCards(cards, q), 'Buscar uso');
+  const redraw = () => { cards = []; root.replaceChildren(search, ...build()); filterCards(cards, search.value); ctx.refresh(); };
   const list = () => { if (!Array.isArray(c.uses)) ctx.set('uses', []); return c.uses; };
 
   const card = (u, i) => {
@@ -18,7 +20,7 @@ export function render(root, ctx) {
         onclick: () => { ctx.set(`${p}.used`, toggleUse(clampUses(u.max, u.used).used, n)); redraw(); } }, on ? '✓' : '');
     }); };
     row.replaceChildren(...boxes());
-    return h('section', { class: 'box pad form' },
+    const el = h('section', { class: 'box pad form' },
       h('div', { class: 'e-head' },
         h('input', { type: 'text', class: 'e-title', autocomplete: 'off', 'aria-label': 'Nombre', placeholder: 'Nombre (p. ej. Furia)', value: u.name ?? '',
           oninput: e => ctx.set(`${p}.name`, e.target.value) }),
@@ -30,6 +32,8 @@ export function render(root, ctx) {
         const v = clampUses(n, u.used); ctx.set(p, { ...u, ...v }); u = list()[i]; row.replaceChildren(...boxes());
       }, 1),
       row);
+    cards.push([el, () => list()[i]?.name]);
+    return el;
   };
 
   const build = () => [

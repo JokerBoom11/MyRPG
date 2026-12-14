@@ -1,6 +1,6 @@
 // Campos de formulario simples (texto y número libre) ligados al personaje.
 import { h, parseNum } from '../util.js';
-import { numOr } from './format.js';
+import { numOr, matchesQuery } from './format.js';
 
 const wrap = (label, input) => h('label', { class: 'fld' }, h('span', { class: 'lab' }, label), input);
 
@@ -18,3 +18,9 @@ export function numField(label, get, put, fallback = 0, aria = label, live = tru
   return input;
 }
 export const numLabeled = (label, ...a) => wrap(label, numField(label, ...a));
+
+// Caja de búsqueda: solo llama a onQuery(texto); quien la usa oculta tarjetas (hidden) sin redibujar, así no pierde el foco ni cambian los índices.
+export const searchBox = (onQuery, label = 'Buscar') =>
+  h('input', { type: 'search', class: 'search', autocomplete: 'off', enterkeyhint: 'search', 'aria-label': label, placeholder: label + '…', oninput: e => onQuery(e.target.value) });
+// cards: [[elemento, () => texto]]; oculta los que no coinciden con q. Las tarjetas en blanco (recién añadidas) siempre se ven.
+export const filterCards = (cards, q) => { for (const [el, text] of cards) { const t = String(text() ?? ''); el.hidden = !!t.trim() && !matchesQuery(t, q); } };

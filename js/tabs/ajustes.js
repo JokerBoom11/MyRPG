@@ -127,13 +127,15 @@ export function render(root, ctx) {
     hint,
     h('section', { class: 'box pad' }, h('h3', {}, 'Tema de este personaje'), themes),
     h('section', { class: 'box pad ajuste-row' }, h('span', { id: 'fx-l' }, 'Efectos animados'), fx),
-    h('section', {}, h('h3', {}, 'Personajes'), profiles),
+    h('section', {}, h('div', { class: 'ajuste-row' }, h('h3', {}, 'Personajes'),
+      h('button', { type: 'button', class: 'btn-sm pk-open', onclick: () => ctx.pick('inicio') }, '⇄ Cambiar de personaje')), profiles),
     h('section', { class: 'box pad' }, h('h3', {}, 'Copia de seguridad'), status,
       h('p', { class: 'mut' }, 'Tus personajes viven solo en este dispositivo. Guarda copias a menudo.'),
       h('div', { class: 'ajuste-row' },
         h('button', { type: 'button', class: 'btn-sm', onclick: saveBackup }, 'Guardar copia'),
         h('button', { type: 'button', class: 'btn-sm', onclick: () => file.click() }, 'Cargar copia')),
       prev,
-      file, msg));
+      file, msg),
+    h('p', { class: 'ver' }, 'MyRPG v1.2'));
   drawHint();
 }

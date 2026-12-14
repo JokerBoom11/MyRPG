@@ -1,13 +1,15 @@
 // Pestaña Mascotas: una tarjeta por criatura.
 import { h, uid } from '../util.js';
-import { textField, numLabeled } from '../ui/fields.js';
+import { textField, numLabeled, searchBox, filterCards } from '../ui/fields.js';
 
 const TEXT = [['tipo', 'Tipo'], ['ca', 'CA'], ['ataque', 'Ataque'], ['dano', 'Daño']];
 const SAVES = [['fort', 'Fort.'], ['ref', 'Ref.'], ['vol', 'Vol.']];
 
 export function render(root, ctx) {
   const c = ctx.char;
-  const redraw = () => { root.replaceChildren(...build()); ctx.refresh(); };
+  let cards = [];
+  const search = searchBox(q => filterCards(cards, q), 'Buscar mascota');
+  const redraw = () => { cards = []; root.replaceChildren(search, ...build()); filterCards(cards, search.value); ctx.refresh(); };
   const list = () => { if (!Array.isArray(c.pets)) ctx.set('pets', []); return c.pets; };
   const N = x => Number(x) || 0;
 
@@ -32,6 +34,7 @@ export function render(root, ctx) {
       ...SAVES.map(([k, l]) => textField(ctx, l, `${q}.${k}`, () => p[k])),
       h('label', { class: 'fld' }, h('span', { class: 'lab' }, 'Notas'),
         h('textarea', { rows: 2, oninput: e => ctx.set(`${q}.notas`, e.target.value) }, p.notas ?? '')));
+    cards.push([sec, () => { const x = list()[i] ?? {}; return [x.nombre, x.tipo, x.notas].join(' '); }]);
     return sec;
   };
 

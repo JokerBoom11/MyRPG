@@ -16,8 +16,8 @@ test('classSummary tolera basura', () => {
   assert.equal(classSummary({ classes: [{ id: null, custom: '', level: 1 }] }), 'Sin clase');
 });
 test('profileList salta null', () => assert.equal(profileList({ profiles: { a: null, b: {} } }).length, 1));
-test('TABS: 17 únicas, 5 en la barra', () => {
-  assert.equal(new Set(TABS.map(x => x.id)).size, 17);
+test('TABS: 18 únicas, 5 en la barra', () => {
+  assert.equal(new Set(TABS.map(x => x.id)).size, 18);
   assert.equal(TABS.filter(x => x.main).length, 5);
 });
 test('keypadResult: «-» incompleto no hace nada', () => {
@@ -148,4 +148,25 @@ test('TABS: cada pestaña tiene un icono definido (index.html o decor.js)', asyn
   for (const t of TABS) assert.ok(t.icon && all.includes(`id="${t.icon}"`), t.id);
   assert.ok(all.includes('id="i-mas"'));
   assert.ok(!/crown|corona/i.test(DEFS));
+});
+
+import { matchesQuery, matchingLines, chipText } from '../js/ui/format.js';
+test('matchesQuery: sin tildes ni mayúsculas; vacío coincide con todo', () => {
+  assert.equal(matchesQuery('Ataque Poderoso', 'poder'), true);
+  assert.equal(matchesQuery('Visión en la oscuridad', 'VISION'), true);
+  assert.equal(matchesQuery('Esquiva', 'óscuridad'), false);
+  assert.equal(matchesQuery('lo que sea', '  '), true);
+  assert.equal(matchesQuery(null, ''), true);
+  assert.equal(matchesQuery(undefined, 'x'), false);
+});
+test('matchingLines: líneas no vacías que coinciden; consulta vacía = ninguna', () => {
+  assert.deepEqual(matchingLines('Bola de fuego\nRayo\n\nMuro de FUEGO', 'fuégo'), ['Bola de fuego', 'Muro de FUEGO']);
+  assert.deepEqual(matchingLines('Bola de fuego', ' '), []);
+  assert.deepEqual(matchingLines(undefined, 'a'), []);
+});
+test('chipText: «+2 CA», «+4 Saltar», «−1 Reflejos»', () => {
+  assert.equal(chipText({ target: 'ca', value: 2 }), '+2 CA');
+  assert.equal(chipText({ target: 'skill:saltar', value: 4 }), '+4 Saltar');
+  assert.equal(chipText({ target: 'ref', value: -1 }), '−1 Reflejos');
+  assert.equal(chipText({ target: 'fue', value: 'x' }), '0 FUE');
 });

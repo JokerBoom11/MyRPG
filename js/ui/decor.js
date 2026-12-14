@@ -106,7 +106,43 @@ export const DEFS = `
 
 <g id="i-ajus"><g fill="url(#steel)" stroke="#1d2430" stroke-width=".8"><rect x="19.5" y="2.5" width="7" height="9" rx="1.2"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(45 23 23)"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(90 23 23)"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(135 23 23)"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(180 23 23)"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(225 23 23)"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(270 23 23)"/><rect x="19.5" y="2.5" width="7" height="9" rx="1.2" transform="rotate(315 23 23)"/><circle cx="23" cy="23" r="14"/></g>
 <circle cx="23" cy="23" r="10" fill="none" stroke="#5a6676" stroke-width="1"/><circle cx="23" cy="23" r="6.2" fill="url(#gold)" stroke="#3a2205" stroke-width=".8"/><circle cx="23" cy="23" r="3.4" fill="url(#gemR)"/></g>
+
+<g id="i-subir"><path d="M9 8h24v30H9z" fill="#efe3c6" stroke="#3a2a1a" stroke-width=".9"/>
+<path d="M13 28h7M13 32h12M24 28h6" stroke="#8a6a2f" stroke-width="1" stroke-linecap="round"/>
+<rect x="5" y="5" width="32" height="5" rx="2.5" fill="url(#leather)" stroke="#1a0e05" stroke-width=".8"/><rect x="5" y="36" width="32" height="5" rx="2.5" fill="url(#leather)" stroke="#1a0e05" stroke-width=".8"/>
+<path d="M21 25V14M16 18.5l5-5.5 5 5.5" fill="none" stroke="#7a4a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 25V14M16 18.5l5-5.5 5 5.5" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="37" cy="31" r="6.5" fill="url(#enamel)" stroke="url(#gold)" stroke-width="1.2"/><path d="M33.6 31.2l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+<!-- Símbolos pequeños (viewBox 24): vida y maná; características y efectos van en currentColor (color del tema por CSS) -->
+<radialGradient id="heartG" cx=".35" cy=".3"><stop offset="0" stop-color="#ffb8ac"/><stop offset=".38" stop-color="#e0302a"/><stop offset="1" stop-color="#5a0606"/></radialGradient>
+<linearGradient id="manaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--mp2)"/><stop offset="1" style="stop-color:var(--mp1)"/></linearGradient>
+<g id="s-heart"><path d="M12 21.2C5.6 16.6 2 13 2 8.6 2 5.4 4.4 3 7.4 3c1.9 0 3.5 1 4.6 2.6C13.1 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.6c0 4.4-3.6 8-10 12.6z" fill="url(#heartG)" style="stroke:var(--edgeL)" stroke-width="1"/>
+<path d="M4.4 11.2h3.3l1.3-2.6 2.1 5 1.6-3.3 1 1h5.9" stroke="#ffe6de" stroke-width=".9" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/><path d="M5.6 5.8c-1.2.7-1.7 1.8-1.6 3" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none" opacity=".7"/></g>
+<g id="s-mana"><path d="M12 2.2C15.6 7 19 10.6 19 14.6a7 7 0 0 1-14 0C5 10.6 8.4 7 12 2.2z" fill="url(#manaG)" style="stroke:var(--edgeL)" stroke-width="1"/>
+<path d="M12 9.4l1 2.6 2.6.4-2 1.7.6 2.6-2.2-1.4-2.2 1.4.6-2.6-2-1.7 2.6-.4z" fill="#fff" opacity=".85"/><path d="M8.3 14.4c0 1.9 1.2 3.4 2.8 3.9" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".6"/></g>
+<g id="a-fue" fill="currentColor"><path d="M4 21c-.7-3.2.1-6.4 2-8.8l3.6-5.2c.6-.9.5-2 .1-3 1.7-.9 3.7-.6 4.7.8.7 1 .5 2.4-.4 3.2l-2 1.6c-.6.5-.5 1.4.2 1.8 1.4-1.6 3.6-2.2 5.6-1.4 2.4 1 3.6 3.6 2.8 6.1-.6 2.1-2.5 3.6-4.7 3.7z"/><path d="M10.6 16.2c1.6-.8 3.5-.6 4.9.5M12.4 4.6l1.2 1.4" style="stroke:var(--card)" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+<g id="a-des" fill="currentColor"><path d="M20.5 2.5C13 3 7.4 7.8 5.8 15l-1.6 5.8 1.3.4 1.8-5.1c6.7-.7 12-5.8 13.2-13.6z"/><path d="M19 4.4L6.4 17.2M9.4 12.4l3.4.3M11.8 9.6l3.6.1M14.4 7l3.2-.2M8.2 14.6l2.6.6" style="stroke:var(--card)" stroke-width=".9" fill="none" stroke-linecap="round"/></g>
+<g id="a-con" fill="currentColor"><path d="M12 1.8l8.4 3.1v6.3c0 5.4-3.5 9.5-8.4 11.3-4.9-1.8-8.4-5.9-8.4-11.3V4.9z"/><path d="M12 16.6c-2.9-2-4.5-3.7-4.5-5.7 0-1.4 1-2.5 2.4-2.5.9 0 1.6.5 2.1 1.2.5-.7 1.2-1.2 2.1-1.2 1.4 0 2.4 1.1 2.4 2.5 0 2-1.6 3.7-4.5 5.7z" style="fill:var(--card)"/></g>
+<g id="a-int" fill="currentColor"><path d="M1.8 6.4C5 4.8 8.6 4.9 12 6.9c3.4-2 7-2.1 10.2-.5v12.8c-3.2-1.4-6.8-1.3-10.2.7-3.4-2-7-2.1-10.2-.7z"/><path d="M12 7v12.8M4.4 9.4c1.9-.5 3.9-.3 5.8.5M4.4 12.4c1.9-.5 3.9-.3 5.8.5M4.4 15.4c1.9-.5 3.9-.3 5.8.5M13.8 9.9c1.9-.8 3.9-1 5.8-.5M13.8 12.9c1.9-.8 3.9-1 5.8-.5M13.8 15.9c1.9-.8 3.9-1 5.8-.5" style="stroke:var(--card)" stroke-width=".9" fill="none" stroke-linecap="round"/></g>
+<g id="a-sab" fill="currentColor"><path d="M1.2 12C4 7 7.9 4.8 12 4.8S20 7 22.8 12C20 17 16.1 19.2 12 19.2S4 17 1.2 12z"/><circle cx="12" cy="12" r="4.6" style="fill:var(--card)"/><circle cx="12" cy="12" r="2.4"/><circle cx="13.3" cy="10.7" r=".9" fill="#fff"/></g>
+<g id="a-car" fill="currentColor"><path d="M12 1.8l3 6.3 6.8.8-5 4.8 1.3 6.8-6.1-3.4-6.1 3.4 1.3-6.8-5-4.8 6.8-.8z"/><path d="M12 5.6v10.6M12 16.2l-4.2 2.4M12 16.2l4.2 2.4M12 11.4l-6.6-2.2M12 11.4l6.6-2.2" style="stroke:var(--card)" stroke-width=".7" opacity=".55"/></g>
+<g id="s-up" fill="currentColor"><path d="M12 2.4l8.4 9.4h-4.9V21.6h-7V11.8H3.6z"/><path d="M12 2.4l8.4 9.4h-4.9z" fill="#fff" opacity=".28"/></g>
+<g id="s-down"><use href="#s-up" transform="rotate(180 12 12)"/></g>
 `;
+
+// Símbolo pequeño de DEFS como <svg> (decorativo: el texto de al lado ya lo nombra).
+export function sym(id, cls = '') {
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('class', `sym ${cls}`.trim());
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('focusable', 'false');
+  const u = document.createElementNS(NS, 'use');
+  u.setAttribute('href', '#' + id);
+  s.append(u);
+  return s;
+}
 
 const svg = (cls, vb, inner, style = '') => `<svg class="orn ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false"${style ? ` style="${style}"` : ''}>${inner}</svg>`;
 const STAR = fill => `<use href="#star4" fill="${fill}"/>`;

@@ -59,6 +59,12 @@ export const numOr = (str, fallback) => parseNum(String(str ?? '')) ?? fallback;
 // Minúsculas sin tildes para buscar.
 export const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// ¿Contiene text la búsqueda q (sin tildes ni mayúsculas)? q vacío = todo coincide.
+export const matchesQuery = (text, q) => fold(text).includes(fold(q).trim());
+// Líneas de un texto libre que coinciden con q (q vacío = ninguna).
+export const matchingLines = (text, q) =>
+  fold(q).trim() ? String(text ?? '').split('\n').map(l => l.trim()).filter(l => l && matchesQuery(l, q)) : [];
+
 // Habilidad de clase: valor manual (true/false) o, si es null/undefined, «auto» = alguna clase del personaje la lista.
 export function isClassSkill(char, skill) {
   const v = char?.skills?.[skill.key]?.classSkill;
@@ -79,7 +85,7 @@ export function skillTitle(skill, detail) {
 }
 
 // ¿Coincide la habilidad con la búsqueda (nombre o detalle, sin tildes ni mayúsculas)?
-export const skillMatches = (skill, detail, query) => fold(`${skill.name} ${detail ?? ''}`).includes(fold(query).trim());
+export const skillMatches = (skill, detail, query) => matchesQuery(`${skill.name} ${detail ?? ''}`, query);
 
 // Texto de la nota de bonos de objetos/efectos; '' si no hay.
 export const bonusNote = v => (Number(v) ? `${v > 0 ? '+' : '−'}${Math.abs(v)} de objetos/efectos` : '');
@@ -104,6 +110,8 @@ export function targetLabel(target) {
 export const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 // «+4 a Iniciativa»
 export const modText = m => `${signed(Number(m?.value) || 0)} a ${targetLabel(m?.target)}`;
+// Ficha compacta: «+2 CA», «+4 Saltar».
+export const chipText = m => `${signed(Number(m?.value) || 0)} ${targetLabel(m?.target).replace(/^Habilidad: /, '')}`;
 
 // Usos por día: máx 1–20 (entero) y used siempre en 0..max.
 export const clampUses = (max, used) => {

@@ -6,6 +6,7 @@ import { paintAll } from './ui/stat.js';
 import { classSummary, replaceProfiles } from './ui/format.js';
 import { TABS } from './ui/tabs.js';
 import { injectDefs, ambient } from './ui/decor.js';
+import { openPicker } from './ui/picker.js';
 
 export { TABS };
 export { statField, keypad } from './ui/stat.js';
@@ -58,6 +59,16 @@ const ctx = {
     paintHeader();
   },
   go: id => { location.hash = id; },
+  // «¿Quién juega hoy?»: al elegir, entra en ese personaje y va a target (null = la pestaña del enlace actual).
+  pick(target = null) {
+    const opened = openPicker(ctx, id => {
+      const ok = db.profiles[id] && typeof db.profiles[id] === 'object';
+      ctx.switchProfile(id); // pinta la pestaña si el personaje es válido
+      if (target && location.hash.slice(1) !== target) ctx.go(target);
+      else if (!ok) show(); // nunca quedarse sin pintar
+    }, { readOnly });
+    if (!opened) show(); // sin botones que mostrar: directo a la ficha
+  },
   save() { persist(); },
   // Cambia de personaje: tema, cabecera y pestaña actual se rehacen.
   switchProfile(id) {
@@ -84,6 +95,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); ctx.installEv
 function paintHeader() {
   const c = ctx.char;
   $('who-name').textContent = c.info?.nombre || 'Sin nombre';
+  $('who').setAttribute('aria-label', `Ver personaje: ${$('who-name').textContent}`);
   $('who-class').textContent = classSummary(c);
   const p = $('who-photo');
   if (c.photo && p.dataset.src !== c.photo) { p.dataset.src = c.photo; p.replaceChildren(h('img', { src: c.photo, alt: '' })); }
@@ -118,6 +130,7 @@ function toggleMore(open) {
 $('more').addEventListener('click', e => { if (e.target.closest('[data-close]')) toggleMore(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('more').classList.contains('open')) toggleMore(false); });
 $('logo').addEventListener('click', () => ctx.go('inicio'));
+$('who').addEventListener('click', () => ctx.go('personaje'));
 
 const soon = tab => h('section', { class: 'soon' }, h('h2', {}, tab.label), h('p', {}, 'Próximamente'));
 
@@ -150,7 +163,8 @@ injectDefs();
 buildNav();
 try { ctx.refresh(); } catch (err) { console.error(err); banner('Hay datos dañados y no se pudo pintar la ficha. Abre Ajustes para restaurar una copia.'); }
 addEventListener('hashchange', show);
-show();
+// Al abrir: siempre la pantalla de personajes; luego Inicio o la pestaña del enlace (#caract…).
+try { ctx.pick(); } catch (err) { console.error(err); show(); }
 globalThis.myrpg = ctx; // depuración desde la consola
 
 // ---- PWA: sin conexión + aviso de versión nueva ----

@@ -3,6 +3,8 @@ import { h } from '../util.js';
 import { classById } from '../data/classes.js';
 import { spellTable } from '../spells.js';
 import { statField } from '../ui/stat.js';
+import { searchBox } from '../ui/fields.js';
+import { matchingLines } from '../ui/format.js';
 
 const AB = { fue: 'Fuerza', des: 'Destreza', con: 'Constitución', int: 'Inteligencia', sab: 'Sabiduría', car: 'Carisma' };
 const COLS = [['known', 'Conocidos'], ['dc', 'CD'], ['perDay', 'Por día'], ['bonus', 'Adic.']];
@@ -37,13 +39,20 @@ export function render(root, ctx) {
   };
 
   const area = (label, key) => {
-    const ta = h('textarea', { rows: 4, 'aria-label': label, oninput: ev => ctx.set(`spells.${key}`, ev.target.value) });
+    const ta = h('textarea', { rows: 4, 'aria-label': label, oninput: ev => { ctx.set(`spells.${key}`, ev.target.value); if (key === 'list') showFound(); } });
     ta.value = c.spells?.[key] ?? '';
     return h('label', { class: 'fld' }, h('span', { class: 'lab' }, label), ta);
   };
 
+  // Búsqueda en la lista: muestra debajo las líneas que coinciden (texto, nunca HTML).
+  const found = h('ul', { class: 'found', 'aria-live': 'polite' });
+  const showFound = () => {
+    const q = search.value, ls = matchingLines(c.spells?.list, q);
+    found.replaceChildren(...(ls.length || !q.trim() ? ls.map(l => h('li', {}, l)) : [h('li', { class: 'mut' }, 'Sin coincidencias')]));
+  };
+  const search = searchBox(showFound, 'Buscar en la lista de conjuros');
   root.replaceChildren(...[
     ...(casters.length ? casters.map(frame) : [h('p', { class: 'box pad' }, 'Ningún personaje lanzador: elige una clase con conjuros en la pestaña Personaje para ver sus tablas. Aquí abajo puedes anotar conjuros a mano.')]),
-    h('section', { class: 'box pad form' }, area('Modificadores condicionales', 'notes'), area('Lista de conjuros', 'list')),
+    h('section', { class: 'box pad form' }, area('Modificadores condicionales', 'notes'), area('Lista de conjuros', 'list'), search, found),
   ].filter(Boolean));
 }

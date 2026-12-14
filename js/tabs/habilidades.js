@@ -1,52 +1,47 @@
-// Pestaña Habilidades: todo es texto libre; la app solo sugiere puntos y rangos y avisa de bonos.
+// Pestaña Habilidades: filas compactas (clase · nombre/especialidad · modificador). Rangos y varios siguen guardados, solo no se muestran.
 import { h } from '../util.js';
 import { SKILLS } from '../data/skills.js';
 import { skillBonuses } from '../calc.js';
 import { statField } from '../ui/stat.js';
-import { isClassSkill, classSkillValue, skillTitle, skillMatches, bonusNote } from '../ui/format.js';
-
-const AB = { fue: 'FUE', des: 'DES', con: 'CON', int: 'INT', sab: 'SAB', car: 'CAR' };
+import { searchBox } from '../ui/fields.js';
+import { isClassSkill, classSkillValue, skillTitle, skillMatches, signed } from '../ui/format.js';
 
 export function render(root, ctx) {
   const c = ctx.char;
   const rec = k => (c.skills[k] ??= { classSkill: null, ranks: '', misc: '', total: '', detail: '' });
   const bonus = skillBonuses(c);
-  const q = h('input', { type: 'search', autocomplete: 'off', 'aria-label': 'Buscar habilidad', placeholder: 'Buscar habilidad…' });
   const rows = [];
+  const q = searchBox(() => filter(), 'Buscar habilidad');
+  const filter = () => { for (const r of rows) r.el.hidden = !skillMatches(r.skill, rec(r.skill.key).detail, q.value); };
 
-  const filter = () => { for (const r of rows) r.card.hidden = !skillMatches(r.skill, rec(r.skill.key).detail, q.value); };
-
-  const field = (s, prop, label) => h('label', { class: 'sk-f' }, h('span', { class: 'lab' }, label),
-    h('input', { type: 'text', inputmode: 'text', autocomplete: 'off', value: rec(s.key)[prop] ?? '',
-      oninput: e => { rec(s.key)[prop] = e.target.value; ctx.set(`skills.${s.key}.${prop}`, e.target.value); } }));
-
-  const card = s => {
+  const row = s => {
     const r = rec(s.key), text = s.base !== s.key;
-    const title = h('span', { class: 'sk-name' }, skillTitle(s, r.detail));
-    const auto = h('span', { class: 'sk-auto' }, r.classSkill == null ? 'auto' : '');
-    const cb = h('input', { type: 'checkbox', checked: isClassSkill(c, s), 'aria-label': `${skillTitle(s, r.detail)}: habilidad de clase`,
-      onchange: e => { const v = classSkillValue(c, s, e.target.checked); ctx.set(`skills.${s.key}.classSkill`, v); auto.textContent = v === null ? 'auto' : ''; } });
-    const note = bonusNote(bonus[s.key]);
-    const el = h('section', { class: 'box sk' },
-      h('div', { class: 'sk-head' }, h('label', { class: 'sk-cls' }, cb, auto), title,
-        h('span', { class: 'sk-ab' }, AB[s.ability] + (s.armor ? ' · armad.' : ''))),
-      text ? h('label', { class: 'sk-f sk-detail' }, h('span', { class: 'lab' }, s.custom ? 'Nombre' : 'Especialidad'),
-        h('input', { type: 'text', autocomplete: 'off', value: r.detail ?? '', oninput: e => {
-          ctx.set(`skills.${s.key}.detail`, e.target.value);
-          title.textContent = skillTitle(s, e.target.value);
-          cb.setAttribute('aria-label', `${title.textContent}: habilidad de clase`);
-        }, onchange: filter })) : null,
-      h('div', { class: 'sk-nums' }, field(s, 'ranks', 'Rangos'), field(s, 'misc', 'Varios'), field(s, 'total', 'Total')),
-      note ? h('p', { class: 'sk-note' }, note) : null);
-    rows.push({ skill: s, card: el });
+    const name = () => skillTitle(s, rec(s.key).detail);
+    const cb = h('input', { type: 'checkbox', checked: isClassSkill(c, s), 'aria-label': `${name()}: habilidad de clase`,
+      onchange: e => ctx.set(`skills.${s.key}.classSkill`, classSkillValue(c, s, e.target.checked)) });
+    const total = h('input', { type: 'text', class: 'sk-tot', inputmode: 'text', autocomplete: 'off', 'aria-label': `${name()}: modificador`, value: r.total ?? '',
+      oninput: e => ctx.set(`skills.${s.key}.total`, e.target.value) });
+    const b = Number(bonus[s.key]) || 0;
+    const el = h('div', { class: 'sk-row' },
+      h('label', { class: 'sk-cls' }, cb),
+      h('div', { class: 'sk-name' },
+        s.custom ? null : h('span', {}, s.name),
+        text ? h('input', { type: 'text', class: 'sk-det', autocomplete: 'off', 'aria-label': `${s.name}: ${s.custom ? 'nombre' : 'especialidad'}`,
+          placeholder: s.custom ? 'Nombre…' : '…', value: r.detail ?? '',
+          oninput: e => {
+            ctx.set(`skills.${s.key}.detail`, e.target.value);
+            cb.setAttribute('aria-label', `${name()}: habilidad de clase`); total.setAttribute('aria-label', `${name()}: modificador`);
+          }, onchange: filter }) : null,
+        b ? h('small', { class: 'sk-note' }, `${signed(b)} de objetos`) : null),
+      total);
+    rows.push({ skill: s, el });
     return el;
   };
 
-  q.addEventListener('input', filter);
   root.replaceChildren(
-    h('section', { class: 'box pad sk-top' }, h('div', { class: 'sk-pts' }, statField(ctx, 'skillpts', 'Puntos recomendados'),
-      h('div', { class: 'ac-parts' }, statField(ctx, 'ranks.class', 'Rangos máx. clase'), statField(ctx, 'ranks.cross', 'Rangos máx. otras'))), q),
-    h('p', { class: 'sk-hint' }, 'Escribe tú los números: la app no calcula el total.'),
-    ...SKILLS.map(card));
+    h('div', { class: 'chips-row cmp' }, statField(ctx, 'skillpts', 'Puntos rec.'), statField(ctx, 'ranks.class', 'Rang. clase'), statField(ctx, 'ranks.cross', 'Rang. otras')),
+    q,
+    h('div', { class: 'sk-head' }, h('span', {}, 'Clase'), h('span', {}, 'Habilidad'), h('span', {}, 'Mod.')),
+    h('section', { class: 'box sk-list' }, ...SKILLS.map(row)));
   ctx.refresh();
 }

@@ -3,7 +3,7 @@ import { h } from '../util.js';
 import { statView, keypadResult } from './format.js';
 
 // Resuelve: número (OK), null (OK con campo vacío = volver a auto) o undefined (cancelado).
-export function keypad({ title = '', value = '', allowSign = true } = {}) {
+export function keypad({ title = '', value = '', allowSign = true, hint = '' } = {}) {
   return new Promise(resolve => {
     let buf = value === null || value === undefined ? '' : String(value);
     const shown = h('output', { class: 'kp-val', 'aria-live': 'polite' });
@@ -28,6 +28,7 @@ export function keypad({ title = '', value = '', allowSign = true } = {}) {
       h('div', { class: 'sheet kp', role: 'dialog', 'aria-modal': 'true', 'aria-label': title || 'Teclado numérico' },
         h('div', { class: 'grip' }),
         h('div', { class: 'kp-title' }, title),
+        hint ? h('div', { class: 'kp-hint' }, hint) : null,
         shown,
         h('div', { class: 'kp-grid' },
           ...'789456123'.split('').map(d => key(d, () => press(d))),
@@ -54,6 +55,10 @@ export function paintStat(el, entry) {
   box.classList.toggle('manual', v.manual);
   box.querySelector('.stat-sub').textContent = v.sub;
   box.querySelector('.stat-auto').hidden = !v.manual;
+  // auto visible también en fichas compactas (::after) y para lectores de pantalla
+  const btn = box.querySelector('.stat-btn');
+  btn.dataset.auto = String(entry.auto ?? '');
+  btn.setAttribute('aria-label', `${btn.dataset.label}: ${v.value}${v.manual ? `, manual (auto ${entry.auto})` : ''}. Editar`);
 }
 
 // Refresca todos los [data-stat] de root. Claves que derive no devuelve usan data-auto + overrides.
@@ -77,10 +82,11 @@ export function statField(ctx, key, label, opts = {}) {
   const value = h('span', { class: 'v', 'data-stat': key, 'data-auto': opts.auto ?? null });
   const box = h('div', { class: 'stat box' + (opts.big ? ' big' : '') },
     h('button', {
-      type: 'button', class: 'stat-btn', 'aria-label': `${label}: editar`,
-      onclick: async () => {
-        const cur = ctx.char.overrides?.[key];
-        const r = await keypad({ title: label, value: typeof cur === 'number' ? cur : '' });
+      type: 'button', class: 'stat-btn', 'aria-label': `${label}: editar`, dataset: { label },
+      onclick: async ev => {
+        const cur = ctx.char.overrides?.[key], manual = typeof cur === 'number';
+        const r = await keypad({ title: manual ? `${label} · auto ${ev.currentTarget.dataset.auto}` : label, value: manual ? cur : '',
+          hint: manual ? 'Vacío + Aceptar = automático' : '' });
         if (r !== undefined) setManual(r);
       },
     }, h('span', { class: 'lab' }, label), value, h('span', { class: 'stat-sub' })),

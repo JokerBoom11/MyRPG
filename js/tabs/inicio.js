@@ -3,7 +3,7 @@ import { h } from '../util.js';
 import { statField, keypad } from '../ui/stat.js';
 import { statView, applyHp, clampMana } from '../ui/format.js';
 import { deathRoll } from '../dice.js';
-import { frame } from '../ui/decor.js';
+import { frame, sym } from '../ui/decor.js';
 
 const ABILITIES = [['fue', 'FUE'], ['des', 'DES'], ['con', 'CON'], ['int', 'INT'], ['sab', 'SAB'], ['car', 'CAR']];
 const COMBAT = [['ca', 'CA'], ['init', 'Inic.'], ['bab', 'At. base'], ['presa', 'Presa'], ['fort', 'Fort.'], ['ref', 'Ref.'], ['vol', 'Vol.'], ['vel', 'Veloc. (m)']];
@@ -25,10 +25,10 @@ export function render(root, ctx) {
   const num = (value, aria, fn, cls = '') => h('button', { type: 'button', class: 'hp-num ' + cls, 'aria-label': aria, onclick: fn }, String(value));
 
   // − [número] + con teclado; get() lee el estado al pulsar; put(n, step) recibe el valor nuevo (step = ±1 si vino de − / +)
-  const stepper = (label, get, put, { sign = false, big = false, hint = '' } = {}) => {
+  const stepper = (label, get, put, { sign = false, big = false, hint = '', head = label } = {}) => {
     const value = get();
     return h('div', { class: 'stepper' },
-      h('span', { class: 'lab' }, label),
+      h('span', { class: 'lab' }, head),
       h('div', { class: 'step-row' },
         btn('−', `${label}: restar 1`, () => put(get() - 1, -1)),
         num(value, `${label}: ${value}. Tocar para escribir`, async () => {
@@ -40,7 +40,7 @@ export function render(root, ctx) {
   const N = x => Number(x) || 0;
   const hpNum = () => stepper('PG actuales', () => N(c.hp.current),
     (n, step) => setHp(applyHp(c.hp, step || n, max())),
-    { sign: true, big: true, hint: 'PG: negativo = daño, positivo = curación' });
+    { sign: true, big: true, hint: 'PG: negativo = daño, positivo = curación', head: [sym('s-heart', 'life'), h('b', {}, 'Vida'), ' · PG actuales'] });
   const bar = () => h('div', { class: 'bar', role: 'img', 'aria-label': `PG ${N(c.hp.current)} de ${max()}` },
     h('i', { style: `width:${max() > 0 ? Math.max(0, Math.min(100, N(c.hp.current) / max() * 100)) : 0}%` }));
 
@@ -64,12 +64,12 @@ export function render(root, ctx) {
     c.hp.current < 0 ? deathPanel() : null,
     frame(h('section', { class: 'box pad' },
       h('div', { class: 'mana' },
-        stepper('Maná', () => N(c.mana.current), n => manaSet('current', n)),
+        stepper('Maná', () => N(c.mana.current), n => manaSet('current', n), { head: [sym('s-mana', 'life'), h('b', {}, 'Maná')] }),
         stepper('Máximo', () => N(c.mana.max), n => manaSet('max', n))),
       manaBar()),
     { kind: 'mp', gems: ['tl:trill', 'br:round'] }),
     frame(h('section', { class: 'box abil' }, ...ABILITIES.map(([k, l]) => h('div', { class: 'ab' },
-      h('span', { class: 'lab' }, l), h('span', { class: 'v', 'data-stat': k }), h('span', { class: 'mod', 'data-stat': k + '.mod' })))),
+      h('span', { class: 'lab' }, sym('a-' + k), l), h('span', { class: 'v', 'data-stat': k }), h('span', { class: 'mod', 'data-stat': k + '.mod' })))),
     { kind: 'abil', gems: ['mid:marq'] }),
     h('section', { class: 'tiles' }, ...COMBAT.map(([k, l]) => statField(ctx, k, l))),
   ];

@@ -7,16 +7,16 @@ export function render(root, ctx) {
   const c = ctx.char;
   const txt = (o, l, k) => textField(ctx, l, `${o}.${k}`, () => c[o]?.[k]);
   const num = (o, l, k, fb = 0) => numLabeled(l, () => c[o]?.[k], n => ctx.set(`${o}.${k}`, n), fb);
+  const desMax = () => { const f = num('armor', 'Des máx.', 'desMax', null); f.querySelector('input').placeholder = 'sin tope'; return f; };
   root.replaceChildren(
+    // Ocultos (siguen guardados): armadura vel/peso/fallo, escudo penal/fallo/peso. El fallo sigue sumando en Conjuros (editable allí).
     h('section', { class: 'box pad eq' }, h('h2', { class: 'tab-h' }, 'Armadura'),
-      h('div', { class: 'eq-grid' }, txt('armor', 'Nombre', 'name'), txt('armor', 'Tipo', 'tipo'),
-        num('armor', 'Bono de CA', 'bonus'), num('armor', 'DES máx. (vacío = sin límite)', 'desMax', null),
-        num('armor', 'Penalizador', 'penal'), num('armor', 'Fallo de conjuro %', 'fallo'),
-        txt('armor', 'Velocidad', 'vel'), txt('armor', 'Peso', 'peso'), txt('armor', 'Propiedades', 'props'))),
+      h('div', { class: 'eq-grid' }, txt('armor', 'Nombre', 'name'), txt('armor', 'Tipo', 'tipo')),
+      h('div', { class: 'eq-grid eq3' }, num('armor', 'Bono CA', 'bonus'), desMax(), num('armor', 'Penaliz.', 'penal')),
+      txt('armor', 'Propiedades', 'props')),
     h('section', { class: 'box pad eq' }, h('h2', { class: 'tab-h' }, 'Escudo'),
-      h('div', { class: 'eq-grid' }, txt('shield', 'Nombre', 'name'), num('shield', 'Bono de CA', 'bonus'),
-        num('shield', 'Penalizador', 'penal'), num('shield', 'Fallo de conjuro %', 'fallo'),
-        txt('shield', 'Peso', 'peso'), txt('shield', 'Propiedades', 'props'))),
+      h('div', { class: 'eq-grid eq-sh' }, txt('shield', 'Nombre', 'name'), num('shield', 'Bono CA', 'bonus')),
+      txt('shield', 'Propiedades', 'props')),
     h('h2', { class: 'tab-h' }, 'Objetos protectores'),
     entryList(ctx, 'items', { addLabel: '+ Añadir objeto', toggle: true, mods: true }));
 }

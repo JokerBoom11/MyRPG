@@ -48,7 +48,8 @@ addEventListener('storage', e => {
 const ctx = {
   // solo lectura: si no hay personaje usable, uno desechable solo para pintar (persist no guarda)
   db, char: (c => c && typeof c === 'object' ? c : readOnly ? newCharacter('') : c)(activeChar(db)), derived: {},
-  set(path, value) { setPath(ctx.char, path, value); ctx.refresh(); ctx.save(); valueFx(); },
+  // Escribe en el personaje de quien llama (cada pestaña va atada al suyo, ver show): nunca en otro aunque se haya cambiado.
+  set(path, value) { setPath(this?.char ?? ctx.char, path, value); ctx.refresh(); ctx.save(); valueFx(); },
   refresh() {
     ctx.derived = derive(ctx.char);
     const root = document.documentElement;
@@ -151,8 +152,10 @@ async function show() {
   if (token !== navToken) return;
   const body = h('div', { class: 'tab', dataset: { tab: tab.id } });
   view.replaceChildren(body);
+  // La pestaña recibe un ctx atado a ESTE personaje: si algo suyo guarda tarde (tras cambiar de personaje), va a su dueño.
+  const own = Object.create(ctx, { char: { value: ctx.char, enumerable: true } });
   try {
-    if (mod?.render) mod.render(body, ctx, tab.id); else body.append(soon(tab));
+    if (mod?.render) mod.render(body, own, tab.id); else body.append(soon(tab));
   } catch (err) {
     console.error(err);
     body.replaceChildren(h('section', { class: 'soon' }, h('p', {}, 'No se pudo mostrar esta pestaña.')));
@@ -173,7 +176,8 @@ try { ctx.pick(); } catch (err) { console.error(err); show(); }
 globalThis.myrpg = ctx; // depuración desde la consola
 
 // ---- PWA: sin conexión + aviso de versión nueva ----
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+// En este ordenador (localhost) sin service worker: la caché impediría ver los cambios al probar.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   const askUpdate = reg => {
     $('update').hidden = false;
     $('update-btn').onclick = () => reg.waiting?.postMessage({ type: 'SKIP_WAITING' });

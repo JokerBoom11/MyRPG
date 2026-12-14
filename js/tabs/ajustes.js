@@ -5,7 +5,7 @@ import { BEFORE_RESTORE } from '../state.js';
 import { profileList, backupName, backupStatus } from '../ui/format.js';
 
 // Emblema dentro de la muestra premium: el dragón o la calavera (símbolos de DEFS).
-const EMBLEM = { dragon: ['0 0 60 20', 'd-eyes'], muerte: ['0 0 24 26', 'skull'] };
+const EMBLEM = { dragon: ['0 0 200 120', 'd-dragon'], muerte: ['0 0 24 26', 'skull'] };
 const emblem = id => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', EMBLEM[id][0]); s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false');
@@ -152,6 +152,6 @@ export function render(root, ctx) {
         h('button', { type: 'button', class: 'btn-sm', onclick: () => file.click() }, 'Cargar copia')),
       prev,
       file, msg),
-    h('p', { class: 'ver' }, 'MyRPG v1.4.2'));
+    h('p', { class: 'ver' }, 'MyRPG v1.4.4'));
   drawHint();
 }

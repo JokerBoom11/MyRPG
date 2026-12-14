@@ -37,13 +37,29 @@ export const DEFS = `
 <path d="M9 7.1Q24 5.8 39 7.1" stroke="#8f866c" stroke-width=".9" fill="none" opacity=".7"/><path d="M10 4.7Q24 3.4 38 4.7M3 2.4c1-.6 2.4-.4 3.2.4M42 2.8c.8-.8 2.2-1 3.2-.4" stroke="#fff" stroke-width=".55" fill="none" opacity=".6"/>
 <path d="M1.9 6h2.2M46.1 6h-2.2" stroke="#6f6852" stroke-width=".5"/>
 <g fill="#6f6852" opacity=".55"><circle cx="16" cy="5.4" r=".35"/><circle cx="22" cy="6" r=".3"/><circle cx="29" cy="5.2" r=".4"/><circle cx="33" cy="6.1" r=".3"/><circle cx="12.5" cy="6.2" r=".25"/><circle cx="26" cy="4.9" r=".25"/></g></g>
+<!-- v1.4 Dracónico: dragón propio (200×120): cuerpo sinuoso, alas de murciélago con costillas, cabeza con cuernos, melena y lengua de fuego, garras y cola con púas -->
+<linearGradient id="dMem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8240f"/><stop offset="1" stop-color="#4a0804"/></linearGradient>
 <linearGradient id="dBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8481e"/><stop offset=".55" stop-color="#b0200e"/><stop offset="1" stop-color="#6a0c06"/></linearGradient>
-<!-- Dracónico: ojos de reptil rojos que acechan desde el fondo (60×20) -->
-<g id="d-eyes"><path d="M2 10Q14 0 26 10 14 18 2 10z" fill="#ff2a0a"/><path d="M34 10Q46 0 58 10 46 18 34 10z" fill="#ff2a0a"/>
-<path d="M6 10Q14 4 22 10 14 15 6 10z" fill="#ffd040"/><path d="M38 10Q46 4 54 10 46 15 38 10z" fill="#ffd040"/>
-<path d="M14 4.6c-1.6 3-1.6 7.8 0 10.8 1.6-3 1.6-7.8 0-10.8zM46 4.6c-1.6 3-1.6 7.8 0 10.8 1.6-3 1.6-7.8 0-10.8z" fill="#1a0201"/></g>
+<g id="d-wingL"><path d="M94 54L66 30 42 12 6 10Q24 22 2 36q20 4 14 20 16-6 30 6 18-4 38 4z" fill="url(#dMem)" stroke="#1a0201" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M42 12L6 10M42 12L2 36M42 12L16 56M42 12L46 62" stroke="#2a0402" stroke-width="1.3" fill="none"/><path d="M42 12L6 10M42 12L2 36M42 12L16 56" stroke="#ff7a3a" stroke-width=".5" fill="none" opacity=".55"/>
+<path d="M94 54L66 30 42 12" stroke="#2a0402" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M92 52L66 29 43 12" stroke="#ff8a3a" stroke-width=".7" fill="none" opacity=".6"/>
+<path d="M42 12l-5-10 9 8zM6 10l-4-2 4 4zM2 36l-3 0 3 2z" fill="url(#horn)"/></g>
+<g id="d-dragon"><use href="#d-wingL"/><use href="#d-wingL" transform="translate(200 0) scale(-1 1)"/>
+<path d="M78 30c14 2 26 12 30 26 4 14 18 24 38 28 8 3 16 6 24 5 8-2 12-7 13-15l-7-4 12-14 10 14-6 4c1 12-6 22-20 26-12 3-22 0-32-4-14 1-30-4-38-16-6-8-10-18-20-30-6-6-12-8-18-8z" fill="url(#dBody)" stroke="#1a0201" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M86 52c8 10 12 20 20 28s20 12 34 12" stroke="#ffb070" stroke-width="3" stroke-dasharray="1.2 2.4" fill="none" opacity=".5"/>
+<path d="M88 33l5-9 2 11zM98 39l7-7-1 11zM105 48l9-5-4 10zM109 59l10-3-6 9zM115 70l10 0-7 6zM125 78l9 2-8 4zM138 83l8 3-8 3zM156 89l5-6 2 7zM168 89l6-5 1 6z" fill="url(#horn)" stroke="#1a0802" stroke-width=".4"/>
+<path d="M94 70c-6 6-8 12-8 18l-6 4 4 1-4 5 6-4 2 5 2-5 5 2-3-6c2-6 6-10 12-12zM126 88c-2 8-2 14 0 18l-6 4h6l-2 5 6-5 3 5 1-6 6 1-6-6c0-6 4-10 8-14z" fill="url(#dBody)" stroke="#1a0201" stroke-width=".7" stroke-linejoin="round"/>
+<path d="M80 24l10-10-2 8 12-6-6 10 14-2-10 8 14 2-12 4 10 8-12-2z" fill="#ff5a14" stroke="#7a1404" stroke-width=".5" stroke-linejoin="round"/><path d="M84 26l8-6-1 6 9-4-5 8 9 0-8 6 8 4-10-1z" fill="#ffc04a"/>
+<path d="M76 24c6-10 16-14 28-12-10 2-18 8-24 16zM70 23c2-11 10-17 20-19-8 4-14 12-16 21z" fill="url(#horn)" stroke="#1a0802" stroke-width=".5"/>
+<path d="M44 37l-14-2 6 3.5-16 .5 12 2-10 5 14-3-6 7 12-8z" fill="#ff5a14" stroke="#7a1404" stroke-width=".4" stroke-linejoin="round"/><path d="M44 37.5l-10-.5 4 2-10 2 10 .5-4 3.5 9-4.5z" fill="#ffc04a"/>
+<path d="M80 26c-6-6-16-6-24-2l-12 4-10 3 4 3 10 1-8 4 10 3c8 4 18 4 26-2 4-4 6-10 4-14z" fill="url(#dBody)" stroke="#1a0201" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M38 34l2 2.5 2-2 2 2.5 2-2zM42 39l2-2.2 2 2.8 2-2.2 1 2.6z" fill="#fff4d8"/>
+<path d="M56 44l-4 8 8-5.5zM64 45l-2 9 6-8zM71 43l1 8 3-9z" fill="#c8281a" stroke="#1a0201" stroke-width=".5"/>
+<path d="M56 25l8-4 2 4z" fill="#3a0603"/><path d="M58 27l8-1-4 3z" fill="#ffd040"/><path d="M61.5 26.4v2" stroke="#3a0603" stroke-width=".8"/><circle cx="37" cy="31.6" r=".8" fill="#2a0402"/>
+<path d="M58 24c6-2 14-2 20 2" stroke="#ff8a3a" stroke-width=".7" fill="none" opacity=".6"/></g>
 <!-- v1.4 anillos de foto premium (viewBox 0 0 100 100; la cara ocupa r≈38 en el centro) -->
-<g id="r-dragon"><path d="M60.6 10.4A41 41 0 1 1 14.5 70.5" fill="none" stroke="#1a0201" stroke-width="8.4"/><path d="M14.5 70.5A41 41 0 0 1 32.7 12.8" fill="none" stroke="#1a0201" stroke-width="5.4"/>
+<g id="r-dragon"><g transform="translate(22 26) scale(.42) translate(-94 -54)"><use href="#d-wingL"/></g><g transform="translate(78 26) scale(-.42 .42) translate(-94 -54)"><use href="#d-wingL"/></g>
+<path d="M60.6 10.4A41 41 0 1 1 14.5 70.5" fill="none" stroke="#1a0201" stroke-width="8.4"/><path d="M14.5 70.5A41 41 0 0 1 32.7 12.8" fill="none" stroke="#1a0201" stroke-width="5.4"/>
 <path d="M60.6 10.4A41 41 0 1 1 14.5 70.5" fill="none" stroke="#c42412" stroke-width="7"/><path d="M14.5 70.5A41 41 0 0 1 32.7 12.8" fill="none" stroke="#c42412" stroke-width="4"/>
 <path d="M60.6 10.4A41 41 0 1 1 14.5 70.5" fill="none" stroke="#ff8a3a" stroke-width="1" opacity=".55" transform="translate(50 50) scale(1.06) translate(-50 -50)"/>
 <path d="M61 13.8A37.6 37.6 0 1 1 17.4 68.8" fill="none" stroke="#ffb070" stroke-width="1.6" stroke-dasharray=".8 1.6" opacity=".6"/>
@@ -57,6 +73,9 @@ ${[-55, -35, -15, 5, 25, 45, 65, 85, 105, 125, 145, 170, 195, 220].map(a => { co
 <path d="M46 7l5-.6-2 2z" fill="#ffd040"/><path d="M39 10l1.2 1.4 1.2-1.2 1.2 1.4" stroke="#fff4d8" stroke-width=".6" fill="none"/></g>
 <g id="r-muerte">${[-50, -10, 30, 70, 110, 150, 190, 230].map(a => `<use href="#m-bone" transform="translate(${(50 + 43 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(50 + 43 * Math.sin(a * Math.PI / 180)).toFixed(1)}) rotate(${a + 90}) scale(.76 1.35) translate(-24 -6)"/>`).join('')}
 <use href="#skull" transform="translate(39.8 -5) scale(.85)"/></g>
+<g id="d-eyes"><path d="M2 10Q14 0 26 10 14 18 2 10z" fill="#ff2a0a"/><path d="M34 10Q46 0 58 10 46 18 34 10z" fill="#ff2a0a"/>
+<path d="M6 10Q14 4 22 10 14 15 6 10z" fill="#ffd040"/><path d="M38 10Q46 4 54 10 46 15 38 10z" fill="#ffd040"/>
+<path d="M14 4.6c-1.6 3-1.6 7.8 0 10.8 1.6-3 1.6-7.8 0-10.8zM46 4.6c-1.6 3-1.6 7.8 0 10.8 1.6-3 1.6-7.8 0-10.8z" fill="#1a0201"/></g>
 <g id="d-claw"><path d="M2 8c2-6 10-8 16-5 4 2 6 6 5 9z" fill="url(#dHide)" stroke="#120201" stroke-width=".6"/>
 <path d="M6 10c-2 4-2 8 0 11 0-4 2-7 4-9zM13 11c-1 4 0 8 2 10 0-4 1-7 2-9zM20 10c1 3 3 6 6 7-1-3-1-6-1-8z" fill="url(#horn)" stroke="#1a0802" stroke-width=".5"/>
 <path d="M5 6c3-2 7-3 10-2M8 8c2-1 5-1 7 0" stroke="#ff8a3a" stroke-width=".5" fill="none" opacity=".5"/></g>
@@ -255,12 +274,15 @@ const SKULL = '<use href="#skull"/><g class="eye" fill="#c8ff9a"><circle cx="7.9
 // y Muerte (calaveras en las esquinas y un fuego fatuo que sube de una de ellas). Una sola animación infinita por marco y tema.
 const ALL = [
   svg('t-dragon o-claw l', '0 0 28 22', '<use href="#d-claw"/>'), svg('t-dragon o-claw r', '0 0 28 22', '<use href="#d-claw"/>'),
+  svg('t-dragon o-demb', '0 0 200 120', '<use href="#d-dragon"/>'),
   '<i class="orn t-dragon o-shim" aria-hidden="true"></i>',
   svg('t-dragon o-spikes', '0 0 120 12', [6, 22, 38, 54, 70, 86, 102].map((x, i) => `<path d="M${x} 12c1-5 3-9 ${i % 2 ? 7 : 8}-12-1 5-1 9 1 12z" fill="url(#horn)" stroke="#1a0802" stroke-width=".5"/>`).join('')),
   svg('t-muerte o-skull l', '0 0 24 26', SKULL), svg('t-muerte o-skull r', '0 0 24 26', SKULL),
   '<i class="orn t-muerte o-wisp" aria-hidden="true"></i>',
 ];
 ORN.hp.push(
+  // Dracónico: el dragón grande posado sobre el marco de vida (en lugar de la espada)
+  svg('t-dragon o-dragon', '0 0 200 120', '<use href="#d-dragon"/>'),
   // Muerte: guadaña en lugar de la espada
   svg('t-muerte o-scythe', '-6 -4 40 74', '<use href="#scythe"/>'),
 );
@@ -311,7 +333,7 @@ export function ambient(theme, on) {
   layer.className = 'fx fx-' + kind;
   layer.setAttribute('aria-hidden', 'true');
   const R = Math.random;
-  const n = { ember: 7, spark: 6, star: 70, fire: 12, mist: 4 }[kind]; // solo transform/opacity: baratas en móvil
+  const n = { ember: 7, spark: 6, star: 70, fire: 5, mist: 4 }[kind]; // v1.4: menos capas animadas en los premium
   for (let k = 0; k < n; k++) {
     const i = document.createElement('i');
     if (kind === 'star') {
@@ -327,8 +349,7 @@ export function ambient(theme, on) {
     }
     layer.append(i);
   }
-  // Dracónico: ojos rojos que acechan DETRÁS de los recuadros (se ven en los huecos: bajo la cabecera y entre marcos);
-  // aparecen, parpadean y se apagan despacio, cada par a su ritmo.
+  // Dracónico: ojos rojos que acechan DETRÁS de los recuadros (se ven en los huecos); aparecen, parpadean y se apagan, cada par a su ritmo.
   if (kind === 'fire') {
     const lurk = document.createElement('div');
     lurk.id = 'lurk'; lurk.className = 'lurk'; lurk.setAttribute('aria-hidden', 'true');
@@ -340,13 +361,6 @@ export function ambient(theme, on) {
       lurk.append(e);
     });
     document.body.prepend(lurk);
-  }
-  // Muerte: motas verdes que flotan hacia arriba (pocas).
-  if (kind === 'mist') for (let k = 0; k < 9; k++) {
-    const i = document.createElement('i'), r = R() * 2.6 + 1.4;
-    i.className = 'mote';
-    i.style.cssText = `left:${R() * 100}%;width:${r}px;height:${r}px;--d:${9 + R() * 8}s;--dl:${-R() * 16}s;--dx:${(R() - .5) * 90}px;--h:${260 + R() * 420}px`;
-    layer.append(i);
   }
   document.body.prepend(layer);
 }

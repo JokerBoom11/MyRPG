@@ -81,6 +81,14 @@ const mountain = (id, w, peaks, shade) => `<g id="${id}"><path d="M${-w} 0${peak
   `<path d="M${-w} 0${peaks}L${w} 0" fill="none" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>` +
   `<path d="${shade}" fill="none" stroke="${INK}" stroke-width=".35" stroke-dasharray=".1 1.6" stroke-linecap="round"/>` +
   `<path d="M${-w + 2} -.6h${2 * w - 4}" stroke="${INK}" stroke-width=".4" opacity=".5"/></g>`;
+// Grano y fibras del papel como patrón en mosaico: sin filtros SVG (feTurbulence/blur a pantalla completa tumbaban el navegador del móvil).
+// RNG propio para no alterar la semilla del resto del mapa.
+const GRAIN = (() => {
+  let z = 7; const g = () => (z = (z * 16807) % 2147483647) / 2147483647; const d = [];
+  for (let i = 0; i < 70; i++) d.push(`<circle cx="${f(g() * 48)}" cy="${f(g() * 48)}" r="${(.15 + g() * .5).toFixed(2)}" fill="#5a3410" opacity="${(.08 + g() * .22).toFixed(2)}"/>`);
+  for (let i = 0; i < 8; i++) d.push(`<path d="M${f(g() * 48)} ${f(g() * 48)}l${f(6 + g() * 10)} ${f(g() * 1.6 - .8)}" stroke="#6a4018" stroke-width=".25" opacity=".18"/>`);
+  return `<pattern id="grain" width="48" height="48" patternUnits="userSpaceOnUse">${d.join('')}</pattern>`;
+})();
 const DEFS = `
 <radialGradient id="pp" cx=".48" cy=".42" r=".78"><stop offset="0" stop-color="#f3e2b6"/><stop offset=".55" stop-color="#e4c891"/><stop offset=".85" stop-color="#cfa767"/><stop offset="1" stop-color="#a67638"/></radialGradient>
 <radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#2a1404" stop-opacity="0"/><stop offset="1" stop-color="#2a1404" stop-opacity=".5"/></radialGradient>
@@ -88,14 +96,10 @@ const DEFS = `
 <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6bd"/><stop offset=".5" stop-color="#e6cb8e"/><stop offset="1" stop-color="#c49a58"/></linearGradient>
 <linearGradient id="ribD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c29a5c"/><stop offset="1" stop-color="#8a6230"/></linearGradient>
 <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b84a"/><stop offset=".5" stop-color="#b8862a"/><stop offset="1" stop-color="#7a5212"/></linearGradient>
-<filter id="tex" x="0" y="0" width="100%" height="100%">
- <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" values="0 0 0 0 .32  0 0 0 0 .2  0 0 0 0 .07  0 0 0 .3 0" result="gr"/>
- <feTurbulence type="fractalNoise" baseFrequency=".008 .4" numOctaves="2" seed="9" result="fb"/><feColorMatrix in="fb" values="0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .12  1.5 0 0 0 -.8" result="fi"/>
- <feTurbulence type="fractalNoise" baseFrequency=".014" numOctaves="3" seed="2" result="m"/><feColorMatrix in="m" values="0 0 0 0 .45  0 0 0 0 .28  0 0 0 0 .1  1.2 0 0 0 -.42" result="mo"/>
- <feMerge><feMergeNode in="mo"/><feMergeNode in="fi"/><feMergeNode in="gr"/></feMerge></filter>
-<filter id="b1"><feGaussianBlur stdDeviation="1"/></filter>
-<filter id="b3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
-<filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+${GRAIN}
+<radialGradient id="blot"><stop offset="0" stop-color="#8a5a20" stop-opacity=".9"/><stop offset=".6" stop-color="#8a5a20" stop-opacity=".45"/><stop offset="1" stop-color="#8a5a20" stop-opacity="0"/></radialGradient>
+<radialGradient id="grn"><stop offset="0" stop-color="#6a8a3a"/><stop offset=".6" stop-color="#6a8a3a" stop-opacity=".6"/><stop offset="1" stop-color="#6a8a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="brn"><stop offset="0" stop-color="#8a5a2a"/><stop offset=".6" stop-color="#8a5a2a" stop-opacity=".6"/><stop offset="1" stop-color="#8a5a2a" stop-opacity="0"/></radialGradient>
 <clipPath id="paper"><path d="${PAPER}"/></clipPath>
 <path id="coast" d="${closed(MAIN)}"/>
 <path id="isl" d="${ISLES.join('')}"/><path id="islt" d="${ISLETS}"/>
@@ -117,7 +121,8 @@ const add = s => out.push(s);
 
 // fondo carbonizado, papel, quemado y textura
 add(`<rect width="${W}" height="${H}" fill="#140a04"/>`);
-add(`<path d="${PAPER}" fill="#3a1c06" filter="url(#b6)" transform="translate(200 350) scale(1.012) translate(-200 -350)"/>`);
+add(`<path d="${PAPER}" fill="#3a1c06" opacity=".6" transform="translate(200 350) scale(1.016) translate(-200 -350)"/>`);
+add(`<path d="${PAPER}" fill="#3a1c06" transform="translate(200 350) scale(1.007) translate(-200 -350)"/>`);
 add(`<path d="${PAPER}" fill="url(#pp)"/>`);
 add(`<g clip-path="url(#paper)">`);
 
@@ -139,7 +144,7 @@ for (const [id, k] of [['coast', 1], ['isl', .8], ['islt', .5]]) {
 }
 add(`<clipPath id="coastC"><use href="#coast"/></clipPath><clipPath id="islC"><use href="#isl"/></clipPath><clipPath id="isltC"><use href="#islt"/></clipPath>`);
 // lavado de color a mano en la tierra
-add(`<g clip-path="url(#coastC)" filter="url(#b6)" opacity=".22"><ellipse cx="110" cy="330" rx="60" ry="70" fill="#6a8a3a"/><ellipse cx="180" cy="545" rx="50" ry="30" fill="#6a8a3a"/><ellipse cx="150" cy="225" rx="70" ry="26" fill="#8a5a2a"/><ellipse cx="270" cy="390" rx="26" ry="60" fill="#8a5a2a"/></g>`);
+add(`<g clip-path="url(#coastC)" opacity=".26"><ellipse cx="110" cy="330" rx="66" ry="76" fill="url(#grn)"/><ellipse cx="180" cy="545" rx="56" ry="36" fill="url(#grn)"/><ellipse cx="150" cy="225" rx="76" ry="32" fill="url(#brn)"/><ellipse cx="270" cy="390" rx="32" ry="66" fill="url(#brn)"/></g>`);
 
 // arrecifes
 add(Array.from({ length: 26 }, () => { const c = [[350, 280], [326, 440], [372, 410], [40, 600], [372, 520], [150, 116]][Math.floor(R() * 6)]; return `<use href="#rf" x="${f(c[0] + rr(-14, 14))}" y="${f(c[1] + rr(-12, 12))}" opacity=".7"/>`; }).join(''));
@@ -251,10 +256,10 @@ ${tent(-16, 8, [-24, -8], [-2, -24], [-10, -30], 3.2)}${tent(0, 8, [0, -14], [22
 add(`<g transform="translate(350 156)" stroke="${INK}" stroke-width=".7" stroke-linejoin="round"><path d="M-14 4c0-8 8-12 18-10 6 1 9 4 10 8l6-5-1 7 3 4c-6 0-8-2-10-3-4 4-12 5-18 4-5-1-8-3-8-5z" fill="#9a8c6a"/><path d="M-10 6c6 2 14 1 20-3" fill="none" stroke-width=".4"/><path d="M-8 8.5c5 1 11 .5 16-2" fill="none" stroke-width=".35"/>
 <circle cx="-8" cy="-1" r=".9" fill="${INK}"/><path d="M-13 3q3 2 7 1M-4 0l1 3M0-1l1 3" fill="none" stroke-width=".5"/><path d="M-6-8c-1-4-4-6-6-6M-6-8c0-4 2-6 5-7M-6-8v-6" fill="none" stroke="${SEA}" stroke-width=".8"/>
 <path d="M-18 8q3-2 6 0t6 0 6 0 6 0 6 0" fill="none" stroke="${SEA}" stroke-width=".8"/></g>`);
-add(`<rect width="${W}" height="${H}" filter="url(#tex)" opacity=".85"/>`);
+add(`<rect width="${W}" height="${H}" fill="url(#grain)"/>`);
 // manchas, foxing y aro de café
-add(`<g filter="url(#b6)" fill="#8a5a20" opacity=".16"><ellipse cx="320" cy="140" rx="48" ry="30"/><ellipse cx="78" cy="330" rx="34" ry="52"/><ellipse cx="250" cy="610" rx="56" ry="24"/><circle cx="350" cy="430" r="20"/><ellipse cx="140" cy="60" rx="40" ry="16"/></g>`);
-add(`<g filter="url(#b1)">${Array.from({ length: 46 }, () => { const x = rr(20, 380), y = rr(20, 680), r = rr(.6, 3.4); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#7a4a16" opacity="${f(rr(.12, .38) * 100) / 100}"/>`; }).join('')}</g>`);
+add(`<g fill="url(#blot)" opacity=".22"><ellipse cx="320" cy="140" rx="48" ry="30"/><ellipse cx="78" cy="330" rx="34" ry="52"/><ellipse cx="250" cy="610" rx="56" ry="24"/><circle cx="350" cy="430" r="20"/><ellipse cx="140" cy="60" rx="40" ry="16"/></g>`);
+add(`<g>${Array.from({ length: 46 }, () => { const x = rr(20, 380), y = rr(20, 680), r = rr(.6, 3.4); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#7a4a16" opacity="${f(rr(.12, .38) * 100) / 100}"/>`; }).join('')}</g>`);
 add(`<g fill="none" stroke="#6a3a10"><circle cx="112" cy="604" r="31" stroke-width="2.6" opacity=".26" stroke-dasharray="70 6 40 12 60 8"/><circle cx="113.5" cy="603" r="29" stroke-width="1" opacity=".22"/><circle cx="110" cy="606" r="33" stroke-width=".8" opacity=".14" stroke-dasharray="30 20 50 14"/></g><circle cx="112" cy="604" r="30" fill="url(#stain)" opacity=".7"/>`);
 
 add('</g>'); // fin del recorte del papel
@@ -303,7 +308,7 @@ add(`<g>
 </g>`);
 
 // viñeta y borde quemado encima de todo
-add(`<g clip-path="url(#paper)"><rect width="${W}" height="${H}" fill="url(#vig)"/><path d="${PAPER}" fill="none" stroke="#2a1204" stroke-width="9" opacity=".8" filter="url(#b3)"/><path d="${PAPER}" fill="none" stroke="#7a4210" stroke-width="22" opacity=".3" filter="url(#b6)"/>
+add(`<g clip-path="url(#paper)"><rect width="${W}" height="${H}" fill="url(#vig)"/><path d="${PAPER}" fill="none" stroke="#2a1204" stroke-width="12" opacity=".25"/><path d="${PAPER}" fill="none" stroke="#2a1204" stroke-width="6" opacity=".55"/><path d="${PAPER}" fill="none" stroke="#7a4210" stroke-width="30" opacity=".1"/><path d="${PAPER}" fill="none" stroke="#7a4210" stroke-width="20" opacity=".12"/>
 <g stroke-linecap="round"><path d="M200 22V678M22 233H378M22 466H378" stroke="#6a4520" stroke-width="7" opacity=".05"/><path d="M200 22V678M22 233H378M22 466H378" stroke="#5a3814" stroke-width=".9" opacity=".2"/><path d="M201.2 22V678M22 234.2H378M22 467.2H378" stroke="#fff6dc" stroke-width=".8" opacity=".35"/>
 <path d="M40 120L150 60M260 560L370 640M300 300L360 250" stroke="#5a3814" stroke-width=".5" opacity=".15"/></g></g>`);
 

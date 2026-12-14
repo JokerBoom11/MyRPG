@@ -218,16 +218,12 @@
 .o-splat{z-index:3;width:26px;height:22px}
 .o-blood{z-index:3;left:24px;bottom:-22px;width:200px;height:26px}
 .o-bl2{z-index:3;left:10px;bottom:-30px;width:290px;height:34px}
-:is(.o-bl2,.o-blood)>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-:is(.o-bl2,.o-blood)>i{position:absolute;border-radius:50%;background:#c3120f}
-.fall{transform-origin:top;animation:o-fall 2.8s cubic-bezier(.5,0,1,1) infinite}
+.fall{transform-box:fill-box;transform-origin:top;animation:o-fall 2.8s cubic-bezier(.5,0,1,1) infinite}
 @keyframes o-fall{0%,55%{transform:translateY(0) scaleY(1);opacity:1}62%{transform:translateY(2px) scaleY(1.3)}100%{transform:translateY(12px) scaleY(1.1);opacity:0}}
+[data-theme="infernal"] .swell{transform-box:fill-box;transform-origin:top;animation:o-swell 2.8s ease-in infinite}
+@keyframes o-swell{0%{transform:scaleY(.85)}55%{transform:scaleY(1.12)}62%,100%{transform:scaleY(.85)}}
 .drip{animation:o-drip 3.5s ease-in infinite}
 @keyframes o-drip{0%,60%{transform:translateY(0);opacity:1}95%{transform:translateY(16px);opacity:0}100%{opacity:0}}
-
-/* Venas sobre el borde (estáticas) y sin gemas */
-.o-vein{z-index:3;width:160px;height:80px}.o-vein.l{left:-14px;top:-14px}.o-vein.r{right:-14px;bottom:-14px;transform:rotate(180deg)}
-[data-theme="infernal"] .gm{display:none}
 
 /* Arcano: cristal flotante, chispas, sello y círculo de runas (el sello no toca el valor de maná) */
 .o-crys{z-index:1;left:34px;top:-48px;width:34px;height:46px;animation:o-bob 3.2s ease-in-out infinite;filter:drop-shadow(0 0 8px #b35cff)}
@@ -395,5 +391,5 @@ body.picking>:is(header,main,nav){visibility:hidden}
 body.picking>:is(.fx,.lurk){display:none}
 
 /* Sin animación: «Efectos animados» apagado o movimiento reducido (las partículas de fondo ni se crean) */
-[data-fx="off"] :is(.fr,.fr *){animation:none!important}
-@media (prefers-reduced-motion:reduce){:is(.fr,.fr *,.fx *){animation:none!important}}
+[data-fx="off"] :is(.fr,.fr *,.swell){animation:none!important}
+@media (prefers-reduced-motion:reduce){:is(.fr,.fr *,.swell,.fx *){animation:none!important}}

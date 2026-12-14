@@ -1,5 +1,5 @@
 // Cada despliegue: sube VERSION (si no, los móviles siguen con la caché vieja).
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'myrpg-' + VERSION;
 // Lista explícita de la app; tests/sw.test.mjs comprueba que no falte ningún fichero.
 const FILES = [

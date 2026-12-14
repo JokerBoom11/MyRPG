@@ -152,6 +152,6 @@ export function render(root, ctx) {
         h('button', { type: 'button', class: 'btn-sm', onclick: () => file.click() }, 'Cargar copia')),
       prev,
       file, msg),
-    h('p', { class: 'ver' }, 'MyRPG v1.4'));
+    h('p', { class: 'ver' }, 'MyRPG v1.4.1'));
   drawHint();
 }

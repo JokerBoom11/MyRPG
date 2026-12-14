@@ -217,3 +217,42 @@ test('applyChanges en listas: añade solo lo nuevo a la lista actual (no la pisa
   assert.deepEqual(c.feats.map(f => f.title), ['Esquiva', 'Duro', 'Alerta']);
   assert.equal(c.feats[0].text, 'añadida después');
 });
+
+test('claves flexibles: abreviaturas, sinónimos, erratas y FOR = Fortaleza', () => {
+  const r = parse([
+    'Nombre del personaje: Brunhilda', 'Raza: Enana', 'Clase: Clerigo nivel 3', 'Dest: 12', 'Const. 16', 'Puntuación de Fuerza: 15',
+    'Sabiduría total: 17', 'Carsima: 9', 'FOR +5', 'Refl: +1', 'Volunt. +6', 'Puntos de vida: 24',
+    'Concentr.: +7', 'Saber religión +5', 'Mov. sigilosamente: -2', 'Escuchr: +3',
+    'Tesoro: Cáliz de plata', 'Botín: Daga', 'Hechizos: Bendecir, Escudo de la fe',
+    'Rasgos raciales: Visión en la oscuridad', 'Aptitudes de clase: Expulsar muertos vivientes', 'Piezas de oro: 45',
+  ].join('\n'));
+  assert.deepEqual(r.unknown, []);
+  assert.equal(byPath(r, 'info.nombre').to, 'Brunhilda');
+  assert.equal(byPath(r, 'race').to.id, 'enano');
+  assert.equal(byPath(r, 'classes').to[0].id, 'clerigo');
+  assert.equal(byPath(r, 'abilities.des.base').toText, '12');
+  assert.equal(byPath(r, 'abilities.con.base').toText, '16');
+  assert.equal(byPath(r, 'abilities.fue.base').toText, '15');
+  assert.equal(byPath(r, 'abilities.sab.base').toText, '17');
+  assert.equal(byPath(r, 'abilities.car.base').toText, '9');
+  assert.equal(byPath(r, 'overrides.fort').to, 5);
+  assert.equal(byPath(r, 'overrides.ref').to, 1);
+  assert.equal(byPath(r, 'overrides.vol').to, 6);
+  assert.equal(byPath(r, 'overrides.pg.max').to, 24);
+  assert.equal(byPath(r, 'skills.concentracion.total').to, '7');
+  assert.equal(byPath(r, 'skills.moverse_sigilosamente.total').to, '-2');
+  assert.equal(byPath(r, 'skills.escuchar.total').to, '3');
+  assert.ok(r.changes.some(c => /^skills\..*\.detail$/.test(c.path) && c.to === 'religión'));
+  assert.deepEqual(byPath(r, 'belongings').added.map(e => e.obj), ['Cáliz de plata', 'Daga', 'Dinero: 45 po']);
+  assert.equal(byPath(r, 'spells.list').to, 'Bendecir\nEscudo de la fe');
+  assert.deepEqual(byPath(r, 'racialTraits').added.map(e => e.title), ['Visión en la oscuridad']);
+  assert.deepEqual(byPath(r, 'classTraits').added.map(e => e.title), ['Expulsar muertos vivientes']);
+});
+
+test('claves flexibles: ningún nombre de habilidad se confunde con otra clave; lo ajeno sigue sin reconocerse', async () => {
+  const { canon } = await import('../js/importer.js');
+  const { SKILLS } = await import('../js/data/skills.js');
+  const { fold } = await import('../js/ui/format.js');
+  for (const s of SKILLS.filter(x => !x.custom)) { const k = fold(s.name).trim(); assert.equal(canon(k), k, s.name); }
+  assert.deepEqual(parse('Color favorito: azul\nNotas: ninguna\nHola: 3').unknown, ['Color favorito: azul', 'Notas: ninguna', 'Hola: 3']);
+});

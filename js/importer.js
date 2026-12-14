@@ -33,14 +33,16 @@ const STAT = table({ ...alias(['ca', 'clase de armadura', 'ac', 'armor class'], 
   ...alias(['desprevenido', 'ca desprevenido', 'ca desprevenida', 'flat footed', 'flat-footed'], 'ca.desprev'),
   ...alias(['iniciativa', 'inic', 'ini', 'initiative', 'init'], 'init'),
   ...alias(['at base', 'ataque base', 'bab', 'bonificador de ataque base', 'base attack', 'base attack bonus'], 'bab'), ...alias(['presa', 'grapple'], 'presa'),
-  ...alias(['fort', 'fortaleza', 'fortitude'], 'fort'), ...alias(['ref', 'reflejos', 'reflex'], 'ref'), ...alias(['vol', 'voluntad', 'will'], 'vol'),
-  ...alias(['velocidad', 'vel', 'speed'], 'vel'), ...alias(['pg max', 'pg maximos', 'pg maximo', 'max hp', 'hp max'], 'pg.max') });
+  ...alias(['fort', 'for', 'fortaleza', 'fortitude', 'fortaleza salvacion'], 'fort'), ...alias(['ref', 'reflejos', 'reflex'], 'ref'), ...alias(['vol', 'voluntad', 'will'], 'vol'),
+  ...alias(['velocidad', 'vel', 'speed', 'movimiento', 'desplazamiento'], 'vel'), ...alias(['pg max', 'pg maximos', 'pg maximo', 'max hp', 'hp max'], 'pg.max') });
 // «PG: 32» en una hoja es el máximo: se ponen los dos (máximo y actuales).
-const HP_BOTH = new Set(['pg', 'puntos de golpe', 'pg totales', 'hp', 'hit points', 'vida']);
+const HP_BOTH = new Set(['pg', 'puntos de golpe', 'pg totales', 'hp', 'hit points', 'vida', 'puntos de vida', 'pv', 'salud']);
 // Líneas que agrupan varias cosas: «Salvaciones: Fort +5, Ref +8, Vol +2», «Habilidades: Avistar +8, Escuchar +3».
 const GROUP = new Set(['salvaciones', 'tiradas de salvacion', 'salvacion', 'saves', 'saving throws', 'habilidades', 'skills',
   'caracteristicas', 'puntuaciones', 'atributos', 'abilities', 'ability scores', 'combate', 'defensa', 'estadisticas', 'stats']);
-const MONEY = new Set(['dinero', 'monedas', 'oro', 'riqueza', 'money', 'gold', 'coins']);
+const MONEY = new Set(['dinero', 'monedas', 'oro', 'riqueza', 'fondos', 'money', 'gold', 'coins', 'po', 'piezas de oro']);
+// Texto libre que se suma (una línea por elemento) a la lista de conjuros.
+const SPELLS = new Set(['conjuros', 'conjuro', 'hechizos', 'hechizo', 'conjuros conocidos', 'conjuros preparados', 'sortilegios', 'spells', 'magia']);
 const GEAR = table({ ...alias(['armadura', 'armor', 'armour'], 'armor'), ...alias(['escudo', 'shield'], 'shield') });
 const STAT_LABEL = { ca: 'CA', 'ca.toque': 'Toque', 'ca.desprev': 'Desprevenido', init: 'Iniciativa', bab: 'At. base', presa: 'Presa',
   fort: 'Fort', ref: 'Ref', vol: 'Vol', vel: 'Velocidad', 'pg.max': 'PG máx.' };
@@ -48,13 +50,61 @@ const NUM = table({ ...alias(['pg actuales', 'pg actual', 'current hp'], ['hp.cu
   ...alias(['mana', 'mana actual'], ['mana.current', 'Maná']), ...alias(['mana max', 'mana maximo'], ['mana.max', 'Maná máx.']) });
 const LIST = table({ ...alias(['dotes', 'dote', 'feats'], ['feats', 'Dotes']), ...alias(['idiomas', 'idioma', 'languages'], ['languages', 'Idiomas']),
   ...alias(['objetos', 'objeto', 'objetos protectores', 'objetos magicos', 'items', 'magic items'], ['items', 'Objetos']),
-  ...alias(['equipo', 'equipamiento', 'inventario', 'pertenencias', 'posesiones', 'armas', 'arma', 'equipment', 'gear', 'inventory', 'weapons'], ['belongings', 'Pertenencias']) });
+  ...alias(['equipo', 'equipamiento', 'inventario', 'pertenencias', 'posesiones', 'armas', 'arma', 'equipment', 'gear', 'inventory', 'weapons',
+    'tesoro', 'tesoros', 'botin', 'mochila', 'bolsa', 'bolsillos', 'equipaje', 'objetos personales', 'cosas', 'material', 'provisiones', 'treasure', 'loot'], ['belongings', 'Pertenencias']),
+  ...alias(['rasgos raciales', 'rasgos de raza', 'rasgos de la raza', 'racial', 'racial traits'], ['racialTraits', 'Rasgos raciales']),
+  ...alias(['rasgos de clase', 'rasgos de la clase', 'aptitudes de clase', 'aptitudes especiales', 'habilidades especiales', 'rasgos', 'aptitudes', 'class features', 'special abilities'], ['classTraits', 'Rasgos de clase']) });
 const entry = (title, mkId) => ({ id: mkId(), title, text: '', active: true, mods: [] });
-const SHAPE = { feats: entry, items: entry, languages: (text, mkId) => ({ id: mkId(), text }),
+const SHAPE = { feats: entry, items: entry, racialTraits: entry, classTraits: entry, languages: (text, mkId) => ({ id: mkId(), text }),
   belongings: (obj, mkId) => ({ id: mkId(), obj, loc: '', peso: '' }) };
 const nameOf = e => (e && typeof e === 'object' ? e.title ?? e.text ?? e.obj ?? '' : '');
 const num = v => Number(v) || 0;
 const copy = v => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+
+// Claves flexibles: «Dest.», «Const», «Volunt», «Destreeza» o «Puntuación de Fuerza» se dan por buenas si solo encajan con una.
+const KNOWN = [INFO, ABIL, STAT, NUM, LIST, GEAR].flatMap(t => Object.keys(t)).concat([...HP_BOTH, ...GROUP, ...MONEY, ...SPELLS, 'raza', 'clase', 'clases']);
+const known = k => KNOWN.includes(k);
+const target = k => JSON.stringify([INFO[k], ABIL[k], STAT[k], NUM[k], LIST[k], GEAR[k], HP_BOTH.has(k), GROUP.has(k), MONEY.has(k), SPELLS.has(k),
+  k === 'raza', k === 'clase' || k === 'clases']);
+const unique = list => (list.length && list.every(x => target(x) === target(list[0])) ? list[0] : null);
+function dist(a, b) { // erratas: letras cambiadas, de más, de menos o intercambiadas («Carsima»)
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+// Nombre de la lista que más se parece: igual, en femenino/masculino («Enana»), abreviado o con una errata.
+function closest(list, value, nameOf) {
+  const v = fold(value).trim(), g = x => x.replace(/[ao]s?$/, '');
+  const by = test => list.filter(x => test(fold(nameOf(x)).trim()));
+  for (const hits of [by(n => n === v), by(n => g(n) === g(v)), v.length >= 3 ? by(n => n.startsWith(v)) : [],
+    v.length >= 5 ? by(n => dist(n, v) <= (v.length >= 8 ? 2 : 1)) : []]) if (hits.length === 1) return hits[0];
+  return null;
+}
+const SKILL_NAMES = [...new Set(SKILLS.filter(s => !s.custom).map(s => norm(s.name)))];
+export function canon(k0) {
+  if (SKILL_NAMES.includes(k0)) return k0; // una habilidad nunca se confunde con otra clave
+  if (known(k0)) return k0;
+  const k = k0.replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/^(?:puntuacion|tirada|tiradas|salvacion|ts|bonificador|bono|total|modificador|valor|tu|mi|su|el|la|los|las|de|del)\s+/g, '')
+    .replace(/^(?:de|del|la|el)\s+/, '')
+    .replace(/\s+(?:total|totales|final|mod|modificador|puntuacion|bonificador|bono)$/, '').trim();
+  if (known(k)) return k;
+  if (k.length >= 3) { // abreviatura: comienzo de una sola clave
+    const pre = unique(KNOWN.filter(x => x.startsWith(k)));
+    if (pre) return pre;
+  }
+  if (k.length >= 5) { // errata pequeña
+    const max = k.length >= 8 ? 2 : 1;
+    const near = KNOWN.filter(x => Math.abs(x.length - k.length) <= max && dist(x, k) <= max);
+    const best = unique(near);
+    if (best) return best;
+  }
+  return k0;
+}
 
 const show = v => (v === null || v === undefined || v === '' ? '—' : String(v));
 
@@ -64,7 +114,7 @@ export function parseSheetText(text, char, mkId = uid) {
   const unknown = [];
   const lists = {}; // path → {orig, work}
   const detail = {}; // huecos de habilidad ya ocupados en esta respuesta
-  let derived = null;
+  let derived = null, spells = null;
   const auto = k => (derived ??= derive(char))[k]?.value;
   // Sin cambio real (mismo texto y no es lista/objeto): no hay fila, pero la línea cuenta como reconocida.
   const put = c => {
@@ -103,8 +153,9 @@ export function parseSheetText(text, char, mkId = uid) {
     return !!k && !!value && handle(keyRaw, k, value);
   }
 
-  function handle(keyRaw, k, value) {
+  function handle(keyRaw, k0, value) {
     const n = readNumber(value);
+    const k = canon(k0);
     if (GROUP.has(k)) { // cada trozo «Nombre +N»; los que no se entiendan van a «no reconocidas»
       let any = false;
       for (const piece of value.split(/\s*[,;]\s*/).filter(Boolean)) { if (pair(piece)) any = true; else unknown.push(piece); }
@@ -121,7 +172,15 @@ export function parseSheetText(text, char, mkId = uid) {
       return true;
     }
     if (HP_BOTH.has(k)) { if (n === null) return false; override('pg.max', 'PG máx.', n); put({ label: 'PG actuales', path: 'hp.current', from: char.hp?.current, to: n }); return true; }
-    if (MONEY.has(k)) return list('belongings', 'Pertenencias', `Dinero: ${value}`, true);
+    if (SPELLS.has(k)) { // una línea por conjuro, sin repetir los que ya estén
+      const cur = String(spells ?? char.spells?.list ?? ''), have = new Set(cur.split(/\r?\n/).map(x => fold(x).trim()));
+      const add = value.split(/\s*[,;]\s*(?![^(]*\))/).map(x => x.trim()).filter(x => x && !have.has(fold(x)));
+      if (!add.length) return true;
+      spells = (cur.trim() ? cur.replace(/\s+$/, '') + '\n' : '') + add.join('\n');
+      put({ label: 'Conjuros', path: 'spells.list', from: char.spells?.list ?? '', to: spells, fromText: `${cur.split(/\r?\n/).filter(x => x.trim()).length}`, toText: '+ ' + add.join(', ') });
+      return true;
+    }
+    if (MONEY.has(k)) return list('belongings', 'Pertenencias', `Dinero: ${value}${/^\d+$/.test(value) ? ' po' : ''}`, true);
     if (GEAR[k]) { // nombre (y bono «+N» si lo trae)
       const g = GEAR[k], label = g === 'armor' ? 'Armadura' : 'Escudo', b = value.match(/\+\s*(\d+)/);
       const name = value.replace(/\s*\(?\s*(?:bono\s*)?\+\s*\d+\s*(?:a la ca|ca)?\s*\)?/i, '').trim() || value;
@@ -137,7 +196,7 @@ export function parseSheetText(text, char, mkId = uid) {
   }
 
   function race(value) {
-    const r = RACES.find(x => fold(x.name) === fold(value) || x.id === fold(value));
+    const r = RACES.find(x => x.id === fold(value).trim()) ?? closest(RACES, value, x => x.name);
     const to = { ...char.race, id: r?.id ?? null, custom: r ? '' : value };
     put({ label: 'Raza', path: 'race', from: char.race, to, fromText: raceById(char.race?.id)?.name ?? (char.race?.custom || '—'), toText: r?.name ?? value });
     return true;
@@ -147,7 +206,7 @@ export function parseSheetText(text, char, mkId = uid) {
     const parts = value.split(/\s*[/,;+]\s*/).map(p => p.trim()).filter(Boolean).map(p => {
       const m = p.match(/^(.*?)\s*(?:nivel|nv\.?)?\s*(\d+)?$/i);
       const name = m[1].trim(), level = m[2] ? Number(m[2]) : 1;
-      const cl = CLASSES.find(x => fold(x.name) === fold(name));
+      const cl = closest(CLASSES, name, x => x.name);
       return cl ? { id: cl.id, custom: '', level } : { id: null, custom: name, level };
     }).filter(p => p.id || p.custom);
     if (!parts.length) return false;
@@ -168,8 +227,20 @@ export function parseSheetText(text, char, mkId = uid) {
   function skill(keyRaw, value, n) {
     if (n === null) return false;
     const m = keyRaw.match(/^(.*?)\s*\((.*)\)\s*$/);
-    const name = norm(m ? m[1] : keyRaw), want = m ? m[2].trim() : '';
-    const slots = SKILLS.filter(s => !s.custom && norm(s.name) === name);
+    let name = norm(m ? m[1] : keyRaw), want = m ? m[2].trim() : '';
+    let slots = SKILLS.filter(s => !s.custom && norm(s.name) === name);
+    if (!slots.length && !m) { // «Saber arcano» → Saber (arcano)
+      const base = SKILL_NAMES.find(x => SKILLS.filter(s => norm(s.name) === x).length > 1 && name.startsWith(x + ' '));
+      if (base) { want = keyRaw.trim().slice(keyRaw.trim().length - (name.length - base.length - 1)).trim(); name = base; slots = SKILLS.filter(s => !s.custom && norm(s.name) === name); }
+    }
+    if (!slots.length) { // abreviatura («Mov. sigilosamente», «Concentr.») o errata pequeña
+      const words = name.split(' ');
+      const pre = SKILL_NAMES.filter(x => { const xw = x.split(' '); return xw.length === words.length && words.every((w, i) => w.length >= 3 && xw[i].startsWith(w)); });
+      const max = name.length >= 8 ? 2 : 1;
+      const near = name.length >= 5 ? SKILL_NAMES.filter(x => dist(x, name) <= max) : [];
+      const pick = pre.length === 1 ? pre[0] : near.length === 1 ? near[0] : null;
+      if (pick) { name = pick; slots = SKILLS.filter(s => !s.custom && norm(s.name) === name); }
+    }
     if (!slots.length) return false;
     const det = s => detail[s.key] ?? String(char.skills?.[s.key]?.detail ?? '');
     let s = slots.length === 1 ? slots[0] : null;
@@ -236,20 +307,25 @@ export function undoChanges(char, undo) {
 
 // Instrucciones para la IA del jugador.
 export const PROMPT = `Eres un asistente que lee hojas de personaje de Dungeons & Dragons 3.5 (en español o en inglés).
-Te adjunto una foto. Puede ser la hoja completa o solo una parte (por ejemplo, solo las habilidades).
+Te adjunto una foto: puede ser la hoja completa o solo una parte.
 
-Responde SOLO con líneas en este formato, una por línea, sin nada más (ni saludos, ni explicaciones, ni tablas):
-Clave: valor
+Pasa a texto TODO lo que puedas leer, una cosa por línea, con este formato:
+Nombre de la casilla: valor
 
-Claves aceptadas (escríbelas tal cual):
-Nombre, Jugador, Raza, Clase, Alineamiento, Deidad, Edad, Sexo, Altura, Peso, Campaña
-FUE, DES, CON, INT, SAB, CAR (la puntuación final, solo el número)
-PG máx., PG actuales, Maná, Maná máx.
-CA, Toque, Desprevenido, Iniciativa, At. base, Presa, Fort, Ref, Vol, Velocidad
-Una línea por habilidad con su modificador total, con el nombre en español: por ejemplo «Avistar: +5», «Saber (religión): 7», «Artesanía (herrería): 4»
-Armadura, Escudo: el nombre (y su bono, por ejemplo «Armadura: Cota de mallas +5»)
-Dotes, Idiomas, Objetos (mágicos o protectores), Equipo (armas, mochila, etc.): separados por comas (por ejemplo «Dotes: Esquiva, Soltura con arma»)
-Dinero: lo que lleve (por ejemplo «Dinero: 120 po»)
+Escribe los nombres en español y como aparecen en la hoja (las abreviaturas valen: FUE, DES, CON, INT, SAB, CAR, CA, PG, Fort, Ref, Vol…).
+Cuando una casilla tenga varias cosas, sepáralas con comas.
+
+Qué incluir (si aparece en la hoja):
+- Datos: Nombre, Jugador, Raza, Clase (con su nivel, p. ej. «Guerrero 3 / Pícaro 2»), Alineamiento, Deidad, Edad, Sexo, Altura, Peso.
+- Características: la puntuación final de cada una (FUE, DES, CON, INT, SAB, CAR).
+- Combate: PG máx., PG actuales, Maná y Maná máx. (si los hay), CA, Toque, Desprevenido, Iniciativa, At. base, Presa, Velocidad.
+- Salvaciones: Fort, Ref, Vol (el total).
+- Habilidades: una línea por habilidad con su total, p. ej. «Avistar: +5» o «Saber (religión): 7».
+- Armadura y Escudo: nombre y bono, p. ej. «Armadura: Cota de mallas +5».
+- Dotes, Idiomas, Rasgos raciales, Rasgos de clase, Conjuros: separados por comas.
+- Objetos mágicos o protectores: en «Objetos».
+- Todo lo demás que lleve (armas, mochila, tesoro, provisiones…): en «Equipo».
+- Dinero: lo que lleve, p. ej. «Dinero: 120 po, 5 pp».
 
 Ejemplo:
 Nombre: Thorin
@@ -260,8 +336,10 @@ CA: 17
 Fort: +6
 Avistar: +5
 Dotes: Esquiva, Ataque poderoso
+Equipo: Hacha de batalla, Mochila, Cuerda
+Dinero: 40 po
 
 Reglas:
-- Si no puedes leer algo con seguridad, omite esa línea. No inventes nada.
-- Usa números para los valores numéricos (+3, -1, 14). En la Clase, el nivel va detrás del nombre.
-- No repitas claves salvo que haya varias habilidades del mismo tipo (Saber, Artesanía, Oficio, Interpretar).`;
+- Responde solo con esas líneas: sin saludos, sin explicaciones, sin tablas.
+- Usa números en los valores numéricos (+3, -1, 14).
+- Si no puedes leer algo con seguridad, sáltalo. No inventes nada.`;

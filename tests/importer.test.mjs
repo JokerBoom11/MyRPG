@@ -23,14 +23,60 @@ test('entrada vacía o solo espacios: nada', () => {
   assert.deepEqual(parse(undefined), { changes: [], unknown: [] });
 });
 
-test('características: override de la puntuación final (alias y «16 (+3)»)', () => {
+test('características: cambian la base para que el total sea el de la hoja (alias y «16 (+3)»)', () => {
   const r = parse('FUE: 16 (+3)\nDestreza: 14\ncarisma: 8');
-  assert.equal(byPath(r, 'overrides.fue').to, 16);
-  assert.equal(byPath(r, 'overrides.des').to, 14);
-  assert.equal(byPath(r, 'overrides.car').to, 8);
-  assert.equal(byPath(r, 'overrides.fue').from, 10);
-  assert.equal(byPath(r, 'overrides.fue').manual, true);
+  assert.equal(byPath(r, 'abilities.fue.base').to, 16);
+  assert.equal(byPath(r, 'abilities.fue.base').toText, '16');
+  assert.equal(byPath(r, 'abilities.des.base').to, 14);
+  assert.equal(byPath(r, 'abilities.car.base').to, 8);
+  assert.equal(byPath(r, 'abilities.fue.base').from, 10);
+  assert.equal(byPath(r, 'abilities.fue.base').clear, 'fue');
   assert.equal(r.unknown.length, 0);
+});
+
+test('características con raza en la misma respuesta: la base descuenta el bono racial y quita el valor manual', async () => {
+  const { applyChanges } = await import('../js/importer.js');
+  const { derive } = await import('../js/calc.js');
+  const c = newCharacter('Ana'); c.overrides.des = 11;
+  const r = parseSheetText('Raza: Elfo\nDES: 18', c, mk);
+  assert.equal(byPath(r, 'abilities.des.base').to, 16);
+  applyChanges(c, r.changes);
+  const d = derive(c);
+  assert.equal(d.des.value, 18); assert.equal(d.des.manual, false); assert.equal(d['des.mod'].value, 4);
+});
+
+test('respuesta típica de una IA: tablas, sin dos puntos, grupos, CA con toque, PG, equipo y dinero', () => {
+  const r = parse([
+    '### Características', '| FUE | 14 | +2 |', '|---|---|---|', 'Constitución 12 (+1)',
+    'PG: 32', 'CA: 17 (Toque 14, Desprevenido 13)', 'Salvaciones: Fort +5, Ref +8, Vol +2',
+    'Habilidades: Avistar +8, Saber (religión) +3', 'Fort: +6, Ref: +9',
+    'Armadura: Cota de mallas (+5)', 'Equipo: Espada larga, Mochila', 'Dinero: 120 po',
+  ].join('\n'));
+  assert.equal(byPath(r, 'abilities.fue.base').to, 14);
+  assert.equal(byPath(r, 'abilities.con.base').to, 12);
+  assert.equal(byPath(r, 'overrides.pg.max').to, 32);
+  assert.equal(byPath(r, 'hp.current').to, 32);
+  assert.equal(byPath(r, 'overrides.ca').to, 17);
+  assert.equal(byPath(r, 'overrides.ca.toque').to, 14);
+  assert.equal(byPath(r, 'overrides.ca.desprev').to, 13);
+  assert.equal(byPath(r, 'overrides.fort').to, 6); // la última gana
+  assert.equal(byPath(r, 'overrides.ref').to, 9);
+  assert.equal(byPath(r, 'overrides.vol').to, 2);
+  assert.equal(byPath(r, 'skills.avistar.total').to, '8');
+  assert.equal(byPath(r, 'armor.name').to, 'Cota de mallas');
+  assert.equal(byPath(r, 'armor.bonus').to, 5);
+  assert.deepEqual(byPath(r, 'belongings').added.map(e => e.obj), ['Espada larga', 'Mochila', 'Dinero: 120 po']);
+  assert.deepEqual(r.unknown, []);
+});
+
+test('undoChanges deshace exactamente lo aplicado (también tras guardarse como JSON)', async () => {
+  const { applyChanges, undoChanges } = await import('../js/importer.js');
+  const c = newCharacter('Ana'); c.overrides.ca = 15; c.feats.push({ id: 'f0', title: 'Esquiva', text: '', active: true, mods: [] });
+  const before = JSON.stringify(c), undo = [];
+  applyChanges(c, parseSheetText('Raza: Enano\nFUE: 16\nCA: 18\nDotes: Esquiva, Alerta\nEquipo: Hacha\nAvistar: +4', c, mk).changes, undo);
+  assert.notEqual(JSON.stringify(c), before);
+  undoChanges(c, JSON.parse(JSON.stringify(undo)));
+  assert.equal(JSON.stringify(c), before);
 });
 
 test('negativo y «+3» en estadísticas manuales', () => {
@@ -106,14 +152,15 @@ test('listas: añade sin duplicar (ya presentes, repetidas y en otra línea)', (
 
 test('líneas basura y valores ilegibles van a unknown; viñetas y negritas se toleran', () => {
   const r = parse('Hola, aquí tienes:\n- **FUE**: 12\nColor favorito: azul\nCA: muy alta\n```\nCON 14');
-  assert.equal(byPath(r, 'overrides.fue').to, 12);
-  assert.deepEqual(r.unknown, ['Hola, aquí tienes:', 'Color favorito: azul', 'CA: muy alta', '```', 'CON 14']);
+  assert.equal(byPath(r, 'abilities.fue.base').to, 12);
+  assert.equal(byPath(r, 'abilities.con.base').to, 14);
+  assert.deepEqual(r.unknown, ['Hola, aquí tienes:', 'Color favorito: azul', 'CA: muy alta']);
 });
 
 test('la misma clave dos veces: gana la última', () => {
   const r = parse('FUE: 12\nFUE: 14');
-  assert.equal(r.changes.filter(c => c.path === 'overrides.fue').length, 1);
-  assert.equal(byPath(r, 'overrides.fue').to, 14);
+  assert.equal(r.changes.filter(c => c.path === 'abilities.fue.base').length, 1);
+  assert.equal(byPath(r, 'abilities.fue.base').to, 14);
 });
 
 test('ACCEPTED_KEYS se usa en el prompt', async () => {
@@ -152,8 +199,8 @@ test('claves de Object.prototype no casan: constructor, toString, __proto__', ()
 test('características fuera de 0–99 se ignoran', () => {
   const r = parse('FUE: 120\nDES: -3\nCON: 0\nINT: 99');
   assert.deepEqual(r.unknown, ['FUE: 120', 'DES: -3']);
-  assert.equal(byPath(r, 'overrides.con').to, 0);
-  assert.equal(byPath(r, 'overrides.int').to, 99);
+  assert.equal(byPath(r, 'abilities.con.base').to, 0);
+  assert.equal(byPath(r, 'abilities.int.base').to, 99);
 });
 
 test('clase sin ninguna conocida: aviso en la etiqueta', () => {

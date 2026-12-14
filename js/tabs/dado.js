@@ -117,7 +117,7 @@ function backFx() {
   return h('div', { class: 'dz-back', 'aria-hidden': 'true' },
     h('div', { class: 'dz-halo' }),
     h('div', { class: 'dz dz-forja dz-dragon dz-fire' }, svg(FLAMES)),
-    ...parts(6, 'dz dz-forja dz-dragon dz-ember', i => `left:${22 + i * 11}%;--dx:${[-8, 6, -4, 10, -6, 4][i]}px;animation-delay:${(i * 0.43).toFixed(2)}s`),
+    ...parts(4, 'dz dz-forja dz-dragon dz-ember', i => `left:${28 + i * 14}%;--dx:${[-8, 6, -4, 10][i]}px;animation-delay:${(i * 0.65).toFixed(2)}s`),
     ...parts(2, 'dz dz-infernal dz-drop', i => `left:${[50, 47][i]}%;animation-delay:${i * 1.7}s`),
     h('div', { class: 'dz dz-arcano dz-ring' }, svg(RING)),
     ...parts(6, 'dz dz-arcano dz-spark', i => `left:${18 + i * 13}%;--dx:${[6, -6, 4, -8, 8, -4][i]}px;animation-delay:${(i * 0.5).toFixed(2)}s`),

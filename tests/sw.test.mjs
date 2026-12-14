@@ -17,3 +17,9 @@ test('sw.js no lista ficheros que no existen', () => {
   const bad = [...fileList.matchAll(/'([^']+)'/g)].map(m => m[1]).filter(f => !files.has(f));
   assert.deepEqual(bad, []);
 });
+test('v1.4: el mapa del selector vuelve a ir dentro de picker.js (sin assets/map.svg)', () => {
+  assert.ok(!listed.has('assets/map.svg'));
+  const picker = readFileSync(new URL('../js/ui/picker.js', import.meta.url), 'utf8');
+  assert.ok(!picker.includes('map.svg'));
+  assert.ok(!/feTurbulence|feGaussianBlur/.test(picker), 'sin filtros SVG a pantalla completa');
+});

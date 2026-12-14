@@ -58,7 +58,7 @@ export function entryList(ctx, path, opts = {}) {
       h('button', { type: 'button', class: 'btn-add', onclick: () => {
         const e = { id: uid(), title: '', text: '', active: true, mods: [] };
         list().push(e); editing.add(e); ctx.set(path, list()); draw();
-        cards.at(-1)?.[0].querySelector('.e-title')?.focus();
+        cards[cards.length - 1]?.[0].querySelector('.e-title')?.focus();
       } }, opts.addLabel ?? '+ Añadir')].filter(Boolean));
     root.filter(q);
   };

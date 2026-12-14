@@ -243,7 +243,7 @@ h1,h2,h3,.brand b{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 /* v1.2: «¿Quién juega hoy?» sobre el mapa (igual en todos los temas) */
 .picker{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;background:#1e1208;display:flex;align-items:center;justify-content:center;
   padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));animation:pk-in .45s ease-out}
-.pk-map{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none;user-select:none}
+.pk-map{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .pk-body{position:relative;width:100%;max-width:460px;padding:22px 10px 26px;border-radius:28px;
   background:radial-gradient(ellipse at 50% 50%,rgba(26,13,4,.82),rgba(26,13,4,.66) 60%,rgba(26,13,4,0) 100%)}
 .pk-body h1{margin:0 0 18px;text-align:center;font-size:26px;color:#fbeed0;text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.6)}
@@ -267,6 +267,8 @@ h1,h2,h3,.brand b{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .imp-steps{margin:0;padding-left:22px;display:grid;gap:4px}
 .imp-ta{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px;resize:vertical}
 .imp-prev{display:grid;gap:8px}
+.imp-h{margin:0;font-size:1.05rem}
+.imp-del{justify-self:start}
 .imp-list,.imp-unk ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .imp-row{display:flex;gap:8px;align-items:center;min-height:44px;padding:2px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .imp-row input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--gold)}

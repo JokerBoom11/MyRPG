@@ -5,7 +5,7 @@ import { derive } from './calc.js';
 import { paintAll } from './ui/stat.js';
 import { classSummary, replaceProfiles } from './ui/format.js';
 import { TABS } from './ui/tabs.js';
-import { injectDefs, ambient } from './ui/decor.js';
+import { injectDefs, ambient, ring, tabFx, valueFx } from './ui/decor.js';
 import { openPicker } from './ui/picker.js';
 
 export { TABS };
@@ -48,7 +48,7 @@ addEventListener('storage', e => {
 const ctx = {
   // solo lectura: si no hay personaje usable, uno desechable solo para pintar (persist no guarda)
   db, char: (c => c && typeof c === 'object' ? c : readOnly ? newCharacter('') : c)(activeChar(db)), derived: {},
-  set(path, value) { setPath(ctx.char, path, value); ctx.refresh(); ctx.save(); },
+  set(path, value) { setPath(ctx.char, path, value); ctx.refresh(); ctx.save(); valueFx(); },
   refresh() {
     ctx.derived = derive(ctx.char);
     const root = document.documentElement;
@@ -99,12 +99,15 @@ function paintHeader() {
   $('who-class').textContent = classSummary(c);
   const p = $('who-photo');
   if (c.photo && p.dataset.src !== c.photo) { p.dataset.src = c.photo; p.replaceChildren(h('img', { src: c.photo, alt: '' })); }
-  else if (!c.photo && p.firstChild) { delete p.dataset.src; p.replaceChildren(); }
+  else if (!c.photo && p.querySelector('img')) { delete p.dataset.src; p.replaceChildren(); }
+  // anillo premium (Dracónico / Muerte) sobre la foto; se rehace solo si cambia el tema
+  const want = THEMES.includes(c.theme) ? c.theme : 'forja', cur = p.querySelector('.pring');
+  if ((cur?.dataset.theme ?? 'forja') !== want) { cur?.remove(); const r = ring(want); if (r) p.append(r); }
 }
 
 // ---- navegación ----
 const view = $('view');
-let navToken = 0;
+let navToken = 0, lastTab = null;
 const ICON = id => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 46 46'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
 
 function buildNav() {
@@ -155,6 +158,8 @@ async function show() {
     body.replaceChildren(h('section', { class: 'soon' }, h('p', {}, 'No se pudo mostrar esta pestaña.')));
   }
   try { ctx.refresh(); } catch (err) { console.error(err); }
+  if (lastTab && lastTab !== tab.id) tabFx(); // efecto premium al cambiar de pestaña (no al arrancar)
+  lastTab = tab.id;
   scrollTo(0, 0);
   view.focus({ preventScroll: true });
 }

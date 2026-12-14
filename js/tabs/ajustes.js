@@ -4,6 +4,15 @@ import { exportBackup, parseBackup, addProfile, removeProfile } from '../state.j
 import { BEFORE_RESTORE } from '../state.js';
 import { profileList, backupName, backupStatus } from '../ui/format.js';
 
+// Emblema dentro de la muestra premium: el dragón o la calavera (símbolos de DEFS).
+const EMBLEM = { dragon: ['0 0 200 120', 'd-dragon'], muerte: ['0 0 24 26', 'skull'] };
+const emblem = id => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', EMBLEM[id][0]); s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false');
+  const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + EMBLEM[id][1]);
+  s.append(u); return s;
+};
+
 const THEMES = [['forja', 'Forja y brasas'], ['infernal', 'Infernal'], ['arcano', 'Arcano'], ['celestial', 'Celestial'], ['runa', 'Runa esmeralda'], ['obsidiana', 'Obsidiana y oro']];
 // «Premium» es solo el aspecto: son gratis como los demás.
 const PREMIUM = [['dragon', 'Dracónico'], ['muerte', 'Muerte']];
@@ -44,7 +53,7 @@ export function render(root, ctx) {
     const on = (ctx.char.theme ?? 'forja') === id;
     const b = h('button', { type: 'button', class: 'swatch' + (on ? ' on' : ''), role: 'radio', 'aria-checked': String(on), dataset: { theme: id },
       'aria-label': premium ? `${name} (premium)` : null, onclick: () => { ctx.set('theme', id); drawThemes(); } },
-      h('span', { class: 'swatch-dot' }), h('span', { class: 'swatch-name' }, name));
+      h('span', { class: 'swatch-dot' }, premium ? emblem(id) : null), h('span', { class: 'swatch-name' }, name));
     return premium ? h('div', { class: 'swatch-p' }, b, h('span', { class: 'ribbon', 'aria-hidden': 'true' }, 'PREMIUM')) : b;
   };
   const drawThemes = () => themes.replaceChildren(
@@ -143,6 +152,6 @@ export function render(root, ctx) {
         h('button', { type: 'button', class: 'btn-sm', onclick: () => file.click() }, 'Cargar copia')),
       prev,
       file, msg),
-    h('p', { class: 'ver' }, 'MyRPG v1.3.1'));
+    h('p', { class: 'ver' }, 'MyRPG v1.4'));
   drawHint();
 }

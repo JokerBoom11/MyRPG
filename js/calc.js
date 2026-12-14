@@ -52,7 +52,7 @@ function abilities(char, mods, set) {
 
 function combat(char, mods, v, set) {
   const race = raceById(char.race?.id);
-  const size = [char.size, race?.size].map(s => Object.hasOwn(SIZES, s) ? SIZES[s] : null).find(Boolean) ?? SIZES.Mediano;
+  const size = [char.size, race?.size].map(s => Object.prototype.hasOwnProperty.call(SIZES, s) ? SIZES[s] : null).find(Boolean) ?? SIZES.Mediano;
   const inp = char.inputs ?? {};
   const bab = set('bab', classLevels(char).reduce((s, { cls, level }) =>
     s + (cls.bab === 'good' ? level : cls.bab === 'medium' ? Math.floor(level * 3 / 4) : Math.floor(level / 2)), 0) + (mods.bab ?? 0));

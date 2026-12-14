@@ -30,6 +30,7 @@ export function newCharacter(name = '') {
     effects: { good: [], bad: [] },
     uses: [], pets: [],
     spells: { notes: '', list: '' }, belongings: [], languages: [], notes: '',
+    imported: null, // última ficha subida en texto: { text, at, undo } (para verla y quitarla)
     dice: { history: [] },
   };
 }

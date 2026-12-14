@@ -5,6 +5,7 @@ import { CLASSES } from '../data/classes.js';
 import { textField, numLabeled } from '../ui/fields.js';
 import { cropRect, traitEntries } from '../ui/format.js';
 import { ABILITIES, SIZES } from '../calc.js';
+import { ring } from '../ui/decor.js';
 
 const INFO = [['nombre', 'Nombre'], ['jugador', 'Jugador'], ['alineamiento', 'Alineamiento'], ['deidad', 'Deidad'],
   ['edad', 'Edad'], ['sexo', 'Sexo'], ['altura', 'Altura'], ['peso', 'Peso'], ['campana', 'Campaña']];
@@ -86,7 +87,7 @@ async function cropPhoto(file) {
         h('div', { class: 'kp-title' }, 'Arrastra para mover · pellizca para acercar'),
         stage,
         h('label', { class: 'crop-zoom' }, h('span', { 'aria-hidden': 'true' }, '−'), range, h('span', { 'aria-hidden': 'true' }, '+')),
-        h('div', { class: 'crop-prev', 'aria-hidden': 'true' }, h('span', { class: 'photo' }, p1), h('span', { class: 'pk-ring' }, p2),
+        h('div', { class: 'crop-prev', 'aria-hidden': 'true' }, h('span', { class: 'photo' }, p1, ring(document.documentElement.dataset.theme)), h('span', { class: 'pk-ring' }, p2, ring(document.documentElement.dataset.theme)),
           h('small', {}, 'Así se verá en la cabecera y al elegir personaje')),
         h('div', { class: 'kp-act' }, btn('Cancelar', () => done(null)), btn('Centrar', () => { zoom = 1; ox = 0; oy = 0; paint(); }), btn('Guardar', save, 'ok'))));
     behind.forEach(el => { el.inert = true; });

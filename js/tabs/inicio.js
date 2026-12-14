@@ -3,7 +3,7 @@ import { h } from '../util.js';
 import { statField, keypad } from '../ui/stat.js';
 import { statView, applyHp, clampMana } from '../ui/format.js';
 import { deathRoll } from '../dice.js';
-import { frame, sym } from '../ui/decor.js';
+import { frame, sym, damageFx } from '../ui/decor.js';
 
 const ABILITIES = [['fue', 'FUE'], ['des', 'DES'], ['con', 'CON'], ['int', 'INT'], ['sab', 'SAB'], ['car', 'CAR']];
 const COMBAT = [['ca', 'CA'], ['init', 'Inic.'], ['bab', 'At. base'], ['presa', 'Presa'], ['fort', 'Fort.'], ['ref', 'Ref.'], ['vol', 'Vol.'], ['vel', 'Veloc. (m)']];
@@ -16,9 +16,11 @@ export function render(root, ctx) {
   const commit = (path, value) => { ctx.set(path, value); redraw(); };
 
   const setHp = hp => {
+    const hurt = N(hp.current) < N(c.hp.current);
     ctx.set('hp', hp);
     if (hp.current >= 0 && (c.death.succ || c.death.fail || c.death.log.length)) ctx.set('death', FRESH_DEATH());
     redraw();
+    if (hurt) damageFx(root.querySelector('.fr-hp'));
   };
 
   const btn = (label, aria, fn, cls = '') => h('button', { type: 'button', class: 'hp-btn ' + cls, 'aria-label': aria, onclick: fn }, label);

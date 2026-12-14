@@ -175,7 +175,8 @@
 .fx-ember i{background:#ffd27a;box-shadow:0 0 6px 2px #ff6a1a}
 .fx-spark i{background:#f2e6ff;box-shadow:0 0 7px 2px #a35cff}
 @keyframes fx-up{0%{transform:translate(0,0);opacity:0}8%{opacity:1}70%{opacity:.8}100%{transform:translate(var(--dx),calc(-1 * var(--h)));opacity:0}}
-.fx-star i{background:#fff;opacity:.15;animation:fx-tw var(--d) ease-in-out var(--dl) infinite}
+.fx-star i{background:#fff;opacity:.5}
+.fx-star i.tw{opacity:.15;animation:fx-tw var(--d) ease-in-out var(--dl) infinite} /* v1.4: solo 8 titilan (70 animaciones = 70 capas en el móvil) */
 .fx-star i.b{background:none;width:9px!important;height:9px!important}
 .fx-star i.b::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 3px #bcd8ff)}
 @keyframes fx-tw{0%,100%{opacity:.15}50%{opacity:1}}
@@ -219,7 +220,7 @@
 .o-bl2{z-index:3;left:10px;bottom:-30px;width:290px;height:34px}
 .fall{transform-box:fill-box;transform-origin:top;animation:o-fall 2.8s cubic-bezier(.5,0,1,1) infinite}
 @keyframes o-fall{0%,55%{transform:translateY(0) scaleY(1);opacity:1}62%{transform:translateY(2px) scaleY(1.3)}100%{transform:translateY(12px) scaleY(1.1);opacity:0}}
-.swell{transform-box:fill-box;transform-origin:top;animation:o-swell 2.8s ease-in infinite}
+[data-theme="infernal"] .swell{transform-box:fill-box;transform-origin:top;animation:o-swell 2.8s ease-in infinite}
 @keyframes o-swell{0%{transform:scaleY(.85)}55%{transform:scaleY(1.12)}62%,100%{transform:scaleY(.85)}}
 .drip{animation:o-drip 3.5s ease-in infinite}
 @keyframes o-drip{0%,60%{transform:translateY(0);opacity:1}95%{transform:translateY(16px);opacity:0}100%{opacity:0}}
@@ -268,12 +269,18 @@
 [data-theme="dragon"] .tab>.box:not(.dice)::before,[data-theme="dragon"] .tab>.box:not(.dice)::after{content:"";position:absolute;z-index:3;top:-6px;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='1' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%233a1a0a'/%3E%3Cstop offset='.6' stop-color='%23b8946a'/%3E%3Cstop offset='1' stop-color='%23f4e4c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 25V12q0-7 7-7h13' fill='none' stroke='%23b0341c' stroke-width='2.6'/%3E%3Cpath d='M5 25V12q0-7 7-7h13' fill='none' stroke='%23ffc878' stroke-width='.8'/%3E%3Cpath d='M11 13C7 9 3 5 .5 .5 5 2.5 10 5 14 10z' fill='url(%23h)' stroke='%231a0802' stroke-width='.5'/%3E%3Ccircle cx='11.5' cy='11.5' r='2.6' fill='%23ff3a14' stroke='%23ffd890' stroke-width='.7'/%3E%3Ccircle cx='10.8' cy='10.8' r='.7' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 0 3px rgba(255,90,20,.5))}
 [data-theme="dragon"] .tab>.box:not(.dice)::before{left:-6px}
 [data-theme="dragon"] .tab>.box:not(.dice)::after{right:-6px;transform:scaleX(-1)}
-.o-claw{z-index:4;width:28px;height:22px;bottom:-12px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}.o-claw.l{left:-9px}.o-claw.r{right:-9px;transform:scaleX(-1)}
+.o-claw{z-index:4;width:28px;height:22px;bottom:-12px}.o-claw.l{left:-9px}.o-claw.r{right:-9px;transform:scaleX(-1)}
 .o-spikes{z-index:1;top:-11px;left:50%;width:120px;height:12px;margin-left:-60px}
-.o-heat{z-index:1;left:8%;right:8%;bottom:-18px;height:36px;background:radial-gradient(50% 60% at 50% 35%,rgba(255,96,20,.5),rgba(255,40,0,.16) 55%,transparent 75%);animation:o-heat 7s ease-in-out infinite alternate}
-@keyframes o-heat{from{opacity:.55;transform:translateY(3px) scaleY(.85)}to{opacity:1;transform:translateY(-4px) scaleY(1.12)}}
-.o-wing{z-index:1;width:80px;height:52px;top:-34px;filter:drop-shadow(0 0 6px rgba(255,70,10,.35))}.o-wing.l{left:-12px}.o-wing.r{right:-12px;transform:scaleX(-1)}
-.o-drake{z-index:1;width:76px;height:68px;right:80px;top:-56px;filter:drop-shadow(0 0 8px rgba(255,80,10,.45))}
+/* v1.4: el dragón grande posado sobre la tarjeta de vida, el pequeño en la esquina de cada marco y una brasa que recorre el borde */
+[data-theme="dragon"] .fr-hp{margin-top:70px}
+.o-dragon{z-index:1;width:150px;height:90px;right:14px;top:-74px}
+.fr-hp :is(.o-spikes,.o-demb){display:none!important}
+.o-demb{z-index:4;width:40px;height:24px;left:-12px;top:-18px}
+.o-shim{z-index:4;left:14px;right:14px;top:-2px;height:4px;overflow:hidden;border-radius:2px}
+.o-shim::before{content:"";position:absolute;inset:0;width:40px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff6a1a 30%,#fff0b0 50%,#ff6a1a 70%,transparent);
+  opacity:0;animation:o-shim 6s linear infinite}
+.fr-mp .o-shim::before{animation-delay:-2s}.fr-abil .o-shim::before{animation-delay:-4s}
+@keyframes o-shim{0%{transform:translateX(-40px);opacity:0}6%{opacity:1}44%{opacity:1}50%{transform:translateX(min(560px,90vw));opacity:0}100%{transform:translateX(min(560px,90vw));opacity:0}}
 [data-theme="dragon"] .top{background:linear-gradient(180deg,rgba(176,52,28,.2),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 7a8 7 0 0 0 16 0M-8 14a8 7 0 0 0 16 0M8 14a8 7 0 0 0 16 0M-8 0a8 7 0 0 0 16 0M8 0a8 7 0 0 0 16 0' fill='none' stroke='%23ff7838' stroke-opacity='.13'/%3E%3C/svg%3E"),var(--navbg);border-bottom:1px solid #b0341c;box-shadow:0 1px 0 rgba(255,200,120,.22),0 6px 18px rgba(255,70,10,.18)}
 [data-theme="dragon"] .brand b{background:linear-gradient(180deg,#fff0b0,#f5b84a 48%,#e86a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="dragon"] .logo{border-color:#b0341c;box-shadow:inset 0 0 10px rgba(255,80,20,.35)}
@@ -287,15 +294,21 @@
 .pk-ring[data-theme="dragon"]{border-color:#e0602a;box-shadow:0 0 0 2px #3a0703,0 0 0 4px rgba(245,184,74,.55),0 0 18px rgba(255,90,20,.55),0 4px 10px rgba(0,0,0,.6)}
 
 /* Muerte: marcos de hueso con nudillos, calaveras, vértebras en separadores, cabecera y barra; líquido tóxico */
-[data-theme="muerte"] :is(.fr,.tab)>.box{border-style:solid;border-radius:6px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Cg fill='%23dcd4b6' stroke='%2316180f' stroke-width='.7'%3E%3Ccircle cx='15.4' cy='4.6' r='2.6'/%3E%3Ccircle cx='15.4' cy='9.4' r='2.6'/%3E%3Ccircle cx='26.6' cy='4.6' r='2.6'/%3E%3Ccircle cx='26.6' cy='9.4' r='2.6'/%3E%3Ccircle cx='15.4' cy='32.6' r='2.6'/%3E%3Ccircle cx='15.4' cy='37.4' r='2.6'/%3E%3Ccircle cx='26.6' cy='32.6' r='2.6'/%3E%3Ccircle cx='26.6' cy='37.4' r='2.6'/%3E%3Ccircle cx='4.6' cy='15.4' r='2.6'/%3E%3Ccircle cx='9.4' cy='15.4' r='2.6'/%3E%3Ccircle cx='4.6' cy='26.6' r='2.6'/%3E%3Ccircle cx='9.4' cy='26.6' r='2.6'/%3E%3Ccircle cx='32.6' cy='15.4' r='2.6'/%3E%3Ccircle cx='37.4' cy='15.4' r='2.6'/%3E%3Ccircle cx='32.6' cy='26.6' r='2.6'/%3E%3Ccircle cx='37.4' cy='26.6' r='2.6'/%3E%3Cpath d='M15 4.4h12v5.2H15zM15 32.4h12v5.2H15zM4.4 15v12h5.2V15zM32.4 15v12h5.2V15z'/%3E%3Ccircle cx='12.6' cy='4.2' r='2.8'/%3E%3Ccircle cx='4.2' cy='12.6' r='2.8'/%3E%3Ccircle cx='29.4' cy='4.2' r='2.8'/%3E%3Ccircle cx='37.8' cy='12.6' r='2.8'/%3E%3Ccircle cx='12.6' cy='37.8' r='2.8'/%3E%3Ccircle cx='4.2' cy='29.4' r='2.8'/%3E%3Ccircle cx='29.4' cy='37.8' r='2.8'/%3E%3Ccircle cx='37.8' cy='29.4' r='2.8'/%3E%3Ccircle cx='7' cy='7' r='5.6'/%3E%3Ccircle cx='35' cy='7' r='5.6'/%3E%3Ccircle cx='7' cy='35' r='5.6'/%3E%3Ccircle cx='35' cy='35' r='5.6'/%3E%3C/g%3E%3Cpath d='M16 5.6h10M16 33.6h10M5.6 16v10M33.6 16v10' stroke='%23fff' stroke-opacity='.55' stroke-width='.9'/%3E%3Cpath d='M16 8.6h10M16 36.6h10M8.6 16v10M36.6 16v10' stroke='%237a7258' stroke-opacity='.6' stroke-width='.8'/%3E%3Cg fill='%23fff' opacity='.5'%3E%3Ccircle cx='5.4' cy='5.2' r='1.6'/%3E%3Ccircle cx='33.4' cy='5.2' r='1.6'/%3E%3Ccircle cx='5.4' cy='33.2' r='1.6'/%3E%3Ccircle cx='33.4' cy='33.2' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 14 / 12px / 3px round;
+[data-theme="muerte"] :is(.fr,.tab)>.box{border-style:solid;border-radius:6px;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='72' height='72'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f0da'/%3E%3Cstop offset='.55' stop-color='%23d6cdb0'/%3E%3Cstop offset='1' stop-color='%238f866c'/%3E%3C/linearGradient%3E%3Cg id='o'%3E%3Cpath d='M8 4.3Q24 2.7 40 4.3c.5-2.7 3.5-4.1 5.6-3.1 2.2 1 2.2 3.4.6 4.8 1.6 1.4 1.6 3.8-.6 4.8-2.1 1-5.1-.4-5.6-3.1Q24 6.3 8 7.7c-.5 2.7-3.5 4.1-5.6 3.1C.2 9.8.2 7.4 1.8 6 .2 4.6.2 2.2 2.4 1.2 4.5.2 7.5 1.6 8 4.3z' fill='url(%23b)' stroke='%231a1c14' stroke-width='.6'/%3E%3Cpath d='M9 7.1Q24 5.8 39 7.1' stroke='%238f866c' stroke-width='.9' fill='none'/%3E%3Cpath d='M10 4.7Q24 3.4 38 4.7' stroke='%23fff' stroke-width='.55' fill='none' opacity='.6'/%3E%3Cg fill='%236f6852' opacity='.55'%3E%3Ccircle cx='16' cy='5.4' r='.35'/%3E%3Ccircle cx='22' cy='6' r='.3'/%3E%3Ccircle cx='29' cy='5.2' r='.4'/%3E%3Ccircle cx='33' cy='6.1' r='.3'/%3E%3C/g%3E%3C/g%3E%3Cg id='j'%3E%3Cg fill='url(%23b)' stroke='%231a1c14' stroke-width='.6'%3E%3Ccircle cx='4' cy='7.4' r='3.4'/%3E%3Ccircle cx='7.4' cy='4' r='3.4'/%3E%3Ccircle cx='6' cy='6' r='3.2'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23o' x='12' y='0'/%3E%3Cuse href='%23o' x='12' y='60'/%3E%3Cuse href='%23o' transform='translate(12 12) rotate(90)'/%3E%3Cuse href='%23o' transform='translate(72 12) rotate(90)'/%3E%3Cuse href='%23j'/%3E%3Cuse href='%23j' transform='translate(72 0) scale(-1 1)'/%3E%3Cuse href='%23j' transform='translate(0 72) scale(1 -1)'/%3E%3Cuse href='%23j' transform='translate(72 72) scale(-1 -1)'/%3E%3C/svg%3E") 12 / 12px / 6px round;
   background:radial-gradient(120% 60% at 50% 112%,rgba(110,255,70,.09),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.035),transparent 45%),var(--card);
   box-shadow:inset 0 0 22px rgba(0,0,0,.6),0 8px 22px rgba(0,0,0,.6),0 0 16px rgba(110,255,70,.07)}
 [data-theme="muerte"] :is(.fr,.tab)>.box:focus-within{box-shadow:inset 0 0 22px rgba(0,0,0,.6),0 8px 22px rgba(0,0,0,.6),0 0 18px var(--glowS)}
 [data-theme="muerte"] :is(.cn,.gm){display:none}
-[data-theme="muerte"] .tab>.box:not(.dice)::before{content:"";position:absolute;z-index:3;top:-13px;left:50%;width:20px;height:21px;margin-left:-10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 21'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f0da'/%3E%3Cstop offset='.55' stop-color='%23d6cdb0'/%3E%3Cstop offset='1' stop-color='%238f866c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 1C4.6 1 1.2 4.8 1.2 9.6c0 2.8 1.2 4.6 2.8 5.8V18c0 .8.6 1.4 1.4 1.4h9.2c.8 0 1.4-.6 1.4-1.4v-2.6c1.6-1.2 2.8-3 2.8-5.8C18.8 4.8 15.4 1 10 1z' fill='url(%23b)' stroke='%231a1c14' stroke-width='.7'/%3E%3Cpath d='M4.2 9.2c0-1.6 1.2-2.6 2.6-2.4 1.4.2 2 1.4 1.8 2.8-.2 1.2-1.2 1.8-2.4 1.6-1.2-.2-2-.8-2-2zM15.8 9.2c0-1.6-1.2-2.6-2.6-2.4-1.4.2-2 1.4-1.8 2.8.2 1.2 1.2 1.8 2.4 1.6 1.2-.2 2-.8 2-2z' fill='%230a0d08'/%3E%3Ccircle cx='6.5' cy='9.4' r='.9' fill='%239dff6a'/%3E%3Ccircle cx='13.5' cy='9.4' r='.9' fill='%239dff6a'/%3E%3Cpath d='M10 11.6l-1.2 2.4h2.4z' fill='%230a0d08'/%3E%3Cpath d='M6 16v3M8 16.2v3.2M10 16.2v3.2M12 16.2v3.2M14 16v3' stroke='%231a1c14' stroke-width='.6'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 0 4px rgba(110,255,70,.45)) drop-shadow(0 2px 2px #000)}
-.o-skull{z-index:4;width:20px;height:21px;top:-12px;filter:drop-shadow(0 0 4px rgba(110,255,70,.45)) drop-shadow(0 2px 2px #000)}.o-skull.l{left:-9px}.o-skull.r{right:-9px}
-.o-scythe{z-index:1;width:40px;height:74px;right:100px;top:-60px;transform:rotate(10deg);filter:drop-shadow(0 0 6px rgba(110,255,70,.3))}
-[data-theme="muerte"] .top::after,[data-theme="muerte"] .nav::before{content:"";position:absolute;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6h16' stroke='%236f6852' stroke-width='1.6'/%3E%3Cpath d='M8 2.4 6.6 0h2.8zM8 9.6 6.6 12h2.8z' fill='%23b4ab8e'/%3E%3Crect x='3.6' y='2.4' width='8.8' height='7.2' rx='3.2' fill='%23ddd5b8' stroke='%2316180f' stroke-width='.6'/%3E%3Cpath d='M5.4 4.4h5.2' stroke='%23fff' stroke-opacity='.55' stroke-width='.7'/%3E%3Cpath d='M5 7.6h6' stroke='%236f6852' stroke-width='.5'/%3E%3C/svg%3E") repeat-x center/auto 12px;pointer-events:none;filter:drop-shadow(0 0 4px rgba(110,255,70,.25))}
+[data-theme="muerte"] .tab>.box:not(.dice)::before{content:"";position:absolute;z-index:3;top:-16px;left:50%;width:22px;height:24px;margin-left:-11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f0da'/%3E%3Cstop offset='.55' stop-color='%23d6cdb0'/%3E%3Cstop offset='1' stop-color='%238f866c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1C5.5 1 2 5.4 2 10.4c0 2.6.8 4.2 2 5.2l-.6 1.8c0 1.2 1.2 1.6 2.2 1.4L7 18.6v1.6h10v-1.6l1.4.2c1 .2 2.2-.2 2.2-1.4l-.6-1.8c1.2-1 2-2.6 2-5.2C22 5.4 18.5 1 12 1z' fill='url(%23b)' stroke='%231a1c14' stroke-width='.7'/%3E%3Cpath d='M7.4 20.7h9.2l-.2 2.5c-1.4 1.8-7.4 1.8-8.8 0z' fill='url(%23b)' stroke='%231a1c14' stroke-width='.6'/%3E%3Cpath d='M5.2 10.6c0-2 1.6-3 3.4-2.8 1.8.2 2.4 1.8 2 3.4-.4 1.6-1.8 2.2-3.2 2-1.4-.2-2.2-1.2-2.2-2.6zM18.8 10.6c0-2-1.6-3-3.4-2.8-1.8.2-2.4 1.8-2 3.4.4 1.6 1.8 2.2 3.2 2 1.4-.2 2.2-1.2 2.2-2.6zM12 13.4l-1.4 3c.6.5 1 .4 1.4 0 .4.4.8.5 1.4 0z' fill='%230a0d08'/%3E%3Ccircle cx='7.9' cy='10.6' r='.8' fill='%239dff6a' opacity='.7'/%3E%3Ccircle cx='16.1' cy='10.6' r='.8' fill='%239dff6a' opacity='.7'/%3E%3Cpath d='M8.6 18.6v1.6M10.2 18.6v1.6M11.8 18.6v1.6M13.4 18.6v1.6M15 18.6v1.6M9.4 20.7v1.4M11 20.7v1.6M12.8 20.7v1.6M14.4 20.7v1.4' stroke='%233a3626' stroke-width='.45'/%3E%3Cpath d='M4.2 15.4c1.4.4 2.4 1.2 2.8 2.8M19.8 15.4c-1.4.4-2.4 1.2-2.8 2.8M12 1.4l.6 2-1 1.6' stroke='%237a7258' stroke-width='.5' fill='none'/%3E%3Cpath d='M5 7.2c1.6-1.2 4-1.2 5.6-.2M4.6 4.6c1.4-1.6 3.4-2.2 5-2.2' stroke='%23fff' stroke-width='.6' fill='none' opacity='.55'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.o-skull{z-index:4;width:24px;height:26px;top:-15px}.o-skull.l{left:-11px}.o-skull.r{right:-11px}
+.eye{opacity:0}
+/* v1.4: fuego fatuo verde que sube de una calavera de vez en cuando (una animación por marco) */
+.o-wisp{z-index:4;left:-4px;top:-18px;width:10px;height:16px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+  background:radial-gradient(closest-side,rgba(220,255,190,.9),rgba(110,255,70,.55) 55%,transparent);opacity:0;animation:o-wisp 7s ease-out infinite}
+.fr-mp .o-wisp{left:auto;right:-4px;animation-delay:2.3s}.fr-abil .o-wisp{animation-delay:4.6s}
+@keyframes o-wisp{0%,72%{transform:translateY(0) scale(.5);opacity:0}78%{opacity:.9}100%{transform:translateY(-34px) translateX(4px) scale(1.1);opacity:0}}
+.o-scythe{z-index:1;width:40px;height:74px;right:100px;top:-60px;transform:rotate(10deg)}
+[data-theme="muerte"] .top::after,[data-theme="muerte"] .nav::before{content:"";position:absolute;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6h16' stroke='%236f6852' stroke-width='1.4'/%3E%3Cpath d='M4.4 4.6L.8 3.4l.6 2.6-.6 2.6 3.6-1.2zM11.6 4.6l3.6-1.2-.6 2.6.6 2.6-3.6-1.2z' fill='%23cfc6a6' stroke='%2316180f' stroke-width='.5'/%3E%3Cpath d='M7 3.2L8 .2l1 3zM7 8.8l1 3 1-3z' fill='%23b4ab8e' stroke='%2316180f' stroke-width='.4'/%3E%3Crect x='4' y='2.6' width='8' height='6.8' rx='3' fill='%23ddd5b8' stroke='%2316180f' stroke-width='.6'/%3E%3Cellipse cx='8' cy='6' rx='1.5' ry='1.1' fill='%232a2a1e'/%3E%3Cpath d='M5.4 4.2c1.4-.8 3.8-.8 5.2 0' stroke='%23fff' stroke-opacity='.6' stroke-width='.6' fill='none'/%3E%3Ccircle cx='5.6' cy='7.6' r='.3' fill='%236f6852'/%3E%3Ccircle cx='10.4' cy='7.8' r='.25' fill='%236f6852'/%3E%3C/svg%3E") repeat-x center/auto 12px;pointer-events:none}
 [data-theme="muerte"] .top::after{bottom:-7px}
 [data-theme="muerte"] .nav::before{top:-7px}
 [data-theme="muerte"] .brand b{color:#e6dfc4;text-shadow:0 0 10px rgba(110,255,70,.45)}
@@ -311,7 +324,7 @@
 /* Separadores (títulos de grupo): espinazo de dragón / vértebras */
 :is([data-theme="dragon"],[data-theme="muerte"]) .grp{display:flex;align-items:center;gap:8px}
 :is([data-theme="dragon"],[data-theme="muerte"]) .grp::after{content:"";flex:1;min-width:24px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%235a1a0a'/%3E%3Cstop offset='.6' stop-color='%23c9a06a'/%3E%3Cstop offset='1' stop-color='%23f4e4c0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 11.4h14' stroke='%23b0341c' stroke-width='1.2'/%3E%3Cpath d='M2 11.4C4 7.6 7 4 12 1.4 10 5 10 8.6 11 11.4z' fill='url(%23h)' stroke='%231a0802' stroke-width='.5'/%3E%3C/svg%3E") repeat-x left center/auto 12px;opacity:.9}
-[data-theme="muerte"] .grp::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6h16' stroke='%236f6852' stroke-width='1.6'/%3E%3Cpath d='M8 2.4 6.6 0h2.8zM8 9.6 6.6 12h2.8z' fill='%23b4ab8e'/%3E%3Crect x='3.6' y='2.4' width='8.8' height='7.2' rx='3.2' fill='%23ddd5b8' stroke='%2316180f' stroke-width='.6'/%3E%3Cpath d='M5.4 4.4h5.2' stroke='%23fff' stroke-opacity='.55' stroke-width='.7'/%3E%3Cpath d='M5 7.6h6' stroke='%236f6852' stroke-width='.5'/%3E%3C/svg%3E")}
+[data-theme="muerte"] .grp::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 6h16' stroke='%236f6852' stroke-width='1.4'/%3E%3Cpath d='M4.4 4.6L.8 3.4l.6 2.6-.6 2.6 3.6-1.2zM11.6 4.6l3.6-1.2-.6 2.6.6 2.6-3.6-1.2z' fill='%23cfc6a6' stroke='%2316180f' stroke-width='.5'/%3E%3Cpath d='M7 3.2L8 .2l1 3zM7 8.8l1 3 1-3z' fill='%23b4ab8e' stroke='%2316180f' stroke-width='.4'/%3E%3Crect x='4' y='2.6' width='8' height='6.8' rx='3' fill='%23ddd5b8' stroke='%2316180f' stroke-width='.6'/%3E%3Cellipse cx='8' cy='6' rx='1.5' ry='1.1' fill='%232a2a1e'/%3E%3Cpath d='M5.4 4.2c1.4-.8 3.8-.8 5.2 0' stroke='%23fff' stroke-opacity='.6' stroke-width='.6' fill='none'/%3E%3Ccircle cx='5.6' cy='7.6' r='.3' fill='%236f6852'/%3E%3Ccircle cx='10.4' cy='7.8' r='.25' fill='%236f6852'/%3E%3C/svg%3E")}
 
 /* Ambiente: chispas de fuego (Dracónico) y niebla verde (Muerte), ≤10 */
 .fx-fire i{bottom:-6px;opacity:0;background:#ffcf6a;box-shadow:0 0 6px 2px #ff4a00,0 0 12px 4px rgba(255,60,0,.35);will-change:transform,opacity;animation:fx-up var(--d) linear var(--dl) infinite}
@@ -320,13 +333,61 @@
 
 /* Ajustes: temas premium con cinta de pan de oro (gratis: «premium» es el aspecto) */
 .swatch-h{margin:14px 0 8px;font-size:14px;color:#e8c46e}
-.swatch-p{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.swatch-p{display:flex;flex-direction:column;align-items:center}
 .swatch-p .swatch{width:100%}
 .ribbon{position:relative;z-index:1;margin-top:-7px;padding:2px 14px 3px;font:700 10px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.14em;color:#3a2205;
   background:linear-gradient(180deg,#fff4c0,#f0c45a 40%,#b8862a 58%,#f6d77a);clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%)}
 .swatch[data-theme="dragon"] .swatch-dot{background:radial-gradient(circle at 35% 30%,#ffd890,#ff3a14 50%,#4a0500),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 7a8 7 0 0 0 16 0M-8 14a8 7 0 0 0 16 0M8 14a8 7 0 0 0 16 0M-8 0a8 7 0 0 0 16 0M8 0a8 7 0 0 0 16 0' fill='none' stroke='%23ff7838' stroke-opacity='.13'/%3E%3C/svg%3E");border-color:#ffc878}
 .swatch[data-theme="muerte"] .swatch-dot{background:radial-gradient(circle at 50% 75%,rgba(110,255,70,.6),transparent 60%),radial-gradient(circle at 35% 30%,#f6f0da,#d6cdb0 50%,#5a5440);border-color:#efe8cc}
 
+
+/* ===== v1.4: anillos de foto premium y efectos de un disparo (solo transform/opacity; se quitan al acabar) ===== */
+:is(.photo,.pk-ring){position:relative;overflow:visible}
+:is(.photo,.pk-ring)>:is(img,canvas){border-radius:50%}
+.pring{position:absolute;left:-15%;top:-15%;width:130%;height:130%;pointer-events:none;overflow:visible}
+.swatch-dot{display:grid;place-items:center;overflow:hidden}
+.swatch-dot svg{width:100%;height:100%}
+.swatch-p .swatch-dot{width:34px;height:34px}
+.swatch[data-theme="dragon"] .swatch-dot{background:radial-gradient(circle at 50% 60%,#4a0a04,#120201 70%)}
+.swatch[data-theme="dragon"] .swatch-dot svg{width:130%;height:130%;flex:none}
+/* Dracónico: aliento de fuego que barre la tarjeta de vida al recibir daño */
+.fx-breath>.box{overflow:clip;overflow-clip-margin:10px}
+.fx-breath>.box::after{content:"";position:absolute;z-index:5;left:0;top:-10%;width:75%;height:120%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,50,0,.8) 20%,#ff8a1a 45%,#ffd860 62%,#fff4c8 72%,#ff7a12 86%,transparent);
+  clip-path:polygon(0 40%,20% 30%,30% 10%,42% 28%,55% 0,64% 24%,78% 6%,86% 30%,100% 20%,96% 50%,100% 80%,86% 70%,78% 94%,64% 76%,55% 100%,42% 72%,30% 90%,20% 70%,0 60%);
+  animation:fx-breath .85s ease-out forwards}
+@keyframes fx-breath{0%{transform:translateX(-100%);opacity:0}15%{opacity:1}100%{transform:translateX(140%);opacity:0}}
+/* Dracónico: estela de brasas que sube desde la pestaña elegida */
+.fx-trail .it.on{position:relative}
+.fx-trail .it.on::before{content:"";position:absolute;left:50%;top:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ffe08a;pointer-events:none;
+  box-shadow:0 0 6px 2px #ff6a1a,7px -9px 0 -.5px #ffb040,-6px -17px 0 0 #ff8a2a,8px -26px 0 -1px #ffd27a,-4px -36px 0 -1px #ff6a1a,5px -46px 0 -1.5px #ffb040,-7px -12px 0 -1.5px #ffd27a,3px -58px 0 -1.5px #ff8a2a;
+  animation:fx-trail .85s ease-out forwards}
+@keyframes fx-trail{0%{transform:translateY(10px) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-40px) scale(1);opacity:0}}
+/* Muerte: barrido de niebla verde con grietas de hueso al cambiar de pestaña */
+.fx-wipe::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M50 0l-6 22 8 14-10 20 6 18-8 26 10 22-6 30 8 18-4 30M44 22l-14 8M42 56l14 6M52 100l-16 10M48 152l12 8' stroke='%23e6dcc0' stroke-width='.8' fill='none' opacity='.8'/%3E%3C/svg%3E") center/40% 100% no-repeat,
+    linear-gradient(90deg,transparent,rgba(110,255,70,.16) 25%,rgba(14,30,10,.75) 50%,rgba(110,255,70,.16) 75%,transparent);
+  animation:fx-wipe .7s ease-in-out forwards}
+@keyframes fx-wipe{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+/* Muerte: goteo tóxico de la barra de vida al recibir daño */
+[data-theme="muerte"] .bar:not(.mp){overflow:visible}
+[data-theme="muerte"] .bar:not(.mp) i{position:relative;border-radius:4px}
+.fx-drip .bar:not(.mp) i::after{content:"";position:absolute;right:6px;top:100%;width:5px;height:8px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#9dff5a;pointer-events:none;
+  box-shadow:-14px 2px 0 -1px #5ed824,-30px -1px 0 0 #b6ff6a,-46px 3px 0 -1.5px #5ed824;transform-origin:top;animation:fx-drip 1.2s ease-in forwards}
+@keyframes fx-drip{0%{transform:translateY(-6px) scaleY(.4);opacity:0}25%{transform:translateY(0) scaleY(1.3);opacity:1}100%{transform:translateY(26px) scaleY(1);opacity:0}}
+/* Muerte: las cuencas brillan cuando cambia un valor */
+.fx-eyes :is(.o-skull,.pring) .eye{animation:fx-eyes .9s ease-out}
+[data-theme="muerte"].fx-eyes .tab>.box:not(.dice)::after{content:"";position:absolute;z-index:4;top:-16px;left:50%;width:22px;height:24px;margin-left:-11px;pointer-events:none;
+  background:radial-gradient(circle at 7.2px 9.7px,#e0ffc0 0 1.4px,rgba(110,255,70,.8) 2.4px,transparent 4px),radial-gradient(circle at 14.8px 9.7px,#e0ffc0 0 1.4px,rgba(110,255,70,.8) 2.4px,transparent 4px);
+  opacity:0;animation:fx-eyes .9s ease-out}
+@keyframes fx-eyes{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+/* los de un disparo ya no se lanzan sin efectos (fxOn); los pseudo-elementos no los cubre «.fr *» */
+[data-fx="off"] .o-shim::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.o-shim::before{animation:none!important}}
+
+/* v1.4: con el selector de personajes abierto, lo de detrás no se pinta ni se anima */
+body.picking>:is(header,main,nav){visibility:hidden}
+body.picking>.fx{display:none}
 
 /* Sin animación: «Efectos animados» apagado o movimiento reducido (las partículas de fondo ni se crean) */
 [data-fx="off"] :is(.fr,.fr *,.swell){animation:none!important}
